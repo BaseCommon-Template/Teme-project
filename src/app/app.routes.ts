@@ -5,9 +5,14 @@ export const routes: Routes = [
   // ── Public Routes ───────────────────────────────────────────────
   {
     path: '',
-    loadComponent: () => import('./pages/landing/landing').then((m) => m.LandingComponent),
+    loadComponent: () =>
+      import('./pages/auth/user-login/user-login').then((m) => m.UserLoginComponent),
     pathMatch: 'full',
   },
+  // {
+  //   path: 'landing',
+  //   loadComponent: () => import('./pages/landing/landing').then((m) => m.LandingComponent),
+  // },
   {
     path: 'about',
     loadComponent: () =>
@@ -43,17 +48,25 @@ export const routes: Routes = [
       import('./features/public-pages/no-access/no-access').then((m) => m.NoAccessComponent),
   },
   {
+    path: 'vacancies',
+    loadComponent: () => import('./pages/vacancies/vacancies').then((m) => m.Vacancies),
+  },
+  {
+    path: 'tenders',
+    loadComponent: () => import('./pages/tenders/tenders').then((m) => m.Tenders),
+  },
+  {
     path: 'unauthrize',
     loadComponent: () => import('./pages/unauthrize/unauthrize').then((m) => m.UnauthrizeComponent),
   },
 
   // ── Auth Routes ─────────────────────────────────────────────────
 
-  {
-    path: 'auth/userlogin',
-    loadComponent: () =>
-      import('./pages/auth/user-login/user-login').then((m) => m.UserLoginComponent),
-  },
+  // {
+  //   path: 'auth/userlogin',
+  //   loadComponent: () =>
+  //     import('./pages/auth/user-login/user-login').then((m) => m.UserLoginComponent),
+  // },
   { path: 'auth/user-login', redirectTo: 'auth/userlogin', pathMatch: 'full' },
   { path: 'login', redirectTo: 'auth/userlogin', pathMatch: 'full' },
   { path: 'auth/login', redirectTo: 'auth/userlogin', pathMatch: 'full' },
@@ -78,7 +91,6 @@ export const routes: Routes = [
       ),
     canActivate: [AuthGuard],
   },
-
 
   {
     path: 'masters/menumanagement',
@@ -158,7 +170,54 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
   },
 
-  
+  // ── Offerings & Documents Masters Management ───────────────────
+  {
+    path: 'masters/offerings',
+    loadComponent: () =>
+      import('./components/offerings-management/offerings-list/offerings-list').then(
+        (m) => m.OfferingsListComponent,
+      ),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'masters/offerings-categories',
+    loadComponent: () =>
+      import('./components/offerings-management/offering-categories/offering-categories').then(
+        (m) => m.OfferingCategoriesComponent,
+      ),
+    canActivate: [AuthGuard],
+  },
+
+  {
+    path: 'masters/documents-categories',
+    loadComponent: () =>
+      import('./components/offerings-management/document-categories/document-categories').then(
+        (m) => m.DocumentCategoriesComponent,
+      ),
+    canActivate: [AuthGuard],
+  },
+
+  {
+    path: 'masters/documents',
+    loadComponent: () =>
+      import('./components/offerings-management/documents-list/documents-list').then(
+        (m) => m.DocumentsListComponent,
+      ),
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'masters/media-mangement',
+    loadComponent: () =>
+      import('./components/media-mangement/media-mangement').then((m) => m.MediaMangement),
+    canActivate: [AuthGuard],
+  },
+
+  {
+    path: 'masters/press-release',
+    loadComponent: () =>
+      import('./components/press-release/press-release').then((m) => m.PressReleaseComponent),
+    canActivate: [AuthGuard],
+  },
 
   { path: '**', redirectTo: '' },
 ];

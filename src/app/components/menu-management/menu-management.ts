@@ -1363,6 +1363,8 @@ export class MenuManagement implements OnInit, AfterViewInit {
 
       this.menuService.addMenu(payload).subscribe({
         next: (res: any) => {
+          console.log(res, payload, 'RES and PAYLOAD');
+
           const responseCode = Number(res?.code ?? 0);
           const responseMessage = String(res?.message ?? 'Unable to create Menu.');
 

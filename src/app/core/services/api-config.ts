@@ -54,7 +54,7 @@ const RAW_API_ENDPOINTS = {
   CREATE_MENU: (menuId?: string) => `/Menu/AddMenu`,
   UPDATE_MENU: (id: string, menuId?: string) => `/Menu/UpdateMenu`,
   DELETE_MENU: (id: string, menuId?: string) => `/Menu/Delete`,
-  GET_MENU_PUBLIC: `Menu/GetByRole`,
+  GET_MENU_PUBLIC: `PublicMenu/Public_GetMenus`,
   GET_MENU_PRIVATE: `Menu/GetByRole`,
 
 };

@@ -1,7 +1,6 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, throwError } from 'rxjs';
-import { environment } from '../../../environments/environment';
 
 export interface ScheduleItem {
   Id?: string;
@@ -60,56 +59,32 @@ export interface ActiveScheduleResponse {
 })
 export class ScheduleService {
   private readonly http = inject(HttpClient);
-  readonly apiURL: string = environment.apiUrl;
-  readonly headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-  readonly options = { headers: this.headers };
 
   private handleError(error: HttpErrorResponse) {
-    const errorMsg =
-      error?.error?.message ||
-      error?.message ||
-      'An error occurred while communicating with Schedule API.';
     return throwError(() => error);
   }
 
-  private getEndpointUrl(endpoint: string): string {
-    if (endpoint.startsWith('http://') || endpoint.startsWith('https://')) {
-      return endpoint;
-    }
-    const base = this.apiURL.endsWith('/') ? this.apiURL : this.apiURL + '/';
-    let path = endpoint.startsWith('/') ? endpoint.slice(1) : endpoint;
-
-    // If base URL already includes 'api/' and path also starts with 'api/', avoid duplicate 'api/'
-    if (base.endsWith('api/') && path.startsWith('api/')) {
-      path = path.slice(4);
-    }
-
-    return base + path;
-  }
-
   /**
-   * Fetch Active Schedule from endpoint: api/Schedule/GetActiveSchedule
-   * Supports both POST (default backend pattern) and GET (if 405 Method Not Allowed).
+   * Fetch Active Schedule from endpoint: Schedule/GetActiveSchedule
    */
   getActiveSchedule(param: any = {}): Observable<any> {
-    const url = this.getEndpointUrl('Schedule/GetActiveSchedule');
-    return this.http.post<any>(url, param, this.options).pipe(
+    return this.http.post<any>('Schedule/GetActiveSchedule', param).pipe(
       catchError((err: HttpErrorResponse) => {
         return this.handleError(err);
       }),
     );
   }
+
   getScheuleList(param: any = {}): Observable<any> {
-    const url = this.getEndpointUrl('Schedule/GetScheuleList');
-    return this.http.post<any>(url, param, this.options).pipe(
+    return this.http.post<any>('Schedule/GetScheuleList', param).pipe(
       catchError((err: HttpErrorResponse) => {
         return this.handleError(err);
       }),
     );
   }
+
   updateAndCreateSchedule(param: any = {}): Observable<any> {
-    const url = this.getEndpointUrl('/Schedule/CreateSchedules');
-    return this.http.post<any>(url, param, this.options).pipe(
+    return this.http.post<any>('Schedule/CreateSchedules', param).pipe(
       catchError((err: HttpErrorResponse) => {
         return this.handleError(err);
       }),

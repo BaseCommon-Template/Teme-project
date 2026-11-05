@@ -1,0 +1,330 @@
+/* ==========================================================================
+   About Ministry & Leadership Component
+   Matches National Portal of India & MHA Official Specification
+   ========================================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.ministry-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 44px 0;
+  box-sizing: border-box;
+}
+
+.ministry-container {
+  width: 98%;
+  max-width: 98%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Two Column Grid: About Info (Left) | Ministers (Right)
+   -------------------------------------------------------------------------- */
+.ministry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 48px;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   Left Column: About Ministry
+   -------------------------------------------------------------------------- */
+.about-ministry-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.ministry-heading-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ministry-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #173679;
+}
+
+.ministry-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #173679;
+  letter-spacing: -0.01em;
+}
+
+.ministry-desc {
+  margin: 0 0 14px 0;
+  font-size: 0.915rem;
+  line-height: 1.62;
+  color: #475569;
+}
+
+.ministry-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #173679;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 24px;
+  transition: all 0.18s ease;
+  width: fit-content;
+}
+
+.ministry-read-more:hover {
+  color: #ea580c;
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Quick Links Cards Grid (Our Team, Our Organisations, Our Performance)
+   -------------------------------------------------------------------------- */
+.quick-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: 14px;
+}
+
+.quick-link-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 10px;
+  background-color: #ffffff;
+  border: 1.5px solid #173679;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(23, 54, 121, 0.06);
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #173679;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.card-text {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #173679;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.22s ease;
+}
+
+.quick-link-card:hover {
+  background-color: #173679;
+  border-color: #173679;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(23, 54, 121, 0.2);
+}
+
+.quick-link-card:hover .card-icon,
+.quick-link-card:hover .card-text {
+  color: #ffffff;
+}
+
+.quick-link-card:hover .card-icon {
+  transform: scale(1.08);
+}
+
+.quick-link-card:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Right Column: Ministers Grid
+   -------------------------------------------------------------------------- */
+.ministers-col {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ministers-grid {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.minister-card {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  width: 100%;
+  max-width: 280px;
+  transition: transform 0.22s ease;
+}
+
+.minister-photo-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-bottom: 3.5px solid #173679;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px 10px 0 10px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.minister-photo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.minister-card:hover .minister-photo-box {
+  border-color: #cbd5e1;
+  border-bottom-color: #1e60aa;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.minister-card:hover .minister-photo {
+  transform: scale(1.04);
+}
+
+.minister-info {
+  padding-top: 10px;
+}
+
+.minister-name {
+  margin: 0;
+  font-size: 0.925rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.minister-designation {
+  margin: 4px 0 0 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  line-height: 1.35;
+}
+
+.minister-photo-box.linkable {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.minister-message-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 0.725rem;
+  font-weight: 700;
+  color: #173679;
+  text-decoration: none;
+  background-color: #eef4fc;
+  padding: 4px 12px;
+  border-radius: 14px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  border: 1px solid rgba(23, 54, 121, 0.2);
+  transition: all 0.22s ease;
+}
+
+.minister-message-link:hover {
+  background-color: #173679;
+  color: #ffffff;
+  border-color: #173679;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(23, 54, 121, 0.2);
+}
+
+.minister-message-link svg {
+  transition: transform 0.2s ease;
+}
+
+.minister-message-link:hover svg {
+  transform: translateX(2px);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .ministry-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-ministry-col {
+    max-width: 100%;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .ministers-col {
+    max-width: 100%;
+    margin: 0 auto;
+    justify-content: center;
+  }
+
+  .ministers-grid {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ministry-section {
+    padding: 30px 16px;
+  }
+
+  .quick-links-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .quick-link-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 10px 16px;
+  }
+
+  .ministers-grid {
+    justify-content: center;
+  }
+
+  .minister-card {
+    max-width: 240px;
+  }
+
+  .minister-name {
+    font-size: 0.85rem;
+  }
+
+  .minister-designation {
+    font-size: 0.625rem;
+  }
+}

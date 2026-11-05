@@ -1,0 +1,330 @@
+<div class="press-release-page">
+  <!-- PAGE TITLE -->
+  <div class="page-title">
+    <h2>Press Release Management</h2>
+  </div>
+
+  <div class="main-content">
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <a routerLink="/dashboard" class="dashboard-link">Dashboard</a>
+      <span class="separator">›</span>
+      <strong>Masters</strong>
+      <span class="separator">›</span>
+      <strong>Press Release</strong>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <!-- SEARCH -->
+        <div class="search-box">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            [ngModel]="searchText()"
+            (ngModelChange)="onSearchChange($event)"
+            placeholder="Search press releases..."
+            autocomplete="off"
+          />
+          @if (searchText()) {
+            <button type="button" class="clear-search" (click)="searchText.set('')">×</button>
+          }
+        </div>
+
+        <!-- CATEGORY FILTER -->
+        <div class="filter-dropdown">
+          <label>Category:</label>
+          <select
+            [ngModel]="selectedCategoryFilter()"
+            (ngModelChange)="onCategoryFilterChange($event)"
+          >
+            <option value="All">All Categories</option>
+            @for (c of categories(); track c.category_id) {
+              <option [value]="c.category_name">{{ c.category_name }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- STATUS FILTER -->
+        <div class="filter-dropdown">
+          <label>Status:</label>
+          <select
+            [ngModel]="selectedStatusFilter()"
+            (ngModelChange)="onStatusFilterChange($event)"
+          >
+            <option value="All">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <button type="button" class="publish-btn" (click)="openAddModal()">
+          + ADD PRESS RELEASE
+        </button>
+      </div>
+    </div>
+
+    <!-- AG GRID TABLE CONTAINER WITH LOADER -->
+    <div class="table-container" style="position: relative">
+      @if (isLoading()) {
+        <div class="loading-overlay">
+          <div class="spinner"></div>
+          <span class="loading-text">Loading Press Releases...</span>
+        </div>
+      }
+
+      <div class="ag-theme-quartz press-release-grid">
+        <ag-grid-angular
+          style="width: 100%; height: 100%"
+          [rowData]="filteredPressReleases()"
+          [columnDefs]="colDefs"
+          [defaultColDef]="defaultColDef"
+          [rowHeight]="rowHeight"
+          [headerHeight]="headerHeight"
+          [pagination]="false"
+          (gridReady)="onGridReady($event)"
+          (cellClicked)="onCellClicked($event)"
+        />
+      </div>
+
+      <!-- SERVER PAGINATION FOOTER -->
+      <div class="server-pagination">
+        <div class="pagination-left">
+          <span>Page Size:</span>
+          <select [value]="pageSize()" (change)="onPageSizeChange($any($event.target).value)">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+
+        <div class="pagination-center">
+          <span>Total Records: {{ totalRecords() }}</span>
+        </div>
+
+        <div class="pagination-right">
+          <button
+            type="button"
+            class="page-nav-btn"
+            [disabled]="currentPage() <= 1"
+            (click)="prevPage()"
+          >
+            « Prev
+          </button>
+          <span class="current-page-badge">Page {{ currentPage() }}</span>
+          <button
+            type="button"
+            class="page-nav-btn"
+            [disabled]="
+              currentPage() * pageSize() >= totalRecords() &&
+              pressReleases().length < pageSize()
+            "
+            (click)="nextPage()"
+          >
+            Next »
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     MODAL: ADD / EDIT PRESS RELEASE
+     ===================================================================== -->
+@if (showModal()) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ isEditing() ? 'Edit Press Release' : 'Add New Press Release' }}</h3>
+        <button type="button" class="modal-close-btn" (click)="closeModal()">✕</button>
+      </div>
+
+      <form (submit)="$event.preventDefault(); savePressRelease()">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group col-half">
+              <label>Reference / ID <span class="required">*</span></label>
+              <input
+                type="text"
+                [(ngModel)]="pr_id"
+                name="pr_id"
+                placeholder="e.g. Tender/0020/989"
+                required
+              />
+            </div>
+
+            <div class="form-group col-half">
+              <label>Category <span class="required">*</span></label>
+              <select
+                [ngModel]="pr_category_id"
+                (ngModelChange)="onCategorySelect($event)"
+                name="pr_category_id"
+                required
+              >
+                @for (c of categories(); track c.category_id) {
+                  <option [value]="c.category_id">{{ c.category_name }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group col-full">
+            <label>Press Release Title <span class="required">*</span></label>
+            <input
+              type="text"
+              [(ngModel)]="pr_title"
+              name="pr_title"
+              placeholder="e.g. Tender Notice - Sample Procurement"
+              required
+            />
+          </div>
+
+          <div class="form-group col-full">
+            <label>Description</label>
+            <textarea
+              rows="3"
+              [(ngModel)]="pr_description"
+              name="pr_description"
+              placeholder="Detailed description of the press release..."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-half">
+              <label>Publish Date <span class="required">*</span></label>
+              <input
+                type="date"
+                [(ngModel)]="pr_publish_date"
+                name="pr_publish_date"
+                required
+              />
+            </div>
+
+            <div class="form-group col-half">
+              <label>Expiry Date (Optional)</label>
+              <input
+                type="date"
+                [(ngModel)]="pr_expiry_date"
+                name="pr_expiry_date"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-half">
+              <label>Link Type <span class="required">*</span></label>
+              <select [(ngModel)]="pr_link_type" name="pr_link_type">
+                <option value="file">File (PDF Document)</option>
+                <option value="external">External Link</option>
+                <option value="internal">Internal Link</option>
+              </select>
+            </div>
+
+            <div class="form-group col-half">
+              <label>
+                {{ pr_link_type === 'file' ? 'Upload PDF File' : 'Link URL / Path' }}
+                <span class="required">*</span>
+              </label>
+
+              @if (pr_link_type === 'file') {
+                @if (!pr_link_path) {
+                  <div
+                    class="file-upload-box"
+                    [class.disabled]="isUploading()"
+                    (click)="pdfFileInput.click()"
+                  >
+                    <input
+                      #pdfFileInput
+                      type="file"
+                      accept=".pdf,application/pdf"
+                      style="display: none"
+                      (change)="onFileSelected($event)"
+                    />
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">
+                      {{ isUploading() ? 'Uploading PDF...' : 'Click to Upload PDF' }}
+                    </div>
+                    <div class="upload-hint">PDF up to 10MB</div>
+                  </div>
+                } @else {
+                  <div class="file-preview-card">
+                    <div class="preview-info">
+                      <span>📄</span>
+                      <div class="preview-name" [title]="pr_link_path">{{ pr_link_path }}</div>
+                    </div>
+                    <div class="preview-actions">
+                      <button
+                        type="button"
+                        class="preview-view-btn"
+                        (click)="openPDF(pr_link_path)"
+                      >
+                        View
+                      </button>
+                      <button
+                        type="button"
+                        class="preview-remove-btn"
+                        (click)="pr_link_path = ''"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                }
+              } @else {
+                <input
+                  type="text"
+                  [(ngModel)]="pr_link_path"
+                  name="pr_link_path"
+                  placeholder="https://example.gov.in/notice or /pages/notice"
+                  required
+                />
+              }
+            </div>
+          </div>
+
+          <!-- IS ACTIVE -->
+          <div class="form-group checkbox-group" style="margin-top: 10px;">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                [(ngModel)]="pr_isactive"
+                name="pr_isactive"
+              />
+              <span>Is Active</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeModal()">
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="isSaving() || isUploading()"
+          >
+            {{ submitButtonText() }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

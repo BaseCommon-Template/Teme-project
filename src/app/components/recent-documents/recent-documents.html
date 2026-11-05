@@ -1,0 +1,132 @@
+<section class="recent-docs-section py-4" aria-label="Recent Documents, Personas and Important Links">
+  <div class="docs-container">
+    <div class="docs-main-grid">
+
+      <!-- ===================================================================
+           Column 1: Recent Documents (2x2 Grid)
+           =================================================================== -->
+      <div class="docs-column">
+        <div class="col-heading">
+          <span class="heading-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </span>
+          <h3 class="col-title">Recent Documents</h3>
+        </div>
+
+        <div class="docs-2x2-grid">
+          @for (doc of documents(); track doc.id) {
+            <a [href]="doc.link" target="_blank" rel="noopener noreferrer" class="doc-card">
+              <h4 class="doc-category">{{ doc.category }}</h4>
+              <p class="doc-description">{{ doc.description }}</p>
+            </a>
+          }
+        </div>
+
+        <div class="docs-action-bar">
+          <a routerLink="/downloads" class="view-more-outline-btn">
+            <span>VIEW MORE</span>
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           Column 2: Explore User Personas (Interactive Carousel) [Commented out - to be restored later if needed]
+           =================================================================== -->
+      <!--
+      <div class="personas-column">
+        <div class="col-heading text-center justify-content-center">
+          <span class="heading-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          <h3 class="col-title">Explore User Personas</h3>
+        </div>
+
+        <div class="persona-card">
+          <div class="persona-avatar-wrap">
+            <img
+              [src]="personas[currentPersonaIndex()].image"
+              [alt]="personas[currentPersonaIndex()].title"
+              class="persona-avatar-img"
+              loading="lazy"
+            />
+          </div>
+
+          <h4 class="persona-name">{{ personas[currentPersonaIndex()].title }}</h4>
+
+          <div class="persona-controls">
+            <button
+              type="button"
+              class="persona-nav-arrow"
+              (click)="prevPersona()"
+              aria-label="Previous persona"
+            >
+              <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <div class="persona-dots">
+              @for (p of personas; track p.id; let i = $index) {
+                <button
+                  type="button"
+                  class="persona-dot"
+                  [class.active]="currentPersonaIndex() === i"
+                  (click)="setPersona(i)"
+                  [attr.aria-label]="'Go to persona ' + (i + 1)"
+                ></button>
+              }
+            </div>
+
+            <button
+              type="button"
+              class="persona-nav-arrow"
+              (click)="nextPersona()"
+              aria-label="Next persona"
+            >
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      -->
+
+      <!-- ===================================================================
+           Column 3: Important Links
+           =================================================================== -->
+      <div class="links-column">
+        <div class="col-heading">
+          <span class="heading-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <polygon points="11 8 12.2 10.5 15 10.9 13 12.8 13.5 15.5 11 14.2 8.5 15.5 9 12.8 7 10.9 9.8 10.5 11 8" fill="currentColor"></polygon>
+            </svg>
+          </span>
+          <h3 class="col-title">Important Links</h3>
+        </div>
+
+        <div class="important-links-list">
+          @for (item of importantLinks; track item.title) {
+            <a [href]="item.link" target="_blank" rel="noopener noreferrer" class="important-link-item">
+              <span class="link-label">{{ item.title }}</span>
+              <i class="bi bi-chevron-right link-chevron"></i>
+            </a>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+

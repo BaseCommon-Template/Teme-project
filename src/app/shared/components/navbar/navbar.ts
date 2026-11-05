@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal, EventEmitter, Output } from '@angular/core';
+import { Component, computed, inject, signal, EventEmitter, Output, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -16,7 +16,7 @@ import { CryptoHelper } from '../../../helpers/crypto-helper';
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit {
   @Output() passwordChange = new EventEmitter<{
     oldpassword: string;
     newpassword: string;
@@ -29,6 +29,12 @@ export class NavbarComponent {
 
   readonly isMobileMenuOpen = signal<boolean>(false);
   readonly isProfileDropdownOpen = signal<boolean>(false);
+
+  ngOnInit(): void {
+    if (!this.isLoggedIn() && this.menuService.navbarMenusSignal().length === 0) {
+      this.menuService.loadPublicMenus();
+    }
+  }
 
   // =====================================================
   // LOGIN STATUS
@@ -265,9 +271,9 @@ export class NavbarComponent {
           icon: 'error',
           title: 'Password Change Failed',
           text:
-            error?.error?.message ||
-            error?.message ||
-            'Unable to change password. Please try again.',
+            (error?.error?.message && typeof error.error.message === 'string' && !error.error.message.includes('http'))
+              ? error.error.message
+              : 'Unable to change password. Please try again.',
           confirmButtonColor: '#1C4587',
         });
       },

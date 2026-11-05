@@ -1,7 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
-import { catchError, map, Observable, throwError } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { throwError } from 'rxjs';
 
 function toArray(data: any): any[] {
   if (Array.isArray(data)) return data;
@@ -22,27 +21,9 @@ function toArray(data: any): any[] {
 })
 export class MasterService {
   private readonly http = inject(HttpClient);
-  apiURL: any = environment.apiUrl;
-  headers = new HttpHeaders({ 'content-Type': 'application/json' });
-  options = { headers: this.headers };
+
   handleError(error: HttpErrorResponse) {
     const errorMsg = error?.error?.message || error?.message || 'An unknown error occurred';
     return throwError(() => errorMsg);
   }
-
-  private getEndpointUrl(endpoint: string): string {
-    if (endpoint.startsWith('http://') || endpoint.startsWith('https://')) {
-      return endpoint;
-    }
-    const base = this.apiURL.endsWith('/') ? this.apiURL : this.apiURL + '/';
-    let path = endpoint.startsWith('/') ? endpoint.slice(1) : endpoint;
-
-    // If base URL already includes 'api/' and path also starts with 'api/', avoid duplicate 'api/'
-    if (base.endsWith('api/') && path.startsWith('api/')) {
-      path = path.slice(4);
-    }
-
-    return base + path;
-  }
-
 }

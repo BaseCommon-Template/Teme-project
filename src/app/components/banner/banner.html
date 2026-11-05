@@ -1,0 +1,86 @@
+<section
+  class="hero-banner-container"
+  aria-label="Featured Highlights and Announcements"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+>
+  <!-- Slides Container -->
+  <div class="banner-slides-track">
+    @for (slide of slides; track slide.id; let i = $index) {
+      <div
+        class="banner-slide"
+        [class.active]="currentSlideIndex() === i"
+        [attr.aria-hidden]="currentSlideIndex() !== i"
+      >
+        <!-- Background Image with smooth fade -->
+        <div class="slide-media">
+          <img
+            [src]="slide.image"
+            [alt]="slide.alt || ('Banner Slide ' + (i + 1))"
+            class="slide-img"
+            loading="eager"
+          />
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Navigation Arrows (Previous / Next) -->
+  <button
+    type="button"
+    class="banner-nav-btn prev-btn"
+    (click)="prevSlide()"
+    aria-label="Previous Slide"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+
+  <button
+    type="button"
+    class="banner-nav-btn next-btn"
+    (click)="nextSlide()"
+    aria-label="Next Slide"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+
+  <!-- Bottom Indicators & Controls Bar -->
+  <div class="banner-bottom-bar" aria-label="Slide Selection">
+    <div class="indicators-wrap">
+      @for (slide of slides; track slide.id; let i = $index) {
+        <button
+          type="button"
+          class="indicator-dot"
+          [class.active]="currentSlideIndex() === i"
+          (click)="goToSlide(i)"
+          [attr.aria-label]="'Go to slide ' + (i + 1)"
+          [attr.aria-current]="currentSlideIndex() === i ? 'true' : null"
+        ></button>
+      }
+    </div>
+
+    <!-- Play / Pause Autoplay Toggle -->
+    <button
+      type="button"
+      class="autoplay-toggle-btn"
+      (click)="toggleAutoPlay()"
+      [attr.aria-label]="isAutoPlay() ? 'Pause automatic slideshow' : 'Play automatic slideshow'"
+      [title]="isAutoPlay() ? 'Pause' : 'Play'"
+    >
+      @if (isAutoPlay()) {
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+      } @else {
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+      }
+    </button>
+  </div>
+</section>

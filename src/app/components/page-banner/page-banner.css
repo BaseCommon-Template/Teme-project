@@ -1,0 +1,177 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.page-hero-banner {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, #071a42 0%, #0d285c 42%, #113677 75%, #081d45 100%);
+  padding-top: 28px;
+  padding-bottom: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero-ambient-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.hero-wave-svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.page-hero-banner .hero-banner-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-header-content {
+  padding-bottom: 20px;
+}
+
+.hero-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.hero-crumb-link {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.hero-crumb-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.hero-crumb-sep {
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 3px;
+  font-weight: 300;
+}
+
+.hero-crumb-active {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   Sub-Navigation Strip (Centered at bottom of banner)
+   -------------------------------------------------------------------------- */
+.hero-subnav-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hero-subnav-wrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.hero-subnav-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.hero-subnav-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #112855;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  padding: 5px 8px 6px 8px;
+  gap: 4px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.hero-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 18px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.hero-subnav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.hero-subnav-link.active {
+  color: #ffffff;
+  font-weight: 700;
+  background-color: #1e60aa;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.active-dot-matrix {
+  color: #ffffff;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.hero-subnav-label {
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 1.6rem;
+  }
+  .page-hero-banner {
+    padding-top: 20px;
+  }
+}

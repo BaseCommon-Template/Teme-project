@@ -1,0 +1,150 @@
+<section class="offerings-section py-5">
+    <div class="offerings-container">
+        <div class="row g-4">
+
+            <!-- KEY OFFERINGS -->
+            <div class="col-lg-8">
+                <div class="section-heading mb-3">
+                    <div class="heading-icon">
+                        <i class="bi bi-hand-thumbs-up"></i>
+                    </div>
+                    <h4>Key Offerings</h4>
+                </div>
+
+                <div class="offerings-card">
+                    <!-- Tabs -->
+                    <ul class="nav nav-pills offering-tabs" id="offeringTabs" role="tablist">
+                        <li class="nav-item flex-fill" role="presentation">
+                            <button
+                                class="nav-link w-100"
+                                [class.active]="activeTab() === 'vacancies'"
+                                (click)="selectTab('vacancies')"
+                                id="vacancies-tab"
+                                type="button"
+                                role="tab"
+                                aria-controls="vacancies"
+                                [attr.aria-selected]="activeTab() === 'vacancies'"
+                            >
+                                Vacancies
+                            </button>
+                        </li>
+
+                        <li class="nav-item flex-fill" role="presentation">
+                            <button
+                                class="nav-link w-100"
+                                [class.active]="activeTab() === 'tenders'"
+                                (click)="selectTab('tenders')"
+                                id="tenders-tab"
+                                type="button"
+                                role="tab"
+                                aria-controls="tenders"
+                                [attr.aria-selected]="activeTab() === 'tenders'"
+                            >
+                                Tenders
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content offering-content">
+                        <!-- Vacancies Tab Pane -->
+                        <div
+                            class="tab-pane fade"
+                            [class.show]="activeTab() === 'vacancies'"
+                            [class.active]="activeTab() === 'vacancies'"
+                            id="vacancies"
+                            role="tabpanel"
+                            aria-labelledby="vacancies-tab"
+                        >
+                            <div class="service-list">
+                                @for (vac of vacancyOfferings(); track vac.id) {
+                                    <a [href]="vac.pdf" target="_blank" rel="noopener noreferrer" class="service-item">
+                                        <div class="d-flex align-items-center gap-2 flex-grow-1 text-truncate">
+                                            @if (vac.isNew) {
+                                                <span class="badge-new-pill flex-shrink-0">NEW</span>
+                                            }
+                                            <span class="text-truncate">{{ vac.title }}</span>
+                                        </div>
+                                        <i class="bi bi-chevron-right"></i>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Tenders Tab Pane -->
+                        <div
+                            class="tab-pane fade"
+                            [class.show]="activeTab() === 'tenders'"
+                            [class.active]="activeTab() === 'tenders'"
+                            id="tenders"
+                            role="tabpanel"
+                            aria-labelledby="tenders-tab"
+                        >
+                            <div class="service-list">
+                                @for (tender of tenderOfferings(); track tender.id) {
+                                    <a [href]="tender.pdf" target="_blank" rel="noopener noreferrer" class="service-item">
+                                        <div class="d-flex align-items-center gap-2 flex-grow-1 text-truncate">
+                                            @if (tender.isNew) {
+                                                <span class="badge-new-pill flex-shrink-0">NEW</span>
+                                            }
+                                            <span class="text-truncate">{{ tender.title }}</span>
+                                        </div>
+                                        <i class="bi bi-chevron-right"></i>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer-actions">
+                        @if (activeTab() === 'vacancies') {
+                            <a routerLink="/vacancies" class="outline-btn">
+                                View All Vacancies <i class="bi bi-arrow-right"></i>
+                            </a>
+                        } @else {
+                            <a routerLink="/tenders" class="outline-btn">
+                                View All Tenders <i class="bi bi-arrow-right"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHAT'S NEW -->
+            <div class="col-lg-4">
+                <div class="section-heading mb-3">
+                    <div class="heading-icon">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <h4>What's New</h4>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-list">
+                        @for (item of whatsNewItems; track item.id) {
+                            <a [href]="item.url" target="_blank" rel="noopener noreferrer" class="news-item">
+                                <div class="news-item-content">
+                                    <span class="news-title-text">{{ item.title }}</span>
+                                    <div class="news-meta-row">
+                                        <small class="news-date-badge"><i class="bi bi-calendar3"></i> {{ item.date }}</small>
+                                        @if (item.isNew) {
+                                            <span class="badge-new-pill">NEW</span>
+                                        }
+                                    </div>
+                                </div>
+                                <i class="bi bi-chevron-right news-chevron"></i>
+                            </a>
+                        }
+                    </div>
+
+                    <div class="news-footer">
+                        <a routerLink="/whats-new" class="outline-btn">
+                            View All <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

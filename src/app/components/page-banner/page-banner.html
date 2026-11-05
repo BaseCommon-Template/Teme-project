@@ -1,0 +1,109 @@
+<section class="page-hero-banner" role="banner" aria-label="Page Hero Header">
+  <!-- Modern Tech Wave & Dotted Flow Ambient Background -->
+  <div class="hero-ambient-bg" aria-hidden="true">
+    <svg class="hero-wave-svg" viewBox="0 0 1440 240" fill="none" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25" />
+          <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.15" />
+          <stop offset="100%" stop-color="#0369a1" stop-opacity="0.05" />
+        </linearGradient>
+        <linearGradient id="waveGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.05" />
+        </linearGradient>
+        <pattern id="dottedGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="#38bdf8" fill-opacity="0.18" />
+        </pattern>
+      </defs>
+
+      <!-- Digital dotted matrix field -->
+      <rect width="100%" height="100%" fill="url(#dottedGrid)" opacity="0.75" />
+
+      <!-- Sweeping Wave 1 -->
+      <path
+        d="M0,160 C320,80 520,220 840,130 C1120,40 1320,180 1440,110 L1440,240 L0,240 Z"
+        fill="url(#waveGrad1)"
+      />
+
+      <!-- Flowing Sine Accent Curve -->
+      <path
+        d="M0,190 C360,110 600,240 960,160 C1200,90 1360,140 1440,100"
+        stroke="#38bdf8"
+        stroke-opacity="0.35"
+        stroke-width="1.5"
+        stroke-dasharray="3 6"
+      />
+
+      <!-- Sweeping Wave 2 -->
+      <path
+        d="M0,210 C400,140 680,260 1040,180 C1280,120 1380,170 1440,150 L1440,240 L0,240 Z"
+        fill="url(#waveGrad2)"
+      />
+    </svg>
+  </div>
+
+  <div class="hero-banner-container">
+    <!-- Breadcrumb & Large Title Block -->
+    <div class="hero-header-content">
+      <nav class="hero-breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/" class="hero-crumb-link">Home</a>
+        @if (resolvedCategory()) {
+          <span class="hero-crumb-sep">/</span>
+          <span class="hero-crumb-active">{{ resolvedCategory() }}</span>
+        }
+      </nav>
+
+      <h1 class="hero-title">{{ resolvedTitle() }}</h1>
+    </div>
+
+    <!-- Category Sub-Navigation Strip (Direct Sibling Links) -->
+    @if (subNavItems().length > 0) {
+      <div class="hero-subnav-wrapper">
+        <nav class="hero-subnav-strip" aria-label="Category Sub-Navigation">
+          @for (item of subNavItems(); track item.link) {
+            @if (item.link.startsWith('http')) {
+              <a
+                [href]="item.link"
+                class="hero-subnav-link"
+                [target]="item.target || '_blank'"
+                rel="noopener noreferrer"
+                role="tab"
+              >
+                <span class="hero-subnav-label">{{ item.label }}</span>
+              </a>
+            } @else {
+              <a
+                [routerLink]="item.link"
+                class="hero-subnav-link"
+                [class.active]="isItemActive(item.link)"
+                role="tab"
+                [attr.aria-selected]="isItemActive(item.link)"
+              >
+                @if (isItemActive(item.link)) {
+                  <!-- Active 6-Dots Matrix Indicator -->
+                  <svg
+                    class="active-dot-matrix"
+                    width="10"
+                    height="14"
+                    viewBox="0 0 10 14"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="2" cy="2" r="1.5" />
+                    <circle cx="8" cy="2" r="1.5" />
+                    <circle cx="2" cy="7" r="1.5" />
+                    <circle cx="8" cy="7" r="1.5" />
+                    <circle cx="2" cy="12" r="1.5" />
+                    <circle cx="8" cy="12" r="1.5" />
+                  </svg>
+                }
+                <span class="hero-subnav-label">{{ item.label }}</span>
+              </a>
+            }
+          }
+        </nav>
+      </div>
+    }
+  </div>
+</section>

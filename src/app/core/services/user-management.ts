@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
-import { environment } from '../../../environments/environment';
 import { CryptoHelper } from '../helpers/crypto-helper';
 
 export interface UserApiItem {
@@ -91,18 +90,6 @@ export interface UserRoleOption {
   providedIn: 'root',
 })
 export class UserManagementService {
-  private readonly apiURL = environment.apiUrl.endsWith('/')
-    ? environment.apiUrl
-    : environment.apiUrl + '/';
-
-  private readonly headers = new HttpHeaders({
-    'Content-Type': 'application/json',
-  });
-
-  private readonly options = {
-    headers: this.headers,
-  };
-
   constructor(private readonly http: HttpClient) {}
 
   private encryptPayload(payload: any): string {
@@ -112,20 +99,12 @@ export class UserManagementService {
 
   /**
    * GET ALL USERS
-   *
-   * User master API:
-   * /api/Users/GetAll
-   *
-   * The component expects an encrypted response in res.data,
-   * but the parser also supports a direct array/object response.
    */
   getAllUsers() {
     const payload = {};
-
     const encryptedPayload = this.encryptPayload(payload);
-
     return this.http
-      .post<any>(this.apiURL + 'Users/GetAll', encryptedPayload, this.options)
+      .post<any>('Users/GetAll', encryptedPayload)
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -134,9 +113,8 @@ export class UserManagementService {
    */
   addOrUpdateUser(payload: any) {
     const encryptedPayload = this.encryptPayload(payload);
-
     return this.http
-      .post<any>(this.apiURL + 'Users/Add_Update_User', encryptedPayload, this.options)
+      .post<any>('Users/Add_Update_User', encryptedPayload)
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -145,26 +123,19 @@ export class UserManagementService {
    */
   removeUser(payload: any) {
     const encryptedPayload = this.encryptPayload(payload);
-
     return this.http
-      .post<any>(this.apiURL + 'Users/Remove', encryptedPayload, this.options)
+      .post<any>('Users/Remove', encryptedPayload)
       .pipe(catchError(this.handleError.bind(this)));
   }
 
   /**
    * ACTIVE ROLE MASTER
-   *
-   * Same role API already used by Menu Management.
    */
   getAllRoles() {
-    const payload = {};
-
+    const payload = { RoleId: 0 };
     const encryptedPayload = this.encryptPayload(payload);
-
     return this.http
-      .post<any>(this.apiURL + 'Users/GetALLRole', 
-        encryptedPayload, 
-        this.options)
+      .post<any>('Role/GetRoles', encryptedPayload)
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -173,9 +144,8 @@ export class UserManagementService {
    */
   getUserAccessInfo(payload: { userid: string }) {
     const encryptedPayload = this.encryptPayload(payload);
-
     return this.http
-      .post<any>(this.apiURL + 'Users/GetUserAccessInfo', encryptedPayload, this.options)
+      .post<any>('Users/GetUserAccessInfo', encryptedPayload)
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -184,9 +154,8 @@ export class UserManagementService {
    */
   updateUserAccessInfo(payload: any) {
     const encryptedPayload = this.encryptPayload(payload);
-
     return this.http
-      .post<any>(this.apiURL + 'Users/UpdateUserAccessInfo', encryptedPayload, this.options)
+      .post<any>('Users/UpdateUserAccessInfo', encryptedPayload)
       .pipe(catchError(this.handleError.bind(this)));
   }
 

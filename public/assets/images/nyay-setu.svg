@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 82" width="100%" height="100%">
+  <defs>
+    <linearGradient id="scaleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="bowlGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+    <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="50%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+  </defs>
+
+  <!-- Balance Scale Graphic -->
+  <g transform="translate(4, 3)">
+    <!-- Finial tip -->
+    <path d="M30,10 L33,16 L27,16 Z" fill="url(#scaleGold)" />
+    <circle cx="30" cy="18" r="2.5" fill="#d97706" />
+
+    <!-- Central Pillar -->
+    <rect x="28.5" y="19" width="3" height="40" fill="url(#pillarGrad)" rx="1.5" />
+
+    <!-- Crossbar -->
+    <path d="M12,23 Q30,19 48,23" fill="none" stroke="url(#scaleGold)" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="30" cy="22" r="3" fill="#d97706" />
+
+    <!-- Left Pan Assembly -->
+    <path d="M12,23 L5,45 M12,23 L19,45" fill="none" stroke="#fbbf24" stroke-width="1" />
+    <path d="M4,45 Q12,54 20,45 Z" fill="url(#bowlGrad)" stroke="#ea580c" stroke-width="0.5" />
+
+    <!-- Right Pan Assembly -->
+    <path d="M48,23 L41,45 M48,23 L55,45" fill="none" stroke="#fbbf24" stroke-width="1" />
+    <path d="M40,45 Q48,54 56,45 Z" fill="url(#bowlGrad)" stroke="#ea580c" stroke-width="0.5" />
+
+    <!-- Pedestal Base -->
+    <path d="M22,60 C22,57 38,57 38,60 L42,66 L18,66 Z" fill="url(#scaleGold)" />
+    <ellipse cx="30" cy="66" rx="14" ry="2.5" fill="#d97706" />
+  </g>
+
+  <!-- Typography & Badges -->
+  <g transform="translate(68, 0)">
+    <!-- English Title -->
+    <text x="0" y="27" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="19" fill="#004b93" letter-spacing="0.8">NYAY SETU</text>
+    
+    <!-- Hindi Title -->
+    <text x="0" y="47" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="18.5" fill="#004b93" letter-spacing="0.5">न्याय सेतु</text>
+
+    <!-- @ ICJS Badges -->
+    <g transform="translate(0, 56)">
+      <text x="0" y="14" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="14" fill="#004b93">@</text>
+
+      <!-- I Circle -->
+      <circle cx="23" cy="9.5" r="7.5" fill="#f87171" opacity="0.9" />
+      <text x="23" y="13.2" font-family="Arial, sans-serif" font-weight="800" font-size="9.5" fill="#ffffff" text-anchor="middle">I</text>
+
+      <!-- C Circle -->
+      <circle cx="39.5" cy="9.5" r="7.5" fill="#fb923c" opacity="0.9" />
+      <text x="39.5" y="13.2" font-family="Arial, sans-serif" font-weight="800" font-size="9.5" fill="#ffffff" text-anchor="middle">C</text>
+
+      <!-- J Circle -->
+      <circle cx="56" cy="9.5" r="7.5" fill="#4ade80" opacity="0.9" />
+      <text x="56" y="13.2" font-family="Arial, sans-serif" font-weight="800" font-size="9.5" fill="#ffffff" text-anchor="middle">J</text>
+
+      <!-- S Circle -->
+      <circle cx="72.5" cy="9.5" r="7.5" fill="#a78bfa" opacity="0.9" />
+      <text x="72.5" y="13.2" font-family="Arial, sans-serif" font-weight="800" font-size="9.5" fill="#ffffff" text-anchor="middle">S</text>
+    </g>
+  </g>
+</svg>

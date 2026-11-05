@@ -1,8 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable, map, catchError, throwError } from 'rxjs';
 import { CryptoHelper } from '../helpers/crypto-helper';
-import { environment } from '../../environments/environment';
 
 export interface RoleApiPayload {
   Action: 'Add' | 'Update';
@@ -52,16 +51,6 @@ export interface RoleRecord {
 export class RoleApiService {
   private readonly http = inject(HttpClient);
 
-  private get apiBase(): string {
-    const url = environment.apiUrl;
-    return url.endsWith('/') ? url : url + '/';
-  }
-
-  private readonly headers = new HttpHeaders({
-    'Content-Type': 'application/json',
-    accept: '*/*',
-  });
-
   /**
    * Helper to encrypt payload and post to encrypted endpoint
    */
@@ -69,15 +58,8 @@ export class RoleApiService {
     const jsonPayload = JSON.stringify(rawPayload);
     const encryptedPayload = CryptoHelper.encrypt(jsonPayload);
 
-    // console.log(`[RoleApiService] POST -> ${endpoint} Raw Payload:`, rawPayload);
-    // console.log(`[RoleApiService] Encrypted Payload:`, encryptedPayload);
-
-    const fullUrl = `${this.apiBase}Role/${endpoint}`;
-
     return this.http
-      .post<any>(fullUrl, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>(`Role/${endpoint}`, JSON.stringify(encryptedPayload))
       .pipe(
         map((res) => {
           // console.log(`[RoleApiService] Raw response from ${endpoint}:`, res);

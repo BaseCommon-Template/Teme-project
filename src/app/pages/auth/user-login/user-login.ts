@@ -10,7 +10,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { CookieService } from 'ngx-cookie-service';
 import Swal from 'sweetalert2';
 import { AuthService } from '../../../services/auth';
@@ -82,6 +82,7 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
   readonly error = signal<string | null>(null);
 
   @ViewChild('emailElement') emailElement!: ElementRef<HTMLInputElement>;
+  @ViewChild('oldPasswordInput') oldPasswordInput?: ElementRef<HTMLInputElement>;
 
   setActiveTab(tab: 'login' | 'janparichay'): void {
     this.activeTab = tab;
@@ -500,12 +501,13 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
   }
 
   performLogout(token: string): void {
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-    });
-
-    if (token) {
-      headers = headers.set('Authorization', `Bearer ${token}`);
+    if (!token) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Session Error',
+        text: 'Previous session token not found.',
+      });
+      return;
     }
 
     Swal.fire({
@@ -517,64 +519,93 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
       },
     });
 
-    const apiUrl = environment.apiUrl.endsWith('/') ? environment.apiUrl : environment.apiUrl + '/';
-    this.http.post(apiUrl + 'Users/logout', {}, { headers }).subscribe({
-      next: () => {
+    this.loginService.logoutAPI(token).subscribe({
+      next: (res: any) => {
+        if (res && res.code !== undefined && res.code !== 1) {
+          Swal.close();
+          Swal.fire({
+            icon: 'error',
+            title: 'Logout Failed',
+            text: res?.message || 'Failed to clear previous session',
+          });
+          return;
+        }
+        Swal.close();
+        this.generateCaptcha();
         Swal.fire({
-          title: 'Please wait...',
-          text: 'Logging in...',
-          allowOutsideClick: false,
-          didOpen: () => {
-            Swal.showLoading();
-          },
+          icon: 'success',
+          title: 'Session Cleared',
+          text: 'Previous session logged out successfully. Please log in again.',
         });
+        //   if (this.loginReqData) {
+        //     Swal.fire({
+        //       title: 'Please wait...',
+        //       text: 'Logging in...',
+        //       allowOutsideClick: false,
+        //       didOpen: () => {
+        //         Swal.showLoading();
+        //       },
+        //     });
 
-        this.loginService.loginAPI(this.loginReqData).subscribe({
-          next: (loginRes: any) => {
-            Swal.close();
-            // console.log('Login Response:', loginRes);
-            if (loginRes && loginRes.code === 1 && loginRes.data) {
-              try {
-                let encryptData: any = loginRes.data;
-                let decrypted = CryptoHelper.decrypt(encryptData);
-                let loginData = JSON.parse(decrypted);
-                this.handleSuccessResponse(loginData, loginRes);
-              } catch (e) {
-                this.error.set('Failed to parse login response');
-                this.generateCaptcha();
-              }
-            } else {
-              this.username = '';
-              this.password = '';
-              this.captchaInput = '';
-              this.generateCaptcha();
-              Swal.fire({
-                icon: 'error',
-                title: 'Login Failed',
-                text: loginRes?.message || 'Could not complete login request.',
-              });
-            }
-          },
-          error: (loginErr: any) => {
-            Swal.close();
-            this.username = '';
-            this.password = '';
-            this.captchaInput = '';
-            this.generateCaptcha();
-            Swal.fire({
-              icon: 'error',
-              title: 'Login Failed',
-              text: loginErr?.error?.message || loginErr?.message || 'Server connection failed',
-            });
-          },
-        });
+        //     // this.loginService.loginAPI(this.loginReqData).subscribe({
+        //     //   next: (loginRes: any) => {
+        //     //     Swal.close();
+        //     //     if (loginRes && loginRes.code === 1 && loginRes.data) {
+        //     //       try {
+        //     //         let encryptData: any = loginRes.data;
+        //     //         let decrypted = CryptoHelper.decrypt(encryptData);
+        //     //         let loginData = JSON.parse(decrypted);
+        //     //         this.handleSuccessResponse(loginData, loginRes);
+        //     //       } catch (e) {
+        //     //         this.error.set('Failed to parse login response');
+        //     //         this.generateCaptcha();
+        //     //       }
+        //     //     } else {
+        //     //       this.username = '';
+        //     //       this.password = '';
+        //     //       this.captchaInput = '';
+        //     //       this.generateCaptcha();
+        //     //       Swal.fire({
+        //     //         icon: 'info',
+        //     //         title: 'Session Cleared',
+        //     //         text:
+        //     //           loginRes?.message ||
+        //     //           'Previous session was cleared successfully. Please enter your credentials to log in.',
+        //     //       });
+        //     //     }
+        //     //   },
+        //     //   error: (loginErr: any) => {
+        //     //     Swal.close();
+        //     //     this.username = '';
+        //     //     this.password = '';
+        //     //     this.captchaInput = '';
+        //     //     this.generateCaptcha();
+        //     //     Swal.fire({
+        //     //       icon: 'info',
+        //     //       title: 'Session Cleared',
+        //     //       text: 'Previous session was cleared successfully. Please log in again.',
+        //     //     });
+        //     //   },
+        //     // });
+        //   } else {
+        //     Swal.close();
+        //     this.generateCaptcha();
+        //     Swal.fire({
+        //       icon: 'success',
+        //       title: 'Session Cleared',
+        //       text: 'Previous session logged out successfully. Please log in again.',
+        //     });
+        //   }
       },
       error: (err: any) => {
         Swal.close();
         Swal.fire({
           icon: 'error',
           title: 'Logout Failed',
-          text: err?.error?.message || err?.message || 'Failed to clear previous session',
+          text:
+            (err?.error?.message && typeof err.error.message === 'string' && !err.error.message.includes('http'))
+              ? err.error.message
+              : 'Failed to clear previous session',
         });
       },
     });
@@ -593,6 +624,9 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
     this.changePasswordLoading = false;
 
     this.isChangePasswordModalOpen.set(true);
+    setTimeout(() => {
+      this.oldPasswordInput?.nativeElement?.focus();
+    }, 100);
   }
 
   closeChangePasswordModal(): void {
@@ -679,26 +713,17 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
           icon: 'error',
           title: 'Change Password Failed',
           text:
-            err?.error?.message ||
-            err?.error?.Message ||
-            err?.message ||
-            'Unable to change password.',
+            ((err?.error?.message ?? err?.error?.Message) &&
+            typeof (err?.error?.message ?? err?.error?.Message) === 'string' &&
+            !(err?.error?.message ?? err?.error?.Message).includes('http'))
+              ? (err?.error?.message ?? err?.error?.Message)
+              : 'Unable to change password.',
         });
       },
     });
   }
 
   private logoutAfterPasswordChange(): void {
-    const token = this.authService.getToken();
-
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-    });
-
-    if (token) {
-      headers = headers.set('Authorization', `Bearer ${token}`);
-    }
-
     this.loginService.logoutAPI().subscribe({
       next: () => {
         this.clearLoginSession();
@@ -775,10 +800,11 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
           icon: 'error',
           title: 'Change Password Failed',
           text:
-            error?.error?.message ||
-            error?.error?.Message ||
-            error?.message ||
-            'Unable to change password.',
+            ((error?.error?.message ?? error?.error?.Message) &&
+            typeof (error?.error?.message ?? error?.error?.Message) === 'string' &&
+            !(error?.error?.message ?? error?.error?.Message).includes('http'))
+              ? (error?.error?.message ?? error?.error?.Message)
+              : 'Unable to change password.',
         });
       },
     });
@@ -984,10 +1010,14 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
 
               try {
                 let data: any = CryptoHelper.decrypt(res.data);
+                data = typeof data === 'string' ? JSON.parse(data) : data;
+                const tokenToLogout =
+                  data?.token ||
+                  data?.Token ||
+                  data?.accessToken ||
+                  (typeof data === 'string' ? data : '');
 
-                data = JSON.parse(data);
-
-                this.performLogout(data.token);
+                this.performLogout(tokenToLogout);
               } catch (error) {
                 Swal.fire({
                   icon: 'error',
@@ -1044,7 +1074,10 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
         Swal.fire({
           icon: 'error',
           title: 'OTP Verification Failed',
-          text: error?.error?.message || error?.message || 'Unable to verify OTP.',
+          text:
+            (error?.error?.message && typeof error.error.message === 'string' && !error.error.message.includes('http'))
+              ? error.error.message
+              : 'Unable to verify OTP.',
         });
       },
     });
@@ -1261,8 +1294,14 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
             if (result.isConfirmed) {
               try {
                 let data: any = CryptoHelper.decrypt(res.data);
-                data = JSON.parse(data);
-                this.performLogout(data.token);
+                data = typeof data === 'string' ? JSON.parse(data) : data;
+                const tokenToLogout =
+                  data?.token ||
+                  data?.Token ||
+                  data?.accessToken ||
+                  (typeof data === 'string' ? data : '');
+
+                this.performLogout(tokenToLogout);
               } catch (e) {
                 Swal.fire({
                   icon: 'error',

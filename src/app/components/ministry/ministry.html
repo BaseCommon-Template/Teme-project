@@ -1,0 +1,119 @@
+<section class="ministry-section" aria-label="About Ministry and Leadership">
+  <div class="ministry-container">
+    <div class="ministry-grid">
+      <!-- Left Column: About Ministry & Quick Action Links -->
+      <div class="about-ministry-col">
+        <!-- Header with Hierarchy Tree Icon -->
+        <div class="ministry-heading-wrap">
+          <span class="ministry-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+              <line x1="12" y1="7" x2="12" y2="12"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <line x1="5" y1="12" x2="5" y2="16"></line>
+              <line x1="12" y1="12" x2="12" y2="16"></line>
+              <line x1="19" y1="12" x2="19" y2="16"></line>
+              <rect x="2" y="16" width="6" height="4" rx="1"></rect>
+              <rect x="9" y="16" width="6" height="4" rx="1"></rect>
+              <rect x="16" y="16" width="6" height="4" rx="1"></rect>
+            </svg>
+          </span>
+          <h2 class="ministry-title">{{ aboutTitle }}</h2>
+
+        </div>
+
+        <!-- Description Paragraph -->
+        <p class="ministry-desc">
+          {{ aboutDescription }}
+        </p>
+        <h2 class="ministry-title">{{ missionTitle }}</h2>
+        <p class="ministry-desc">
+          {{ missionDescription }}
+        </p>
+        <!-- <a routerLink="/about-us" class="ministry-read-more" title="Read full profile of Ministry of Home Affairs">
+          <span>Know More About MHA &amp; Departments</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a> -->
+
+        <!-- Quick Links Buttons (Our Team / Our Organisations / Our Performance) -->
+        <div class="quick-links-grid">
+          @for (item of quickLinks; track item.title) {
+          <a [routerLink]="item.link" class="quick-link-card">
+            <span class="card-icon" aria-hidden="true">
+              @if (item.icon === 'team') {
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              } @else if (item.icon === 'organisations') {
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+              } @else if (item.icon === 'performance') {
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              }
+            </span>
+            <span class="card-text">{{ item.title }}</span>
+          </a>
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: Leadership / Ministers Profiles -->
+      <div class="ministers-col">
+        <div class="ministers-grid">
+          @for (minister of ministers; track minister.name) {
+          <div class="minister-card">
+            <!-- Photo Box with Navy Blue Bottom Accent Stripe -->
+            @if (minister.link && minister.link !== '#') {
+            <a [routerLink]="minister.link" class="minister-photo-box linkable"
+              [title]="'View ' + minister.designation">
+              <img [src]="minister.image" [alt]="minister.name + ' - ' + minister.designation" class="minister-photo"
+                loading="lazy" />
+            </a>
+            } @else {
+            <div class="minister-photo-box">
+              <img [src]="minister.image" [alt]="minister.name + ' - ' + minister.designation" class="minister-photo"
+                loading="lazy" />
+            </div>
+            }
+
+            <!-- Minister Info -->
+            <div class="minister-info">
+              <h3 class="minister-name">{{ minister.name }}</h3>
+              @if (minister.link && minister.link !== '#') {
+              <a [routerLink]="minister.link" class="minister-message-link" [title]="'Read ' + minister.designation">
+                <span>{{ minister.designation }}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+              } @else {
+              <p class="minister-designation">{{ minister.designation }}</p>
+              }
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

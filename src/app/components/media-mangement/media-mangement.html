@@ -1,0 +1,687 @@
+<div class="media-page">
+  <!-- PAGE TITLE -->
+  <div class="page-title">
+    <h2>Media Management</h2>
+  </div>
+
+  <div class="main-content">
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <a routerLink="/dashboard" class="dashboard-link">Dashboard</a>
+      <span class="separator">›</span>
+      <strong>Masters</strong>
+      <span class="separator">›</span>
+      <strong>Media Management</strong>
+    </div>
+
+    <!-- TABS -->
+    <div class="media-tabs">
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="activeTab() === 'photos'"
+        (click)="setTab('photos')"
+      >
+        <span class="tab-icon">📷</span>
+        <span>Photo Gallery</span>
+        <span class="tab-badge">{{ photoTotalRecords() }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="activeTab() === 'videos'"
+        (click)="setTab('videos')"
+      >
+        <span class="tab-icon">🎬</span>
+        <span>Video Gallery</span>
+        <span class="tab-badge">{{ videoTotalRecords() }}</span>
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         TAB 1: PHOTO GALLERY
+         ===================================================================== -->
+    @if (activeTab() === 'photos') {
+      <div class="tab-panel">
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <!-- SEARCH -->
+            <div class="search-box">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                [ngModel]="photoSearchText()"
+                (ngModelChange)="photoSearchText.set($event)"
+                placeholder="Search photo galleries..."
+                autocomplete="off"
+              />
+              @if (photoSearchText()) {
+                <button type="button" class="clear-search" (click)="photoSearchText.set('')">×</button>
+              }
+            </div>
+
+            <!-- STATUS FILTER -->
+            <div class="filter-dropdown">
+              <label>Status:</label>
+              <select
+                [ngModel]="photoStatusFilter()"
+                (ngModelChange)="photoStatusFilter.set($event)"
+              >
+                <option value="All">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <button type="button" class="publish-btn" (click)="openAddPhotoModal()">
+              + ADD PHOTO GALLERY
+            </button>
+          </div>
+        </div>
+
+        <!-- AG GRID TABLE CONTAINER WITH LOADER -->
+        <div class="table-container" style="position: relative">
+          @if (photoIsLoading()) {
+            <div class="loading-overlay">
+              <div class="spinner"></div>
+              <span class="loading-text">Loading Photo Galleries...</span>
+            </div>
+          }
+
+          <div class="ag-theme-quartz media-grid">
+            <ag-grid-angular
+              style="width: 100%; height: 100%"
+              [rowData]="filteredPhotoGalleries()"
+              [columnDefs]="photoColDefs"
+              [defaultColDef]="defaultColDef"
+              [rowHeight]="rowHeight"
+              [headerHeight]="headerHeight"
+              [pagination]="false"
+              (gridReady)="onPhotoGridReady($event)"
+              (cellClicked)="onPhotoCellClicked($event)"
+            />
+          </div>
+
+          <!-- SERVER PAGINATION FOOTER -->
+          <div class="server-pagination">
+            <div class="pagination-left">
+              <span>Page Size:</span>
+              <select
+                [value]="photoPageSize()"
+                (change)="onPhotoPageSizeChange($any($event.target).value)"
+              >
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+
+            <div class="pagination-center">
+              <span>Total Records: {{ photoTotalRecords() }}</span>
+            </div>
+
+            <div class="pagination-right">
+              <button
+                type="button"
+                class="page-nav-btn"
+                [disabled]="photoCurrentPage() <= 1"
+                (click)="prevPhotoPage()"
+              >
+                « Prev
+              </button>
+              <span class="current-page-badge">Page {{ photoCurrentPage() }}</span>
+              <button
+                type="button"
+                class="page-nav-btn"
+                [disabled]="
+                  photoCurrentPage() * photoPageSize() >= photoTotalRecords() &&
+                  photoGalleries().length < photoPageSize()
+                "
+                (click)="nextPhotoPage()"
+              >
+                Next »
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- =====================================================================
+         TAB 2: VIDEO GALLERY
+         ===================================================================== -->
+    @if (activeTab() === 'videos') {
+      <div class="tab-panel">
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <!-- SEARCH -->
+            <div class="search-box">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                [ngModel]="videoSearchText()"
+                (ngModelChange)="videoSearchText.set($event)"
+                placeholder="Search videos..."
+                autocomplete="off"
+              />
+              @if (videoSearchText()) {
+                <button type="button" class="clear-search" (click)="videoSearchText.set('')">×</button>
+              }
+            </div>
+
+            <!-- SOURCE FILTER -->
+            <div class="filter-dropdown">
+              <label>Source:</label>
+              <select
+                [ngModel]="videoSourceFilter()"
+                (ngModelChange)="videoSourceFilter.set($event)"
+              >
+                <option value="All">All Sources</option>
+                <option value="1">YouTube / Link</option>
+                <option value="2">Uploaded Video</option>
+              </select>
+            </div>
+
+            <!-- STATUS FILTER -->
+            <div class="filter-dropdown">
+              <label>Status:</label>
+              <select
+                [ngModel]="videoStatusFilter()"
+                (ngModelChange)="videoStatusFilter.set($event)"
+              >
+                <option value="All">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <button type="button" class="publish-btn" (click)="openAddVideoModal()">
+              + ADD VIDEO
+            </button>
+          </div>
+        </div>
+
+        <!-- AG GRID TABLE CONTAINER WITH LOADER -->
+        <div class="table-container" style="position: relative">
+          @if (videoIsLoading()) {
+            <div class="loading-overlay">
+              <div class="spinner"></div>
+              <span class="loading-text">Loading Videos...</span>
+            </div>
+          }
+
+          <div class="ag-theme-quartz media-grid">
+            <ag-grid-angular
+              style="width: 100%; height: 100%"
+              [rowData]="filteredVideoGalleries()"
+              [columnDefs]="videoColDefs"
+              [defaultColDef]="defaultColDef"
+              [rowHeight]="rowHeight"
+              [headerHeight]="headerHeight"
+              [pagination]="false"
+              (gridReady)="onVideoGridReady($event)"
+              (cellClicked)="onVideoCellClicked($event)"
+            />
+          </div>
+
+          <!-- SERVER PAGINATION FOOTER -->
+          <div class="server-pagination">
+            <div class="pagination-left">
+              <span>Page Size:</span>
+              <select
+                [value]="videoPageSize()"
+                (change)="onVideoPageSizeChange($any($event.target).value)"
+              >
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+
+            <div class="pagination-center">
+              <span>Total Records: {{ videoTotalRecords() }}</span>
+            </div>
+
+            <div class="pagination-right">
+              <button
+                type="button"
+                class="page-nav-btn"
+                [disabled]="videoCurrentPage() <= 1"
+                (click)="prevVideoPage()"
+              >
+                « Prev
+              </button>
+              <span class="current-page-badge">Page {{ videoCurrentPage() }}</span>
+              <button
+                type="button"
+                class="page-nav-btn"
+                [disabled]="
+                  videoCurrentPage() * videoPageSize() >= videoTotalRecords() &&
+                  videoGalleries().length < videoPageSize()
+                "
+                (click)="nextVideoPage()"
+              >
+                Next »
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- =====================================================================
+     MODAL: ADD / EDIT PHOTO GALLERY
+     ===================================================================== -->
+@if (showPhotoModal()) {
+  <div class="modal-backdrop" (click)="closePhotoModal()">
+    <div class="modal-dialog modal-dialog-lg" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ isEditingPhoto() ? 'Edit Photo Gallery' : 'Add New Photo Gallery' }}</h3>
+        <button type="button" class="modal-close-btn" (click)="closePhotoModal()">✕</button>
+      </div>
+
+      <form (submit)="$event.preventDefault(); savePhotoGallery()">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group col-full">
+              <label>Gallery Title <span class="required">*</span></label>
+              <input
+                type="text"
+                [(ngModel)]="photo_title"
+                name="photo_title"
+                placeholder="e.g. Official Events / Annual Conference 2026"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- MAIN COVER IMAGE -->
+          <div class="form-group col-full">
+            <label>Cover Image</label>
+            @if (!photo_main_image) {
+              <div
+                class="file-upload-box"
+                [class.disabled]="isUploadingCover()"
+                (click)="coverFileInput.click()"
+              >
+                <input
+                  #coverFileInput
+                  type="file"
+                  accept="image/*"
+                  style="display: none"
+                  (change)="onCoverImageSelected($event)"
+                />
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">
+                  {{ isUploadingCover() ? 'Uploading Cover Image...' : 'Click to Upload Cover Image' }}
+                </div>
+                <div class="upload-hint">Supports JPG, PNG, WEBP</div>
+              </div>
+            } @else {
+              <div class="file-preview-card">
+                <img [src]="getMediaUrl(photo_main_image)" alt="Cover" class="preview-thumb" />
+                <div class="preview-info">
+                  <div class="preview-name">{{ photo_main_image }}</div>
+                </div>
+                <button
+                  type="button"
+                  class="preview-remove-btn"
+                  (click)="photo_main_image = ''"
+                >
+                  Remove
+                </button>
+              </div>
+            }
+          </div>
+
+          <!-- DYNAMIC GALLERY IMAGES -->
+          <div class="gallery-images-section">
+            <div class="section-subtitle">
+              <h4>Gallery Photographs ({{ photo_gallery_images.length }})</h4>
+              <button
+                type="button"
+                class="add-sub-item-btn"
+                (click)="addGalleryImageSlot()"
+              >
+                + Add Photo
+              </button>
+            </div>
+
+            @if (photo_gallery_images.length === 0) {
+              <p style="font-size: 12px; color: #94a3b8; text-align: center; margin: 10px 0;">
+                No extra photos added yet. Click "+ Add Photo" to attach photos to this gallery.
+              </p>
+            }
+
+            @for (img of photo_gallery_images; track $index) {
+              <div class="sub-item-row">
+                <input
+                  type="text"
+                  [(ngModel)]="img.image_title"
+                  [name]="'img_title_' + $index"
+                  placeholder="Photo Title (e.g. Inauguration Ceremony)"
+                  class="sub-item-title-input"
+                />
+
+                <div class="sub-item-file-area">
+                  @if (img.image_path) {
+                    <img
+                      [src]="getMediaUrl(img.image_path)"
+                      alt="thumb"
+                      style="width: 36px; height: 30px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1"
+                    />
+                  }
+
+                  <input
+                    #subFileInput
+                    type="file"
+                    accept="image/*"
+                    style="display: none"
+                    (change)="onSubImageSelected($event, $index)"
+                  />
+                  <button
+                    type="button"
+                    class="btn-sm-upload"
+                    [disabled]="img.isUploading"
+                    (click)="subFileInput.click()"
+                  >
+                    {{ img.isUploading ? 'Uploading...' : img.image_path ? 'Change' : 'Upload' }}
+                  </button>
+
+                  <button
+                    type="button"
+                    class="remove-sub-item-btn"
+                    title="Remove Photo"
+                    (click)="removeGalleryImageSlot($index)"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- STATUS -->
+          <div class="form-group" style="margin-top: 14px;">
+            <label class="form-toggle-label">
+              <input
+                type="checkbox"
+                [(ngModel)]="photo_status"
+                name="photo_status"
+              />
+              <span>Is Active</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closePhotoModal()">
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="isSavingPhoto() || isUploadingCover()"
+          >
+            {{ isSavingPhoto() ? 'Saving...' : isEditingPhoto() ? 'Update Gallery' : 'Create Gallery' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- =====================================================================
+     MODAL: VIEW ALL PHOTOS IN GALLERY
+     ===================================================================== -->
+@if (showViewPhotosModal() && viewingGallery()) {
+  <div class="modal-backdrop" (click)="closeViewPhotosModal()">
+    <div class="modal-dialog modal-dialog-lg" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ viewingGallery()?.gallery_title }} - Photos</h3>
+        <button type="button" class="modal-close-btn" (click)="closeViewPhotosModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        @if (viewingGallery()?.main_image) {
+          <div style="margin-bottom: 16px;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 6px;">
+              Cover Image
+            </div>
+            <img
+              [src]="getMediaUrl(viewingGallery()!.main_image)"
+              alt="Main Cover"
+              style="width: 100%; max-height: 240px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1"
+            />
+          </div>
+        }
+
+        <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 6px;">
+          Gallery Images ({{ viewingGallery()?.gallery_images?.length || 0 }})
+        </div>
+
+        @if (!viewingGallery()?.gallery_images?.length) {
+          <p style="font-size: 13px; color: #94a3b8;">No additional images attached to this gallery.</p>
+        } @else {
+          <div class="photo-gallery-preview-grid">
+            @for (img of viewingGallery()!.gallery_images; track $index) {
+              <div class="gallery-preview-card">
+                <img
+                  [src]="getMediaUrl(img.image_path)"
+                  [alt]="img.image_title"
+                  onerror="this.src='assets/images/default-image.png'"
+                />
+                <div class="img-caption" [title]="img.image_title">
+                  {{ img.image_title || 'Untitled Photo' }}
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" (click)="closeViewPhotosModal()">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- =====================================================================
+     MODAL: ADD / EDIT VIDEO
+     ===================================================================== -->
+@if (showVideoModal()) {
+  <div class="modal-backdrop" (click)="closeVideoModal()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ isEditingVideo() ? 'Edit Video' : 'Add New Video' }}</h3>
+        <button type="button" class="modal-close-btn" (click)="closeVideoModal()">✕</button>
+      </div>
+
+      <form (submit)="$event.preventDefault(); saveVideoGallery()">
+        <div class="modal-body">
+          <div class="form-group col-full">
+            <label>Video Title <span class="required">*</span></label>
+            <input
+              type="text"
+              [(ngModel)]="video_title"
+              name="video_title"
+              placeholder="e.g. Official Event Highlights / Departmental Video"
+              required
+            />
+          </div>
+
+          <div class="form-group col-full">
+            <label>Source Type <span class="required">*</span></label>
+            <select [(ngModel)]="video_source_type" name="video_source_type">
+              <option [value]="1">YouTube / Web Video URL</option>
+              <option [value]="2">Upload Local Video File (MP4, WebM)</option>
+            </select>
+          </div>
+
+          @if (video_source_type == 1) {
+            <div class="form-group col-full">
+              <label>Video URL <span class="required">*</span></label>
+              <input
+                type="text"
+                [(ngModel)]="video_link"
+                name="video_link"
+                placeholder="https://www.youtube.com/watch?v=VIDEO_ID"
+                required
+              />
+              <span style="font-size: 11px; color: #64748b; margin-top: 4px; display: block;">
+                Enter a valid YouTube URL or direct web video link.
+              </span>
+            </div>
+          } @else {
+            <div class="form-group col-full">
+              <label>Upload Video File <span class="required">*</span></label>
+              @if (!video_link) {
+                <div
+                  class="file-upload-box"
+                  [class.disabled]="isUploadingVideo()"
+                  (click)="videoFileInput.click()"
+                >
+                  <input
+                    #videoFileInput
+                    type="file"
+                    accept="video/mp4,video/webm,video/*"
+                    style="display: none"
+                    (change)="onVideoFileSelected($event)"
+                  />
+                  <div class="upload-icon">🎬</div>
+                  <div class="upload-text">
+                    {{ isUploadingVideo() ? 'Uploading Video...' : 'Click to Upload Video File' }}
+                  </div>
+                  <div class="upload-hint">Supported formats: MP4, WebM</div>
+                </div>
+              } @else {
+                <div class="file-preview-card">
+                  <div class="preview-info">
+                    <div class="preview-name">🎥 {{ video_link }}</div>
+                  </div>
+                  <button
+                    type="button"
+                    class="preview-remove-btn"
+                    (click)="video_link = ''"
+                  >
+                    Remove
+                  </button>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- STATUS -->
+          <div class="form-group" style="margin-top: 14px;">
+            <label class="form-toggle-label">
+              <input
+                type="checkbox"
+                [(ngModel)]="video_status"
+                name="video_status"
+              />
+              <span>Is Active</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeVideoModal()">
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="isSavingVideo() || isUploadingVideo()"
+          >
+            {{ isSavingVideo() ? 'Saving...' : isEditingVideo() ? 'Update Video' : 'Add Video' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- =====================================================================
+     MODAL: WATCH / PREVIEW VIDEO
+     ===================================================================== -->
+@if (showVideoPreviewModal() && previewingVideo()) {
+  <div class="modal-backdrop" (click)="closeVideoPreviewModal()">
+    <div class="modal-dialog modal-dialog-lg" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ previewingVideo()?.video_title }}</h3>
+        <button type="button" class="modal-close-btn" (click)="closeVideoPreviewModal()">✕</button>
+      </div>
+
+      <div class="modal-body" style="padding: 0; background: #000; min-height: 360px; display: flex; align-items: center; justify-content: center;">
+        @if (isYouTubePreview()) {
+          <iframe
+            [src]="safeYouTubeEmbedUrl()"
+            style="width: 100%; height: 400px; border: none;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        } @else if (previewingVideo()?.video_source_type === 1) {
+          <div style="padding: 20px; color: #fff; text-align: center;">
+            <p style="margin-bottom: 12px;">Direct video link:</p>
+            <a
+              [href]="previewingVideo()?.video_link"
+              target="_blank"
+              style="color: #ff9933; text-decoration: underline; font-size: 14px;"
+            >
+              {{ previewingVideo()?.video_link }}
+            </a>
+          </div>
+        } @else {
+          <video controls autoplay style="width: 100%; max-height: 440px;">
+            <source [src]="previewVideoUrl()" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" (click)="closeVideoPreviewModal()">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+}

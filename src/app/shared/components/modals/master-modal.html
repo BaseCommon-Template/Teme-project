@@ -41,6 +41,8 @@
             {{ nameLabel || 'Name' }} *
           </label>
           <input
+            #firstFormInput
+            autofocus
             type="text"
             [(ngModel)]="formData.name"
             name="name"

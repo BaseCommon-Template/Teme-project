@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, signal, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -10,6 +10,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './master-modal.css',
 })
 export class MasterModalComponent implements OnChanges {
+  @ViewChild('firstFormInput') firstFormInput?: ElementRef<HTMLInputElement>;
   @Input() isOpen = false;
   @Input() title = 'Master Record';
   @Input() nameLabel = 'Name';
@@ -76,6 +77,12 @@ export class MasterModalComponent implements OnChanges {
       }
       this.error.set(null);
       this.submitting.set(false);
+
+      if (this.isOpen) {
+        setTimeout(() => {
+          this.firstFormInput?.nativeElement?.focus();
+        }, 100);
+      }
     }
   }
 

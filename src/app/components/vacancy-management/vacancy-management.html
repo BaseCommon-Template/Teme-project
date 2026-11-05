@@ -1,0 +1,361 @@
+<div class="vacancy-management-page">
+  <!-- ================================================= -->
+  <!-- PAGE TITLE -->
+  <!-- ================================================= -->
+  <div class="page-title">
+    <h2>Vacancies Management</h2>
+  </div>
+
+  <div class="main-content">
+    <!-- ================================================= -->
+    <!-- BREADCRUMB -->
+    <!-- ================================================= -->
+    <div class="breadcrumb">
+      <span class="dashboard-link" routerLink="/dashboard"> Dashboard </span>
+      <span class="separator">›</span>
+      <strong>Vacancies Management</strong>
+    </div>
+
+    <!-- ================================================= -->
+    <!-- QUICK STATS CARDS -->
+    <!-- ================================================= -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="stat-label">Total Vacancies</span>
+          <span class="stat-val">{{ vacancies().length }}</span>
+        </div>
+        <div class="stat-icon bg-blue">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h13a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 14.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1zm0 1h3a.5.5 0 0 1 .5.5V3H6v-.5a.5.5 0 0 1 .5-.5m1.886 6.914L15 7.151V12.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5V7.15l6.614 1.764a1.5 1.5 0 0 0 .772 0M1.5 4h13a.5.5 0 0 1 .5.5v1.616L8.129 7.948a.5.5 0 0 1-.258 0L1 6.116V4.5a.5.5 0 0 1 .5-.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="stat-label">Filtered Results</span>
+          <span class="stat-val text-primary">{{ totalRecords() }}</span>
+        </div>
+        <div class="stat-icon bg-green">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="stat-label">Public Page View</span>
+          <a routerLink="/vacancies" target="_blank" class="preview-portal-btn">
+            Open /vacancies ↗
+          </a>
+        </div>
+        <div class="stat-icon bg-orange">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/>
+            <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 0 0-4.243-4.243z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================= -->
+    <!-- TOOLBAR -->
+    <!-- ================================================= -->
+    <div class="toolbar">
+      <!-- LEFT -->
+      <div class="toolbar-left">
+        <!-- SEARCH -->
+        <div class="search-box">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" [ngModel]="searchText()" (ngModelChange)="onSearchChange($event)"
+            placeholder="Search vacancies..." autocomplete="off" />
+          @if (searchText()) {
+          <button type="button" class="clear-search" (click)="onSearchChange('')">×</button>
+          }
+        </div>
+
+        <!-- CATEGORY SELECT -->
+        <div class="category-filter">
+          <label>Category:</label>
+          <select [ngModel]="selectedCategory()" (ngModelChange)="onCategoryChange($event)">
+            @for (cat of categories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="toolbar-right">
+        <button type="button" class="reset-seed-btn" (click)="resetDefaults()" title="Restore default authentic data">
+          Reset Sample Data
+        </button>
+        <button type="button" class="publish-btn" (click)="openAddModal()">
+          + ADD VACANCY
+        </button>
+      </div>
+    </div>
+
+    <!-- ================================================= -->
+    <!-- DATA TABLE -->
+    <!-- ================================================= -->
+    <div class="table-container">
+      @if (isLoading()) {
+      <div class="loading-overlay">
+        <div class="spinner"></div>
+        <span>Loading Vacancies...</span>
+      </div>
+      }
+
+      <div class="admin-table-wrap">
+        <table class="admin-data-table">
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>Vacancy Title</th>
+              <th>Category</th>
+              <th>Publish Date</th>
+              <th>Document / Size</th>
+              <th>Badge</th>
+              <th style="width: 140px; text-align: center;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (paginatedVacancies().length > 0) {
+              @for (vac of paginatedVacancies(); track vac.id; let idx = $index) {
+              <tr>
+                <td>{{ (currentPage() - 1) * pageSize() + idx + 1 }}</td>
+                <td>
+                  <div class="table-title-cell">
+                    <strong>{{ vac.title }}</strong>
+                    <span class="table-desc-text">{{ vac.desc }}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="cat-chip">{{ vac.category || 'General' }}</span>
+                </td>
+                <td>
+                  <span class="date-chip">{{ vac.date }}</span>
+                </td>
+                <td>
+                  <div class="doc-cell">
+                    <span class="doc-size">{{ vac.size }}</span>
+                    @if (vac.pdf) {
+                    <a [href]="vac.pdf" target="_blank" class="doc-link" title="Open document">View PDF</a>
+                    }
+                  </div>
+                </td>
+                <td>
+                  @if (vac.isNew) {
+                  <span class="new-tag">NEW</span>
+                  } @else {
+                  <span class="text-muted small">Standard</span>
+                  }
+                </td>
+                <td style="text-align: center;">
+                  <div class="action-btn-group">
+                    <button type="button" class="edit-btn" (click)="openEditModal(vac)" title="Edit Vacancy">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.5.5 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11z"/>
+                      </svg>
+                      Edit
+                    </button>
+                    <button type="button" class="del-btn" (click)="deleteVacancy(vac)" title="Delete Vacancy">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                        <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              }
+            } @else {
+              <tr>
+                <td colspan="7" class="empty-table-row">
+                  <div class="empty-cell">
+                    <p>No vacancies found matching your filters.</p>
+                    <button type="button" class="publish-btn" (click)="openAddModal()">Create First Vacancy</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SERVER SIDE PAGINATION FOOTER -->
+      <div class="server-pagination">
+        <div class="pagination-left">
+          <span>Page Size:</span>
+          <select [value]="pageSize()" (change)="onPageSizeChange($any($event.target).value)">
+            <option [value]="5">5</option>
+            <option [value]="10">10</option>
+            <option [value]="20">20</option>
+            <option [value]="50">50</option>
+          </select>
+          <span class="record-info">
+            Showing {{ totalRecords() > 0 ? (currentPage() - 1) * pageSize() + 1 : 0 }} to
+            {{ Math.min(currentPage() * pageSize(), totalRecords()) }} of {{ totalRecords() }} entries
+          </span>
+        </div>
+
+        <div class="pagination-right">
+          <button type="button" [disabled]="currentPage() === 1" (click)="goToPage(currentPage() - 1)" class="page-nav-btn">
+            Prev
+          </button>
+          <span class="page-badge">{{ currentPage() }} / {{ totalPages() }}</span>
+          <button type="button" [disabled]="currentPage() >= totalPages()" (click)="goToPage(currentPage() + 1)" class="page-nav-btn">
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================= -->
+<!-- ADD / EDIT VACANCY MODAL -->
+<!-- ================================================= -->
+@if (showModal()) {
+<div class="modal-backdrop" (click)="closeModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ isEditing() ? 'Edit Vacancy' : 'Create New Vacancy' }}</h3>
+      <button type="button" class="modal-close-btn" (click)="closeModal()">✕</button>
+    </div>
+
+    <form (submit)="$event.preventDefault(); saveVacancy()">
+      <div class="modal-body">
+
+        <!-- Title -->
+        <div class="form-group">
+          <label>Vacancy Title <span class="required">*</span></label>
+          <input #firstFormInput autofocus type="text" [(ngModel)]="title" name="title" placeholder="e.g. Advertisement for post of UDC on deputation" required />
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label>Brief Description <span class="required">*</span></label>
+          <textarea rows="3" [(ngModel)]="desc" name="desc" placeholder="Detailed vacancy summary or qualifications..." required></textarea>
+        </div>
+
+        <!-- Row: Category & Date -->
+        <div class="form-row">
+          <div class="form-group col-half">
+            <label>Category</label>
+            <select [(ngModel)]="category" name="category">
+              <option value="Deputation">Deputation</option>
+              <option value="Personal Talk">Personal Talk</option>
+              <option value="Direct Recruitment">Direct Recruitment</option>
+              <option value="Contractual">Contractual</option>
+              <option value="Consultant">Consultant</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+
+          <div class="form-group col-half">
+            <label>Publish Date (DD.MM.YYYY)</label>
+            <input type="text" [(ngModel)]="date" name="date" placeholder="15.01.2026" />
+          </div>
+        </div>
+
+        <!-- Row: Document PDF & Size -->
+        <div class="form-row">
+          <div class="form-group col-half">
+            <label>Upload Document / PDF File</label>
+            <div
+              class="custom-file-input"
+              [class.disabled]="!!selectedFileName()"
+              (click)="!selectedFileName() && vacFileInput.click()"
+            >
+              <input
+                #vacFileInput
+                type="file"
+                (change)="onFileSelected($event)"
+                accept=".pdf,application/pdf"
+                [disabled]="!!selectedFileName()"
+                style="display: none"
+              />
+              @if (!selectedFileName()) {
+                <div class="file-picker-placeholder">
+                  <span class="file-btn">Choose PDF</span>
+                  <span class="file-text">No file chosen</span>
+                </div>
+              } @else {
+                <div class="file-picker-selected">
+                  <span class="mini-pdf-badge">PDF</span>
+                  <span class="file-chosen-name" [title]="selectedFileName()">{{
+                    selectedFileName()
+                  }}</span>
+                  <button
+                    type="button"
+                    class="file-clear-btn"
+                    (click)="$event.stopPropagation(); removeFile(vacFileInput)"
+                    title="Remove file and upload new"
+                  >
+                    ✕
+                  </button>
+                </div>
+              }
+            </div>
+            @if (selectedFileName() || pdf) {
+              <div class="file-view-bottom">
+                <a
+                  [href]="getPDFUrl(pdf)"
+                  (click)="openViewFile(pdf); $event.preventDefault()"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="view-file-link"
+                  title="View attached document in new window"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <span>View File</span>
+                </a>
+              </div>
+            }
+            <span class="file-hint" style="margin-top: 8px;">Or paste URL below:</span>
+            <input
+              type="text"
+              [(ngModel)]="pdf"
+              name="pdf"
+              placeholder="assets/pdfs/vacancy.pdf"
+              (ngModelChange)="onPdfPathChange($event)"
+            />
+          </div>
+
+          <div class="form-group col-half">
+            <label>Document Size</label>
+            <input type="text" [(ngModel)]="size" name="size" placeholder="e.g. 1.80 MB or Web Link" />
+          </div>
+        </div>
+
+        <!-- Is New Checkbox -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="isNew" name="isNew" />
+            <span>Mark as "NEW" badge on website</span>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+        <button type="submit" class="btn-save">
+          {{ isEditing() ? 'Update Vacancy' : 'Create Vacancy' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+}

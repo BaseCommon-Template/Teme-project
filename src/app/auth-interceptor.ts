@@ -3,6 +3,7 @@ import { inject } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
 import { BehaviorSubject, catchError, filter, switchMap, take, tap, throwError } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from '../environments/environment';
 import { CryptoHelper } from './helpers/crypto-helper';
 import { AuthService } from './services/auth';
 
@@ -107,8 +108,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
 
   const redirectToUnauthorized = () => {
-    if (typeof window !== 'undefined' && !router.url.includes('/unauthrize')) {
-      router.navigate(['/unauthrize']);
+    if (typeof window !== 'undefined' && router.url !== '/') {
+      router.navigate(['/']);
     }
   };
 
@@ -158,9 +159,37 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     roleId = '';
   }
 
+  let targetUrl = req.url;
+  const isAbsoluteOrAsset =
+    targetUrl.startsWith('http://') ||
+    targetUrl.startsWith('https://') ||
+    targetUrl.startsWith('assets/') ||
+    targetUrl.startsWith('/assets/');
+
+  if (!isAbsoluteOrAsset) {
+    const base = environment.apiUrl.endsWith('/') ? environment.apiUrl : environment.apiUrl + '/';
+    const cleanPath = targetUrl.startsWith('/') ? targetUrl.substring(1) : targetUrl;
+    targetUrl = `${base}${cleanPath}`;
+  }
+
   const headersToSet: Record<string, string> = {};
 
-  if (token && token !== 'undefined' && token !== 'null' && token !== '') {
+  if (
+    !req.headers.has('Content-Type') &&
+    !req.headers.has('content-type') &&
+    !(req.body instanceof FormData)
+  ) {
+    headersToSet['Content-Type'] = 'application/json';
+  }
+
+  if (
+    !req.headers.has('Authorization') &&
+    !req.headers.has('authorization') &&
+    token &&
+    token !== 'undefined' &&
+    token !== 'null' &&
+    token !== ''
+  ) {
     headersToSet['Authorization'] = `Bearer ${token}`;
   }
 
@@ -168,12 +197,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     headersToSet['role-id'] = String(roleId);
   }
 
-  if (Object.keys(headersToSet).length > 0) {
-    req = req.clone({
-      setHeaders: headersToSet,
-      withCredentials: true,
-    });
-  }
+  req = req.clone({
+    url: targetUrl,
+    setHeaders: headersToSet,
+    withCredentials: true,
+  });
 
   return next(req).pipe(
     tap((event) => {

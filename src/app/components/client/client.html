@@ -1,0 +1,85 @@
+<section class="client-section" aria-label="Important Government Portals and Partner Links">
+  <div class="client-container">
+    <div
+      class="client-carousel-wrapper"
+      (mouseenter)="pauseAutoScroll()"
+      (mouseleave)="resumeAutoScroll()"
+      (focusin)="pauseAutoScroll()"
+      (focusout)="resumeAutoScroll()"
+    >
+      <!-- Left Chevron Navigation Arrow (<) -->
+      <button
+        type="button"
+        class="carousel-nav-btn prev-btn"
+        (click)="scrollPrev()"
+        aria-label="Previous client logos"
+      >
+        <svg
+          class="nav-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="15 19 8 12 15 5"></polyline>
+        </svg>
+      </button>
+
+      <!-- Carousel Viewport & Track -->
+      <div
+        class="carousel-track-container"
+        #carouselTrack
+        tabindex="0"
+        role="region"
+        aria-label="Important websites carousel"
+      >
+        <div class="carousel-track">
+          @for (client of clients; track client.id) {
+            <a
+              [href]="client.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="client-card"
+              [title]="client.name"
+              [attr.aria-label]="client.name"
+            >
+              <div class="card-logo-wrap">
+                <img
+                  [src]="client.image"
+                  [alt]="client.alt"
+                  class="client-logo-img"
+                  [class]="client.imgClass || ''"
+                  loading="lazy"
+                />
+              </div>
+            </a>
+          }
+        </div>
+      </div>
+
+      <!-- Right Chevron Navigation Arrow (>) -->
+      <button
+        type="button"
+        class="carousel-nav-btn next-btn"
+        (click)="scrollNext()"
+        aria-label="Next client logos"
+      >
+        <svg
+          class="nav-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="9 5 16 12 9 19"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>

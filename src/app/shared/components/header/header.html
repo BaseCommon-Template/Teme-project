@@ -1,45 +1,374 @@
 <header class="w-full bg-white border-b border-slate-200">
-  <div class="main-header">
-    <!-- Emblem and Ministry Title -->
-    <div class="header-left">
-      <img src="images/emblem-dark.png" alt="National Emblem of India" class="logo" />
-      <div>
-        <h3 class="hindi-title">Government of India</h3>
-        <span class="home-affairs">Ministry of Home Affairs</span>
+  <div class="header-container">
+    <div class="header-inner">
+      <!-- Ministry Branding -->
+      <div class="ministry-brand">
+        <a
+          routerLink="/"
+          class="brand-link"
+          aria-label="Directorate of Forensic Science Services, Ministry of Home Affairs Home"
+        >
+          <img
+            src="assets/images/Emblem1.svg"
+            alt="State Emblem of India"
+            class="national-emblem"
+          />
+          <div class="ministry-title">
+            <span class="brand-line-hi">गृह मंत्रालय</span>
+            <span class="brand-line-mha">Ministry of Home Affairs</span>
+            <strong class="brand-line-dfss">Directorate of Forensic Science Services</strong>
+          </div>
+        </a>
       </div>
-    </div>
 
-    <!-- Portal Central Title -->
-    <div class="portal-title-wrapper">
-      <a routerLink="/" class="no-underline hover:opacity-90 transition-opacity">
-        <h1 class="center-title">Complaint Extractor</h1>
-      </a>
-    </div>
-
-    <!-- Right Accessibility & Language Controls -->
-    <div class="right-icons">
-      <!-- Skip to main content icon -->
-      <button (click)="skipToContent()"
-        class="p-0 border-none bg-transparent cursor-pointer flex items-center justify-center hover:opacity-80 transition-opacity"
-        title="Skip to main content">
-        <img src="skip-content.svg" alt="Skip to main content" class="w-6 h-6 cursor-pointer" />
-      </button>
-
-      <!-- <span class="separator">|</span> -->
-
-      <!-- Bhashini Language Selector Placeholder / Icon -->
-      <!-- <div id="bhashini-placeholder" class="relative inline-block">
-        <button (click)="openBhashini()" type="button"
-          class="static-lang-btn flex cursor-pointer items-center p-1 bg-white border-none hover:opacity-80 transition-opacity"
-          title="Language Options">
-          <img src="language-icon.svg" alt="Language" class="h-7 w-7" />
+      <!-- Search bar -->
+      <form class="header-search" role="search" onsubmit="event.preventDefault()">
+        <input
+          type="search"
+          placeholder="Search portal, services, updates..."
+          aria-label="Search website"
+        />
+        <button type="submit" class="search-btn" aria-label="Submit search">
+          <svg
+            class="header-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
         </button>
-      </div> -->
+      </form>
 
-      <span class="separator">|</span>
+      <!-- Header utilities -->
+      <nav class="header-actions" aria-label="Quick utilities and accessibility">
+        <!-- 1. Skip to Main Content -->
+        <a
+          href="#main-content"
+          (click)="skipToContent()"
+          class="header-action-btn skip-btn"
+          aria-label="Skip to main content"
+          title="Skip to main content"
+        >
+          <svg
+            class="action-icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M8 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-2"></path>
+            <path d="M6 9V7a2 2 0 0 1 2-2"></path>
+            <path d="M2.5 12h7"></path>
+            <path d="M7 9.5l2.5 2.5L7 14.5"></path>
+            <line x1="13.5" y1="9" x2="17.5" y2="9"></line>
+            <line x1="13.5" y1="12" x2="17.5" y2="12"></line>
+            <line x1="13.5" y1="15" x2="16.5" y2="15"></line>
+          </svg>
+        </a>
 
-      <!-- Accessibility Control Widget -->
-      <app-accessibility-widget />
+        <span class="action-divider" aria-hidden="true"></span>
+
+        <!-- 2. Language Switcher (अ / A) -->
+        <div id="bhashini-placeholder" class="relative inline-flex items-center">
+          <button
+            type="button"
+            (click)="openBhashini()"
+            class="header-action-btn lang-btn static-lang-btn"
+            aria-label="Switch Language (Hindi / English)"
+            title="Language (अ / A)"
+          >
+            <span class="lang-stacked">
+              <span class="char-hi">अ</span>
+              <span class="char-en">A</span>
+            </span>
+          </button>
+        </div>
+
+        <span class="action-divider" aria-hidden="true"></span>
+
+        <!-- 3. Accessibility Options -->
+        <button
+          type="button"
+          class="header-action-btn access-btn"
+          (click)="toggleAccessibility()"
+          aria-label="Accessibility Options"
+          title="Accessibility Options"
+          [attr.aria-expanded]="isAccessibilityOpen()"
+          aria-haspopup="dialog"
+        >
+          <svg
+            class="action-icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="4" r="1.8"></circle>
+            <path
+              d="M6.5 8.5h11a1.5 1.5 0 0 1 1.5 1.5v0a1.5 1.5 0 0 1-1.2 1.47l-3.3.66v2.17l1.7 6.1a1 1 0 0 1-.96 1.3h-.08a1 1 0 0 1-.95-.74L13 16.5h-2l-1.16 4.46a1 1 0 0 1-.95.74h-.08a1 1 0 0 1-.96-1.3l1.7-6.1v-2.17l-3.3-.66A1.5 1.5 0 0 1 5 10v0a1.5 1.5 0 0 1 1.5-1.5z"
+            ></path>
+          </svg>
+        </button>
+      </nav>
     </div>
   </div>
+
+  <!-- Accessibility Off-Canvas Drawer Modal -->
+  @if (isAccessibilityOpen()) {
+    <div class="accessibility-backdrop" (click)="closeAccessibility()"></div>
+    <aside class="accessibility-drawer" role="dialog" aria-label="Accessibility Tools">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <svg
+            class="drawer-header-icon"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="4" r="1.8"></circle>
+            <path
+              d="M6.5 8.5h11a1.5 1.5 0 0 1 1.5 1.5v0a1.5 1.5 0 0 1-1.2 1.47l-3.3.66v2.17l1.7 6.1a1 1 0 0 1-.96 1.3h-.08a1 1 0 0 1-.95-.74L13 16.5h-2l-1.16 4.46a1 1 0 0 1-.95.74h-.08a1 1 0 0 1-.96-1.3l1.7-6.1v-2.17l-3.3-.66A1.5 1.5 0 0 1 5 10v0a1.5 1.5 0 0 1 1.5-1.5z"
+            ></path>
+          </svg>
+          <h2 class="drawer-title">Accessibility Tools</h2>
+        </div>
+        <button
+          type="button"
+          class="drawer-close-btn"
+          (click)="closeAccessibility()"
+          aria-label="Close accessibility tools"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="accessibility-grid">
+          <!-- 1. Dark Contrast -->
+          <button
+            type="button"
+            class="access-tile-btn"
+            [class.active]="isDarkContrast()"
+            (click)="toggleDarkContrast()"
+            [attr.aria-pressed]="isDarkContrast()"
+          >
+            <svg
+              class="tile-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"></path>
+            </svg>
+            <span class="tile-label">Dark Contrast</span>
+          </button>
+
+          <!-- 2. Invert Colors -->
+          <button
+            type="button"
+            class="access-tile-btn"
+            [class.active]="isInvert()"
+            (click)="toggleInvert()"
+            [attr.aria-pressed]="isInvert()"
+          >
+            <svg
+              class="tile-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8"></path>
+              <path d="M9 19.8V15m0 0H4.2m4.8 0-6 6"></path>
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+            <span class="tile-label">Invert Colors</span>
+          </button>
+
+          <!-- 3. Monochrome / Desaturate -->
+          <button
+            type="button"
+            class="access-tile-btn"
+            [class.active]="isSaturation()"
+            (click)="toggleSaturation()"
+            [attr.aria-pressed]="isSaturation()"
+          >
+            <svg
+              class="tile-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="2" x2="12" y2="22"></line>
+            </svg>
+            <span class="tile-label">Monochrome</span>
+          </button>
+
+          <!-- 4. Bigger Text -->
+          <button
+            type="button"
+            class="access-tile-btn"
+            [class.active]="fontScale() > 0"
+            (click)="increaseTextSize()"
+          >
+            <span class="tile-text-icon">A+</span>
+            <span class="tile-label">Bigger Text</span>
+          </button>
+
+          <!-- 5. Smaller Text -->
+          <button
+            type="button"
+            class="access-tile-btn"
+            [class.active]="fontScale() < 0"
+            (click)="decreaseTextSize()"
+          >
+            <span class="tile-text-icon">A-</span>
+            <span class="tile-label">Smaller Text</span>
+          </button>
+
+          <!-- 6. Highlight Links -->
+          <button
+            type="button"
+            class="access-tile-btn"
+            [class.active]="isHighlightLinks()"
+            (click)="toggleHighlightLinks()"
+            [attr.aria-pressed]="isHighlightLinks()"
+          >
+            <svg
+              class="tile-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span class="tile-label">Highlight Links</span>
+          </button>
+
+          <!-- 7. Hide Images -->
+          <button
+            type="button"
+            class="access-tile-btn"
+            [class.active]="isHideImages()"
+            (click)="toggleHideImages()"
+            [attr.aria-pressed]="isHideImages()"
+          >
+            <svg
+              class="tile-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="2" y1="2" x2="22" y2="22"></line>
+            </svg>
+            <span class="tile-label">Hide Images</span>
+          </button>
+
+          <!-- 8. Big Cursor -->
+          <button
+            type="button"
+            class="access-tile-btn"
+            [class.active]="isDefaultCursor()"
+            (click)="toggleDefaultCursor()"
+            [attr.aria-pressed]="isDefaultCursor()"
+          >
+            <svg
+              class="tile-icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m3 3 7 18 3-7 7-3L3 3z"></path>
+            </svg>
+            <span class="tile-label">Big Cursor</span>
+          </button>
+        </div>
+
+        <div class="drawer-reset-wrap">
+          <button type="button" class="access-reset-btn" (click)="resetAccessibility()">
+            <svg
+              class="reset-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>RESET ALL</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  }
 </header>

@@ -1,9 +1,8 @@
 import { Injectable, NgZone, Injector, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable, tap, throwError } from 'rxjs';
-import { environment } from '../../environments/environment';
 import { IdleService } from './idle-service';
 import { CryptoHelper } from '../helpers/crypto-helper';
 import { LoginService } from './login-service';
@@ -755,19 +754,8 @@ export class AuthService {
   performLogout(): void {
     const user = this.commonService.userdata || {};
     const userId = user && user.userautoId ? user.userautoId : 'unknown';
-    const token = this.getToken();
 
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-    });
-
-    if (token) {
-      headers = headers.set('Authorization', `Bearer ${token}`);
-    }
-
-    const apiUrl = environment.apiUrl.endsWith('/') ? environment.apiUrl : environment.apiUrl + '/';
-
-    this.http.post(apiUrl + 'Users/logout', {}, { headers }).subscribe({
+    this.http.post('Users/logout', {}).subscribe({
       next: () => {
         this.clearLocalData(userId);
       },
@@ -780,20 +768,8 @@ export class AuthService {
   }
 
   verifyOTPAPI(payload: any): Observable<any> {
-  const apiUrl = environment.apiUrl.endsWith('/')
-    ? environment.apiUrl
-    : environment.apiUrl + '/';
-
-  return this.http.post(
-    apiUrl + 'Users/VerifyLoginOTP',
-    payload,
-    {
-      headers: new HttpHeaders({
-        'Content-Type': 'application/json',
-      }),
-    }
-  );
-}
+    return this.http.post('Users/VerifyLoginOTP', payload);
+  }
 
   // =====================================================
   // CLEAR LOCAL DATA

@@ -532,7 +532,7 @@ export class RoleManagement implements OnInit, AfterViewInit {
         Swal.fire({
           icon: 'error',
           title: 'API Call Failed',
-          text: `Failed to fetch Role ID ${roleId}: ${err?.message || 'Server error'}`,
+          text: `Failed to fetch Role ID ${roleId}. Please try again.`,
         });
       },
     });
@@ -750,7 +750,7 @@ export class RoleManagement implements OnInit, AfterViewInit {
         Swal.fire({
           icon: 'warning',
           title: 'Encrypted Request Sent (API Notice)',
-          text: `Encrypted request was sent. Local table updated. Note: ${err?.message || 'Server error or CORS on staging endpoint'}`,
+          text: 'Encrypted request was sent. Local table updated.',
         });
       },
     });

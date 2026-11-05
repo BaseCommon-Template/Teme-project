@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, inject, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, inject, signal, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Menu, CreateMenuPayload, RolePermission } from '../../../core/models/menu.model';
@@ -13,6 +13,7 @@ import { Role } from '../../../core/models/role.model';
   styleUrl: './menu-modal.css',
 })
 export class MenuModalComponent implements OnInit, OnChanges {
+  @ViewChild('firstFormInput') firstFormInput?: ElementRef<HTMLInputElement>;
   @Input() isOpen = false;
   @Input() editingMenu: Menu | null = null;
   @Input() allMenus: Menu[] = [];
@@ -86,6 +87,12 @@ export class MenuModalComponent implements OnInit, OnChanges {
       this.syncRolePermissions();
       this.error.set(null);
       this.submitting.set(false);
+
+      if (this.isOpen) {
+        setTimeout(() => {
+          this.firstFormInput?.nativeElement?.focus();
+        }, 100);
+      }
     }
   }
 

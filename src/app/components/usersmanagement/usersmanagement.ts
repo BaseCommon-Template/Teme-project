@@ -2009,6 +2009,10 @@ export class Usersmanagement implements OnInit, AfterViewInit {
   }
 
   private getApiErrorMessage(error: any, fallback: string): string {
-    return error?.error?.message ?? error?.error?.Message ?? error?.message ?? fallback;
+    const raw = error?.error?.message ?? error?.error?.Message ?? (typeof error?.error === 'string' ? error.error : null);
+    if (typeof raw === 'string' && raw.trim() && !raw.includes('http://') && !raw.includes('https://') && !raw.includes('Http failure')) {
+      return raw.trim();
+    }
+    return fallback;
   }
 }

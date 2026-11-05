@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject, signal, OnInit, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -15,7 +15,8 @@ import { CryptoHelper } from '../../helpers/crypto-helper';
   templateUrl: './update-website-status.html',
   styleUrl: './update-website-status.css',
 })
-export class UpdateWebsiteStatusComponent implements OnInit {
+export class UpdateWebsiteStatusComponent implements OnInit, AfterViewInit {
+  @ViewChild('firstFormInput') firstFormInput?: ElementRef<HTMLButtonElement>;
   private readonly myProfileService = inject(MyProfileService);
   private readonly publicMenuService = inject(PublicMenuService);
 
@@ -28,6 +29,12 @@ export class UpdateWebsiteStatusComponent implements OnInit {
 
   ngOnInit(): void {
     this.getWebsiteStatus();
+  }
+
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      this.firstFormInput?.nativeElement?.focus();
+    }, 100);
   }
 
   private getWebsiteStatus(): void {
@@ -118,12 +125,10 @@ export class UpdateWebsiteStatusComponent implements OnInit {
         console.error('Error updating website status:', error);
 
         let errMsg = 'Failed to update website status.';
-        if (typeof error === 'string') {
+        if (typeof error === 'string' && !error.includes('http')) {
           errMsg = error;
-        } else if (error?.error?.message) {
+        } else if (error?.error?.message && typeof error.error.message === 'string' && !error.error.message.includes('http')) {
           errMsg = error.error.message;
-        } else if (error?.message) {
-          errMsg = error.message;
         }
 
         Swal.fire({

@@ -1,0 +1,349 @@
+<div class="tender-management-page">
+  <!-- ================================================= -->
+  <!-- PAGE TITLE -->
+  <!-- ================================================= -->
+  <div class="page-title">
+    <h2>Tenders Management</h2>
+  </div>
+
+  <div class="main-content">
+    <!-- ================================================= -->
+    <!-- BREADCRUMB -->
+    <!-- ================================================= -->
+    <div class="breadcrumb">
+      <span class="dashboard-link" routerLink="/dashboard"> Dashboard </span>
+      <span class="separator">›</span>
+      <strong>Tenders Management</strong>
+    </div>
+
+    <!-- ================================================= -->
+    <!-- QUICK STATS CARDS -->
+    <!-- ================================================= -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="stat-label">Total Tenders</span>
+          <span class="stat-val">{{ tenders().length }}</span>
+        </div>
+        <div class="stat-icon bg-blue">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/>
+            <path d="M4.5 9a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="stat-label">Filtered Tenders</span>
+          <span class="stat-val text-primary">{{ totalRecords() }}</span>
+        </div>
+        <div class="stat-icon bg-green">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M11.5 2a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5z"/>
+            <path d="M2 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-info">
+          <span class="stat-label">Public Page View</span>
+          <a routerLink="/tenders" target="_blank" class="preview-portal-btn">
+            Open /tenders ↗
+          </a>
+        </div>
+        <div class="stat-icon bg-orange">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/>
+            <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 0 0-4.243-4.243z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================= -->
+    <!-- TOOLBAR -->
+    <!-- ================================================= -->
+    <div class="toolbar">
+      <!-- LEFT -->
+      <div class="toolbar-left">
+        <!-- SEARCH -->
+        <div class="search-box">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" [ngModel]="searchText()" (ngModelChange)="onSearchChange($event)"
+            placeholder="Search tenders..." autocomplete="off" />
+          @if (searchText()) {
+          <button type="button" class="clear-search" (click)="onSearchChange('')">×</button>
+          }
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="toolbar-right">
+        <button type="button" class="reset-seed-btn" (click)="resetDefaults()" title="Restore default authentic tenders">
+          Reset Sample Data
+        </button>
+        <button type="button" class="publish-btn" (click)="openAddModal()">
+          + ADD TENDER
+        </button>
+      </div>
+    </div>
+
+    <!-- ================================================= -->
+    <!-- DATA TABLE -->
+    <!-- ================================================= -->
+    <div class="table-container">
+      @if (isLoading()) {
+      <div class="loading-overlay">
+        <div class="spinner"></div>
+        <span>Loading Tenders...</span>
+      </div>
+      }
+
+      <div class="admin-table-wrap">
+        <table class="admin-data-table">
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>Tender Reference ID</th>
+              <th>Tender Title</th>
+              <th>Publish Date</th>
+              <th>Expiry Date</th>
+              <th>Document / Size</th>
+              <th>Badge</th>
+              <th style="width: 140px; text-align: center;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (paginatedTenders().length > 0) {
+              @for (tnd of paginatedTenders(); track tnd.id; let idx = $index) {
+              <tr>
+                <td>{{ (currentPage() - 1) * pageSize() + idx + 1 }}</td>
+                <td>
+                  <span class="tender-ref-pill">{{ tnd.tenderId }}</span>
+                </td>
+                <td>
+                  <div class="table-title-cell">
+                    <strong>{{ tnd.title }}</strong>
+                  </div>
+                </td>
+                <td>
+                  <span class="date-chip">{{ tnd.publishDate }}</span>
+                </td>
+                <td>
+                  <span class="date-chip text-danger">{{ tnd.expiryDate }}</span>
+                </td>
+                <td>
+                  <div class="doc-cell">
+                    <span class="doc-size">{{ tnd.size }}</span>
+                    @if (tnd.pdf) {
+                    <a [href]="tnd.pdf" target="_blank" class="doc-link" title="Open PDF">View PDF</a>
+                    }
+                  </div>
+                </td>
+                <td>
+                  @if (tnd.isNew) {
+                  <span class="new-tag">NEW</span>
+                  } @else {
+                  <span class="text-muted small">Standard</span>
+                  }
+                </td>
+                <td style="text-align: center;">
+                  <div class="action-btn-group">
+                    <button type="button" class="edit-btn" (click)="openEditModal(tnd)" title="Edit Tender">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.5.5 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11z"/>
+                      </svg>
+                      Edit
+                    </button>
+                    <button type="button" class="del-btn" (click)="deleteTender(tnd)" title="Delete Tender">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                        <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              }
+            } @else {
+              <tr>
+                <td colspan="8" class="empty-table-row">
+                  <div class="empty-cell">
+                    <p>No tenders found matching your search query.</p>
+                    <button type="button" class="publish-btn" (click)="openAddModal()">Create First Tender</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SERVER SIDE PAGINATION FOOTER -->
+      <div class="server-pagination">
+        <div class="pagination-left">
+          <span>Page Size:</span>
+          <select [value]="pageSize()" (change)="onPageSizeChange($any($event.target).value)">
+            <option [value]="5">5</option>
+            <option [value]="10">10</option>
+            <option [value]="20">20</option>
+            <option [value]="50">50</option>
+          </select>
+          <span class="record-info">
+            Showing {{ totalRecords() > 0 ? (currentPage() - 1) * pageSize() + 1 : 0 }} to
+            {{ Math.min(currentPage() * pageSize(), totalRecords()) }} of {{ totalRecords() }} entries
+          </span>
+        </div>
+
+        <div class="pagination-right">
+          <button type="button" [disabled]="currentPage() === 1" (click)="goToPage(currentPage() - 1)" class="page-nav-btn">
+            Prev
+          </button>
+          <span class="page-badge">{{ currentPage() }} / {{ totalPages() }}</span>
+          <button type="button" [disabled]="currentPage() >= totalPages()" (click)="goToPage(currentPage() + 1)" class="page-nav-btn">
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================= -->
+<!-- ADD / EDIT TENDER MODAL -->
+<!-- ================================================= -->
+@if (showModal()) {
+<div class="modal-backdrop" (click)="closeModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ isEditing() ? 'Edit Tender' : 'Create New Tender' }}</h3>
+      <button type="button" class="modal-close-btn" (click)="closeModal()">✕</button>
+    </div>
+
+    <form (submit)="$event.preventDefault(); saveTender()">
+      <div class="modal-body">
+
+        <!-- Tender ID Reference -->
+        <div class="form-group">
+          <label>Tender Reference / ID <span class="required">*</span></label>
+          <input #firstFormInput autofocus type="text" [(ngModel)]="tenderId" name="tenderId" placeholder="e.g. DFSS/HQ/IT/NFDC-EOI/2026" required />
+        </div>
+
+        <!-- Title -->
+        <div class="form-group">
+          <label>Tender Title <span class="required">*</span></label>
+          <textarea rows="2" [(ngModel)]="title" name="title" placeholder="e.g. Expression of Interest : Establishment of Forensic Lab Equipment" required></textarea>
+        </div>
+
+        <!-- Row: Dates -->
+        <div class="form-row">
+          <div class="form-group col-half">
+            <label>Publish Date (DD.MM.YYYY)</label>
+            <input type="text" [(ngModel)]="publishDate" name="publishDate" placeholder="01.02.2026" />
+          </div>
+
+          <div class="form-group col-half">
+            <label>Expiry Date (DD.MM.YYYY)</label>
+            <input type="text" [(ngModel)]="expiryDate" name="expiryDate" placeholder="01.03.2026" />
+          </div>
+        </div>
+
+        <!-- Row: Document PDF & Size -->
+        <div class="form-row">
+          <div class="form-group col-half">
+            <label>Upload Tender Document (PDF)</label>
+            <div
+              class="custom-file-input"
+              [class.disabled]="!!selectedFileName()"
+              (click)="!selectedFileName() && tenderFileInput.click()"
+            >
+              <input
+                #tenderFileInput
+                type="file"
+                (change)="onFileSelected($event)"
+                accept=".pdf,application/pdf"
+                [disabled]="!!selectedFileName()"
+                style="display: none"
+              />
+              @if (!selectedFileName()) {
+                <div class="file-picker-placeholder">
+                  <span class="file-btn">Choose PDF</span>
+                  <span class="file-text">No file chosen</span>
+                </div>
+              } @else {
+                <div class="file-picker-selected">
+                  <span class="mini-pdf-badge">PDF</span>
+                  <span class="file-chosen-name" [title]="selectedFileName()">{{
+                    selectedFileName()
+                  }}</span>
+                  <button
+                    type="button"
+                    class="file-clear-btn"
+                    (click)="$event.stopPropagation(); removeFile(tenderFileInput)"
+                    title="Remove file and upload new"
+                  >
+                    ✕
+                  </button>
+                </div>
+              }
+            </div>
+            @if (selectedFileName() || pdf) {
+              <div class="file-view-bottom">
+                <a
+                  [href]="getPDFUrl(pdf)"
+                  (click)="openViewFile(pdf); $event.preventDefault()"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="view-file-link"
+                  title="View attached document in new window"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <span>View File</span>
+                </a>
+              </div>
+            }
+            <span class="file-hint" style="margin-top: 8px;">Or specify URL/Path:</span>
+            <input
+              type="text"
+              [(ngModel)]="pdf"
+              name="pdf"
+              placeholder="assets/pdfs/tender.pdf"
+              (ngModelChange)="onPdfPathChange($event)"
+            />
+          </div>
+
+          <div class="form-group col-half">
+            <label>Document Size</label>
+            <input type="text" [(ngModel)]="size" name="size" placeholder="e.g. 1.45 MB" />
+          </div>
+        </div>
+
+        <!-- Is New Checkbox -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="isNew" name="isNew" />
+            <span>Mark as "NEW" badge on public tenders page</span>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+        <button type="submit" class="btn-save">
+          {{ isEditing() ? 'Update Tender' : 'Create Tender' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+}

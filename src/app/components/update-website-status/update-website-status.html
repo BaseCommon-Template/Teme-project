@@ -38,7 +38,7 @@
           </div>
 
           <!-- TOGGLE SWITCH BUTTON -->
-          <button type="button" (click)="toggleWebsiteStatus()" role="switch" [attr.aria-checked]="isWebsiteOpen()"
+          <button #firstFormInput autofocus type="button" (click)="toggleWebsiteStatus()" role="switch" [attr.aria-checked]="isWebsiteOpen()"
             class="relative inline-flex h-8 w-15 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#1C4587] focus:ring-offset-2"
             [class.bg-emerald-500]="isWebsiteOpen()" [class.bg-slate-300]="!isWebsiteOpen()">
             <span class="sr-only">Toggle Website Status</span>

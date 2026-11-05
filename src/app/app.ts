@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal, HostListener } from '@angular/core';
 import { RouterOutlet, Router } from '@angular/router';
 import { HeaderComponent } from './shared/components/header/header';
 import { NavbarComponent } from './shared/components/navbar/navbar';
-import { FooterComponent } from './shared/components/footer/footer';
+import { Footer } from './shared/components/footer/footer';
 import { BackToTopComponent } from './shared/components/back-to-top/back-to-top';
 import { UnauthorizedDialogComponent } from './shared/components/unauthorized-dialog/unauthorized-dialog';
 import { AccessibilityService } from './core/services/accessibility';
@@ -23,7 +23,7 @@ import { PublicMenuService } from './services/public-menu';
     RouterOutlet,
     HeaderComponent,
     NavbarComponent,
-    FooterComponent,
+    Footer,
     BackToTopComponent,
     UnauthorizedDialogComponent,
   ],
@@ -293,39 +293,11 @@ export class App implements OnInit {
   }
 
   private checkWebsiteAccess(): void {
-    const currentUrl = this.router.url;
-
-    // Sirf home page par access check
-    if (currentUrl !== '/') {
-      this.hasWebsiteAccess.set(true);
-      this.isCheckingWebsiteAccess.set(false);
-      return;
-    }
-
-    this.isCheckingWebsiteAccess.set(true);
-
-    this.publicMenuService.checkWebsiteAccess().subscribe({
-      next: (response: any) => {
-        if (response?.code === 1) {
-          this.hasWebsiteAccess.set(true);
-        } else {
-          this.hasWebsiteAccess.set(false);
-        }
-
-        this.isCheckingWebsiteAccess.set(false);
-      },
-
-      error: (error) => {
-        console.error('Website Access API Error:', error);
-
-        this.hasWebsiteAccess.set(false);
-        this.isCheckingWebsiteAccess.set(false);
-      },
-    });
+    this.hasWebsiteAccess.set(true);
+    this.isCheckingWebsiteAccess.set(false);
   }
 
   private navigateAfterLogin(lowestRole: any, loginData?: any): void {
     const roleName = String(lowestRole?.RoleName || loginData?.userType).toLowerCase();
-
   }
 }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, signal, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UserFromAPI, CreateUserPayload, UserRoleItem } from '../../../core/models/user.model';
@@ -14,6 +14,7 @@ import { Role } from '../../../core/models/role.model';
   styleUrl: './user-modal.css',
 })
 export class UserModalComponent implements OnChanges {
+  @ViewChild('firstFormInput') firstFormInput?: ElementRef<HTMLInputElement>;
   @Input() isOpen = false;
   @Input() editingUser: UserFromAPI | null = null;
   @Input() entities: Entity[] = [];
@@ -84,6 +85,12 @@ export class UserModalComponent implements OnChanges {
       this.password = '';
       this.error.set(null);
       this.submitting.set(false);
+
+      if (this.isOpen) {
+        setTimeout(() => {
+          this.firstFormInput?.nativeElement?.focus();
+        }, 100);
+      }
     }
   }
 

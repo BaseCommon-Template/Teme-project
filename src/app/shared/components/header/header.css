@@ -125,3 +125,931 @@
     font-size: 20px;
   }
 }
+/* ==========================================================================
+   Ministry of Home Affairs - Government Header Styles
+   ========================================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.government-header {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  position: relative;
+  z-index: 100;
+}
+
+/* Tricolor Indian Flag Top Stripe */
+.tricolor-stripe {
+  display: flex;
+  height: 4px;
+  width: 100%;
+}
+
+.stripe-saffron {
+  flex: 1;
+  background-color: #1e60aa;
+}
+
+.stripe-white {
+  flex: 1;
+  background-color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.stripe-green {
+  flex: 1;
+  background-color: #138808;
+}
+
+/* Main Container Grid */
+.header-container {
+  width: 98%;
+  max-width: 98%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: auto minmax(220px, 360px) auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0px 0;
+}
+
+/* --------------------------------------------------------------------------
+   Ministry Branding (Emblem + Bilingual Titles)
+   -------------------------------------------------------------------------- */
+.ministry-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+
+.brand-link:hover {
+  opacity: 0.92;
+}
+
+.national-emblem {
+  height: 100px;
+  width: auto;
+  max-width: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
+}
+
+.ministry-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+
+.brand-line-hi {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.22;
+  letter-spacing: -0.1px;
+}
+
+.brand-line-mha {
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+  line-height: 1.22;
+  letter-spacing: 0.1px;
+}
+
+.brand-line-dfss {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0f295e;
+  line-height: 1.24;
+  letter-spacing: -0.15px;
+}
+
+.country-hi {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+}
+
+.country-en {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dept-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f295e;
+  line-height: 1.25;
+  margin-top: 2px;
+  letter-spacing: -0.2px;
+}
+
+/* --------------------------------------------------------------------------
+   Search Bar
+   -------------------------------------------------------------------------- */
+.header-search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 42px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+}
+
+.header-search:focus-within {
+  background: #ffffff;
+  border-color: #173679;
+  box-shadow: 0 0 0 3px rgba(23, 54, 121, 0.15);
+}
+
+.header-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.header-search input::placeholder {
+  color: #94a3b8;
+  font-size: 13.5px;
+}
+
+.search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #173679;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 4px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.search-btn:hover {
+  background: #e2e8f0;
+  color: #0c2340;
+}
+
+/* --------------------------------------------------------------------------
+   Partner Logos (Cyber Dost & MANAS)
+   -------------------------------------------------------------------------- */
+.partner-logos {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.partner-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.partner-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.partner-img {
+  display: block;
+  object-fit: contain;
+}
+
+.swachh-logo {
+  height: 144px;
+  width: auto;
+  max-width: 200px;
+}
+
+.g20-logo {
+  height: 144px;
+  width: auto;
+  max-width: 200px;
+}
+
+.cyber-logo {
+  height: 60px;
+  width: 60px;
+  border-radius: 50%;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
+}
+
+.manas-logo {
+  height: 52px;
+  width: auto;
+  max-width: 190px;
+}
+
+.partner-separator {
+  width: 1px;
+  height: 38px;
+  background: #e2e8f0;
+}
+
+/* --------------------------------------------------------------------------
+   Header Action Utilities (Skip to Content | अ/A | Accessibility)
+   -------------------------------------------------------------------------- */
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  color: #173679;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  border-radius: 4px;
+}
+
+.header-action-btn:hover {
+  color: #0c2340;
+  transform: translateY(-1px);
+}
+
+.header-action-btn:focus-visible {
+  outline: 2px solid #173679;
+  outline-offset: 2px;
+}
+
+.action-icon {
+  display: block;
+  flex-shrink: 0;
+  stroke: #173679;
+  transition: stroke 0.2s ease;
+}
+
+.header-action-btn:hover .action-icon {
+  stroke: #0c2340;
+}
+
+/* Vertical Divider | */
+.action-divider {
+  width: 1px;
+  height: 28px;
+  background-color: #173679;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+/* Grievance Action Link */
+.grievance-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #173679;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.grievance-btn .grievance-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #173679;
+  line-height: 1;
+}
+
+.grievance-btn:hover {
+  background-color: #f1f5f9;
+  color: #0c2340;
+}
+
+.grievance-btn:hover .grievance-label {
+  color: #0c2340;
+}
+
+/* Language Icon: Hindi 'अ' on top-left, Latin 'A' below to the right */
+.lang-btn {
+  padding: 2px 4px;
+}
+
+.lang-stacked {
+  display: inline-block;
+  position: relative;
+  width: 26px;
+  height: 28px;
+  line-height: 1;
+}
+
+.char-hi {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #173679;
+  line-height: 1;
+  font-family: Arial, 'Segoe UI', sans-serif;
+  transition: color 0.2s ease;
+}
+
+.char-en {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #173679;
+  line-height: 1;
+  font-family: Arial, 'Segoe UI', sans-serif;
+  transition: color 0.2s ease;
+}
+
+.header-action-btn:hover .char-hi,
+.header-action-btn:hover .char-en {
+  color: #0c2340;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout & Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .header-inner {
+    grid-template-columns: auto minmax(200px, 320px) auto;
+    gap: 16px;
+  }
+
+  .dept-title {
+    font-size: 18px;
+  }
+
+  .national-emblem {
+    height: 68px;
+  }
+
+  .partner-img {
+    height: 48px;
+    max-width: 130px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand actions'
+      'search search';
+    row-gap: 12px;
+    column-gap: 12px;
+    align-items: center;
+    padding: 10px 0 12px;
+  }
+
+  /* 1. Left Side: Compact Ministry Branding */
+  .ministry-brand {
+    grid-area: brand;
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .brand-link {
+    gap: 10px;
+  }
+
+  .national-emblem {
+    height: 50px;
+    max-width: 36px;
+  }
+
+  .country-hi {
+    font-size: 11px;
+    line-height: 1.15;
+  }
+
+  .country-en {
+    font-size: 10px;
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+  }
+
+  .dept-title {
+    font-size: 15px;
+    line-height: 1.2;
+    margin-top: 1px;
+  }
+
+  /* 2. Right Side: Compact Accessibility Actions */
+  .header-actions {
+    grid-area: actions;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    align-self: center;
+  }
+
+  .header-action-btn {
+    padding: 2px 4px;
+  }
+
+  .action-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .action-divider {
+    width: 1px;
+    height: 18px;
+  }
+
+  .lang-stacked {
+    width: 20px;
+    height: 20px;
+  }
+
+  .char-hi {
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .char-en {
+    font-size: 11px;
+    line-height: 1;
+    bottom: 0;
+    right: 0;
+  }
+
+  /* 3. Row 2: Full-width Search Bar */
+  .header-search {
+    grid-area: search;
+    width: 100%;
+    height: 38px;
+    margin: 0;
+  }
+
+  .header-search input {
+    font-size: 13px;
+    padding: 0 14px;
+  }
+
+  /* 4. Row 3: Centered Partner Logos */
+  .partner-logos {
+    grid-area: partners;
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+  }
+
+  .swachh-logo {
+    height: 42px;
+    max-width: 90px;
+  }
+
+  .g20-logo {
+    height: 42px;
+    max-width: 70px;
+  }
+
+  .cyber-logo {
+    height: 42px;
+    width: 42px;
+  }
+
+  .manas-logo {
+    height: 36px;
+    max-width: 130px;
+  }
+
+  .partner-separator {
+    height: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    row-gap: 10px;
+    column-gap: 8px;
+    padding: 8px 0 10px;
+  }
+
+  .brand-link {
+    gap: 8px;
+  }
+
+  .national-emblem {
+    height: 42px;
+    max-width: 30px;
+  }
+
+  .brand-line-hi {
+    font-size: 11.5px;
+  }
+
+  .brand-line-mha {
+    font-size: 10px;
+  }
+
+  .brand-line-dfss {
+    font-size: 11px;
+  }
+
+  .country-hi {
+    font-size: 9.5px;
+  }
+
+  .country-en {
+    font-size: 9px;
+  }
+
+  .dept-title {
+    font-size: 13px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .grievance-btn .grievance-label {
+    display: none;
+  }
+
+  .action-icon {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .action-divider {
+    height: 15px;
+  }
+
+  .lang-stacked {
+    width: 18px;
+    height: 18px;
+  }
+
+  .char-hi {
+    font-size: 12.5px;
+  }
+
+  .char-en {
+    font-size: 9.5px;
+  }
+
+  .swachh-logo {
+    height: 34px;
+    max-width: 75px;
+  }
+
+  .g20-logo {
+    height: 34px;
+    max-width: 60px;
+  }
+
+  .cyber-logo {
+    height: 36px;
+    width: 36px;
+  }
+
+  .manas-logo {
+    height: 32px;
+    max-width: 115px;
+  }
+}
+
+/* ==========================================================================
+   Accessibility Controls Off-Canvas Drawer (Matching Government Portal UI)
+   ========================================================================== */
+
+.accessibility-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 9998;
+}
+
+.accessibility-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  max-width: 90vw;
+  height: 100vh;
+  background-color: #ffffff;
+  box-shadow: -6px 0 24px rgba(15, 23, 42, 0.15);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Drawer Header */
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.drawer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drawer-header-icon {
+  stroke: #173679;
+  flex-shrink: 0;
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.2px;
+}
+
+.drawer-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.drawer-close-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Drawer Body & 8-Tile Grid */
+.drawer-body {
+  padding: 22px;
+  flex: 1;
+}
+
+.accessibility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.access-tile-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 88px;
+  padding: 14px 8px;
+  background-color: #ffffff;
+  border: 1.5px solid #173679;
+  border-radius: 10px;
+  color: #173679;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.access-tile-btn:hover:not(.active) {
+  background-color: #f0f4fa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(23, 54, 121, 0.1);
+}
+
+.access-tile-btn:active {
+  transform: scale(0.97);
+}
+
+/* Active Selected State */
+.access-tile-btn.active {
+  background-color: #173679;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(23, 54, 121, 0.25);
+}
+
+.access-tile-btn.active .tile-icon {
+  stroke: #ffffff;
+}
+
+.access-tile-btn.active .tile-text-icon {
+  color: #ffffff;
+}
+
+.tile-icon {
+  display: block;
+  stroke: #173679;
+  flex-shrink: 0;
+  transition: stroke 0.2s ease;
+}
+
+.tile-text-icon {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 28px;
+  height: 28px;
+  color: #173679;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.tile-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Reset Button */
+.drawer-reset-wrap {
+  margin-top: 18px;
+}
+
+.access-reset-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  background-color: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  color: #173679;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.access-reset-btn:hover {
+  background-color: #e2e8f0;
+  color: #0c2340;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.access-reset-btn:active {
+  transform: scale(0.98);
+}
+
+.reset-icon {
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+
+/* ==========================================================================
+   Global Accessibility Action Modes (Applied to document body & html)
+   ========================================================================== */
+
+::ng-deep body.dark-contrast-mode {
+  background-color: #0b0f19 !important;
+  color: #f8fafc !important;
+  filter: contrast(140%) !important;
+}
+
+::ng-deep body.dark-contrast-mode .government-header {
+  background-color: #111827 !important;
+  border-bottom-color: #374151 !important;
+}
+
+::ng-deep body.dark-contrast-mode .dept-title,
+::ng-deep body.dark-contrast-mode .country-en,
+::ng-deep body.dark-contrast-mode .header-action-btn,
+::ng-deep body.dark-contrast-mode .char-hi,
+::ng-deep body.dark-contrast-mode .char-en {
+  color: #f8fafc !important;
+}
+
+::ng-deep body.dark-contrast-mode .action-divider {
+  background-color: #4b5563 !important;
+}
+
+::ng-deep body.dark-contrast-mode .action-icon {
+  stroke: #f8fafc !important;
+}
+
+::ng-deep body.invert-mode {
+  filter: invert(100%) hue-rotate(180deg) !important;
+  background-color: #000000 !important;
+}
+
+::ng-deep body.saturation-mode {
+  filter: grayscale(100%) !important;
+}
+
+::ng-deep body.highlight-links-mode a {
+  background-color: #fef08a !important;
+  color: #000000 !important;
+  text-decoration: underline !important;
+  font-weight: 700 !important;
+}
+
+::ng-deep body.hide-images-mode img:not(.national-emblem):not(.partner-img) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+::ng-deep body.big-cursor-mode,
+::ng-deep body.big-cursor-mode * {
+  cursor: crosshair !important;
+}
+
+::ng-deep html.font-scale-pos-1 {
+  font-size: 112% !important;
+}
+::ng-deep html.font-scale-pos-2 {
+  font-size: 122% !important;
+}
+::ng-deep html.font-scale-pos-3 {
+  font-size: 132% !important;
+}
+::ng-deep html.font-scale-neg-1 {
+  font-size: 92% !important;
+}
+::ng-deep html.font-scale-neg-2 {
+  font-size: 84% !important;
+}

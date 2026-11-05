@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, Observable, tap } from 'rxjs';
 import { Menu, MenusResponse, CreateMenuPayload, MenuPermission } from '../models/menu.model';
@@ -75,6 +75,29 @@ function mapControllerToRoute(path: any): string {
   if (lower === '/masters/agniveerpostmaster') return '/masters/agniveerpostmaster';
   if (lower === '/masters/schedulemanagement') return '/masters/schedulemanagement';
   if (lower === '/masters/update-website-status') return '/masters/update-website-status';
+
+  if (lower === '/masters/offerings') return '/masters/offerings';
+
+  if (
+    lower === '/masters/offeringscategories' ||
+    lower === '/masters/offerings-categories' ||
+    lower === '/masters/offering-categories' ||
+    lower === '/masters/offeringcategories'
+  ) {
+    return '/masters/offerings-categories';
+  }
+
+  if (
+    lower === '/masters/documentscategories' ||
+    lower === '/masters/documents-categories' ||
+    lower === '/masters/document-categories' ||
+    lower === '/masters/documentcategories' ||
+    lower === '/masters/documents -categories'
+  ) {
+    return '/masters/documents-categories';
+  }
+
+  if (lower === '/masters/documents') return '/masters/documents';
 
   if (!p.startsWith('http://') && !p.startsWith('https://')) {
     return lower;
@@ -291,7 +314,24 @@ function buildMenuTree(menus: Menu[]): Menu[] {
       menu.parent_menu_id === 0 ||
       !map.has(menu.parent_menu_id)
     ) {
-      roots.push(menu);
+      let fallbackParent: Menu | undefined;
+      if (menu.parent_menu_id && !map.has(menu.parent_menu_id)) {
+        fallbackParent = Array.from(map.values()).find(
+          (p) =>
+            p.menu_id !== menu.menu_id &&
+            (p.parent_menu_id === null || p.parent_menu_id === 0) &&
+            ((p.app_router_path &&
+              p.app_router_path !== '/' &&
+              menu.app_router_path.startsWith(p.app_router_path + '/')) ||
+              (/documents/i.test(p.menu_name) && /documents/i.test(menu.app_router_path))),
+        );
+      }
+
+      if (fallbackParent) {
+        fallbackParent.children = [...(fallbackParent.children ?? []), menu];
+      } else {
+        roots.push(menu);
+      }
     } else {
       const parent = map.get(menu.parent_menu_id)!;
       parent.children = [...(parent.children ?? []), menu];
@@ -456,11 +496,12 @@ export class MenuService {
         const url = event.urlAfterRedirects || event.url;
         this.currentUrlSignal.set(url);
 
-        // Do not call GetByRole on / or auth/login or for unauthenticated public routes
-        if (!this.isExcludedRoute(url)) {
-          if (!this.isUserLoggedIn()) {
-            this.refresh();
+        if (!this.isUserLoggedIn()) {
+          if (this.navbarMenusSignal().length === 0) {
+            this.loadPublicMenus();
           }
+        } else if (!this.isExcludedRoute(url)) {
+          this.refresh();
         }
       });
 
@@ -468,7 +509,7 @@ export class MenuService {
     if (typeof window !== 'undefined') {
       const cached = sessionStorage.getItem('menudata');
 
-      if (cached) {
+      if (cached && this.isUserLoggedIn()) {
         try {
           const parsedMenu = JSON.parse(cached);
 
@@ -491,9 +532,11 @@ export class MenuService {
       }
     }
 
-    // Call API on startup only if not on excluded routes (/ and auth/login)
-    if (!this.isExcludedRoute()) {
-      if (!this.isUserLoggedIn() || this.allMenusSignal().length === 0) {
+    // Call API on startup: public menus if unauthenticated, role menus if authenticated
+    if (!this.isUserLoggedIn()) {
+      this.loadPublicMenus();
+    } else if (!this.isExcludedRoute()) {
+      if (this.allMenusSignal().length === 0) {
         this.refresh();
       }
     }
@@ -624,8 +667,89 @@ export class MenuService {
     this.isLoading.set(false);
   }
 
+  loadPublicMenus(force = false): void {
+    if (typeof window !== 'undefined' && !force) {
+      const cached = sessionStorage.getItem('public_menus');
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            this.patchMenus(parsed);
+            return;
+          }
+        } catch (e) {
+          sessionStorage.removeItem('public_menus');
+        }
+      }
+    }
+
+    if (this.isLoading() && !force) {
+      return;
+    }
+
+    this.isLoading.set(true);
+    this.error.set(null);
+
+    const endpoint = this.getApiUrl(API_ENDPOINTS.GET_MENU_PUBLIC);
+    const payload = {};
+    const encrypted = CryptoHelper.encrypt(JSON.stringify(payload));
+    const bodyToSend = JSON.stringify(encrypted);
+
+    this.http.post<any>(endpoint, bodyToSend).subscribe({
+      next: (res) => {
+        this.isLoading.set(false);
+        if (res && res.code !== undefined && res.code !== 1) {
+          console.error('❌ Public Menu API returned error:', res);
+          this.error.set(res?.message || 'Failed to load public menus');
+          this.redirectToHome();
+          return;
+        }
+
+        if (res && (res.code === 1 || res.code)) {
+          try {
+            const data = CryptoHelper.decrypt(res.data);
+            const parsed = typeof data === 'string' ? JSON.parse(data) : data;
+            const menus = parsed?.menus ?? parsed?.data ?? parsed;
+            if (Array.isArray(menus) && menus.length > 0) {
+              if (typeof window !== 'undefined') {
+                sessionStorage.setItem('public_menus', JSON.stringify(menus));
+              }
+              this.patchMenus(menus);
+            }
+          } catch (e) {
+            console.error('❌ Failed to decrypt/parse public menus:', e);
+            this.redirectToHome();
+          }
+        } else if (res && (Array.isArray(res) || res.data || res.menus)) {
+          this.patchMenus(res);
+        }
+      },
+      error: (err) => {
+        console.error('❌ Public Menu API Error:', err);
+        this.error.set(err.message || 'Failed to load public menus');
+        this.isLoading.set(false);
+        this.redirectToHome();
+      },
+    });
+  }
+
+  private redirectToHome(): void {
+    if (typeof window !== 'undefined') {
+      const currentUrl = (this.router.url || '').split('?')[0].split('#')[0];
+      if (currentUrl !== '/' && currentUrl !== '') {
+        this.router.navigate(['/']);
+      }
+    }
+  }
+
   refresh(force = false): void {
-    // Never call GetByRole API on / or auth/login
+    // When not logged in, fetch public menus
+    if (!this.isUserLoggedIn()) {
+      this.loadPublicMenus(force);
+      return;
+    }
+
+    // Never call GetByRole API on auth/login routes
     if (this.isExcludedRoute()) {
       this.isLoading.set(false);
       return;
@@ -675,6 +799,7 @@ export class MenuService {
     if (!roleId) {
       console.warn('⚠️ Role ID missing. GetByRole API not called.');
       this.isLoading.set(false);
+      this.redirectToHome();
       return;
     }
 
@@ -687,29 +812,26 @@ export class MenuService {
     payload = CryptoHelper.encrypt(payload);
     payload = JSON.stringify(payload);
 
-    let headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-    });
-
-    const token = this.authService.getToken();
-
-    if (token) {
-      headers = headers.set('Authorization', `Bearer ${token}`);
-    }
-
-    this.http.post<any>(endpoint, payload, { headers }).subscribe({
+    this.http.post<any>(endpoint, payload).subscribe({
       next: (res) => {
-        // console.log('🔥 FULL MENU API RESPONSE:', res);
+        if (res && res.code !== undefined && res.code !== 1) {
+          console.error('❌ GetByRole API returned error:', res);
+          this.error.set(res?.message || 'Failed to load menus');
+          this.allMenusSignal.set([]);
+          this.navbarMenusSignal.set([]);
+          this.isLoading.set(false);
+          this.redirectToHome();
+          return;
+        }
 
         let rawData = res?.data ?? res?.menus ?? res;
-
-        // console.log('🔥 ROLE ID SENT:', roleId);
-        // console.log('🔥 RAW DATA BEFORE PATCH:', rawData);
 
         // Decrypt + normalize menu
         const menus = this.patchMenus(rawData, roleId);
 
-        // console.log('🔥 FINAL MENUS:', menus);
+        if (this.isUserLoggedIn() && (!menus || menus.length === 0)) {
+          this.redirectToHome();
+        }
 
         // Store DECRYPTED/NORMALIZED menus in sessionStorage
         if (this.isUserLoggedIn() && typeof window !== 'undefined') {
@@ -717,8 +839,6 @@ export class MenuService {
             sessionStorage.removeItem('menudata');
 
             sessionStorage.setItem('menudata', JSON.stringify(menus));
-
-            // console.log('✅ Menu saved in sessionStorage:', menus);
           } catch (error) {
             console.error('❌ Failed to cache menus:', error);
           }
@@ -731,6 +851,7 @@ export class MenuService {
         this.allMenusSignal.set([]);
         this.navbarMenusSignal.set([]);
         this.isLoading.set(false);
+        this.redirectToHome();
       },
     });
   }

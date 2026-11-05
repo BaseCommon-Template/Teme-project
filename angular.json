@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "complaintextractor": {
+    "cmsadminweb": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -19,7 +19,7 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
-            "baseHref": "/complaintextractionweb/",
+            "baseHref": "/cmsadminweb/",
             "assets": [
               {
                 "glob": "**/*",
@@ -80,10 +80,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "complaintextractor:build:production"
+              "buildTarget": "cmsadminweb:build:production"
             },
             "development": {
-              "buildTarget": "complaintextractor:build:development"
+              "buildTarget": "cmsadminweb:build:development"
             }
           },
           "defaultConfiguration": "development"

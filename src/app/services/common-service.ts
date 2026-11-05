@@ -2,8 +2,7 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
 import { CryptoHelper } from '../helpers/crypto-helper';
-import { environment } from '../../environments/environment';
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
 
 @Injectable({
@@ -15,10 +14,6 @@ export class CommonService {
   langData: any = '';
   menuList: any = [];
   token: any = '';
-  apiURL: any = environment.apiUrl;
-  headers = new HttpHeaders({ 'content-Type': 'application/json' });
-
-  options = { headers: this.headers };
 
   constructor(
     private router: Router,
@@ -80,20 +75,6 @@ export class CommonService {
     const errorMsg = error?.error?.message || error?.message || 'An unknown error occurred';
     /* console.error(errorMsg) */ return throwError(() => errorMsg);
   }
-  private getEndpointUrl(endpoint: string): string {
-    if (endpoint.startsWith('http://') || endpoint.startsWith('https://')) {
-      return endpoint;
-    }
-    const base = this.apiURL.endsWith('/') ? this.apiURL : this.apiURL + '/';
-    let path = endpoint.startsWith('/') ? endpoint.slice(1) : endpoint;
-
-    // If base URL already includes 'api/' and path also starts with 'api/', avoid duplicate 'api/'
-    if (base.endsWith('api/') && path.startsWith('api/')) {
-      path = path.slice(4);
-    }
-
-    return base + path;
-  }
   buildMenuTree(data: any[]) {
     if (!Array.isArray(data)) return [];
 
@@ -130,7 +111,19 @@ export class CommonService {
       }
       // Child menu
       else {
-        const parent = menuMap.get(parentId);
+        let parent = menuMap.get(parentId);
+        if (!parent) {
+          const currentUrl = String(
+            item.controller_name ?? item.ControllerName ?? item.link ?? item.url ?? '',
+          );
+          if (currentUrl.startsWith('/documents/') || currentUrl.startsWith('documents/')) {
+            parent = Array.from(menuMap.values()).find(
+              (p) =>
+                Number(p.menu_id ?? p.MenuId) === 69 ||
+                /documents/i.test(p.menu_name ?? p.MenuName ?? ''),
+            );
+          }
+        }
 
         if (parent) {
           parent.children.push(currentMenu);
@@ -173,7 +166,7 @@ export class CommonService {
 
   getState(param: any = {}) {
     return this.http
-      .post(this.getEndpointUrl('/State/GetAll'), param, this.options)
+      .post('State/GetAll', param)
       .pipe(catchError(this.handleError));
   }
 }

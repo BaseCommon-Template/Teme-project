@@ -1,0 +1,351 @@
+<div class="documents-page">
+  <!-- PAGE TITLE -->
+  <div class="page-title">
+    <h2>Documents</h2>
+  </div>
+
+  <div class="main-content">
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <a routerLink="/dashboard" class="dashboard-link">Dashboard</a>
+      <span class="separator">›</span>
+      <strong>Masters</strong>
+      <span class="separator">›</span>
+      <strong>Documents</strong>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <!-- SEARCH -->
+        <div class="search-box">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            [ngModel]="searchText()"
+            (ngModelChange)="onSearchChange($event)"
+            placeholder="Search documents..."
+            autocomplete="off"
+          />
+          @if (searchText()) {
+            <button type="button" class="clear-search" (click)="onSearchChange('')">×</button>
+          }
+        </div>
+
+        <!-- CATEGORY FILTER DROPDOWN -->
+        <div class="filter-dropdown">
+          <label>Category:</label>
+          <select
+            [ngModel]="selectedCategoryFilter()"
+            (ngModelChange)="onCategoryFilterChange($event)"
+          >
+            <option value="All">All Categories</option>
+            @for (c of docCategories(); track c.document_category_id) {
+              <option [value]="c.document_category_name">{{ c.document_category_name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <button type="button" class="publish-btn" (click)="openAddModal()">+ ADD DOCUMENT</button>
+      </div>
+    </div>
+
+    <!-- AG GRID TABLE CONTAINER WITH LOADER -->
+    <div class="table-container" style="position: relative">
+      @if (isLoading()) {
+        <div class="loading-overlay">
+          <div class="spinner"></div>
+          <span class="loading-text">Loading Documents...</span>
+        </div>
+      }
+
+      <div class="ag-theme-quartz offerings-grid">
+        <ag-grid-angular
+          style="width: 100%; height: 100%"
+          [rowData]="pagedDocuments()"
+          [columnDefs]="colDefs"
+          [defaultColDef]="defaultColDef"
+          [rowHeight]="rowHeight"
+          [headerHeight]="headerHeight"
+          [pagination]="false"
+          (gridReady)="onGridReady($event)"
+          (cellClicked)="onCellClicked($event)"
+        />
+      </div>
+
+      <!-- PAGINATION FOOTER -->
+      <div class="server-pagination">
+        <div class="pagination-left">
+          <span>Page Size:</span>
+          <select [value]="pageSize()" (change)="onPageSizeChange($any($event.target).value)">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+          <span class="record-info">
+            {{ totalRecords() > 0 ? (currentPage() - 1) * pageSize() + 1 : 0 }}
+            to
+            {{ totalRecords() > 0 ? Math.min(currentPage() * pageSize(), totalRecords()) : 0 }}
+            of {{ totalRecords() }}
+          </span>
+        </div>
+
+        <div class="pagination-right">
+          <button
+            type="button"
+            [disabled]="currentPage() <= 1"
+            (click)="goToPage(1)"
+            title="First Page"
+          >
+            «
+          </button>
+          <button
+            type="button"
+            [disabled]="currentPage() <= 1"
+            (click)="goToPage(currentPage() - 1)"
+            title="Previous Page"
+          >
+            ‹
+          </button>
+          <span class="page-text"> Page {{ currentPage() }} of {{ totalPages() || 0 }} </span>
+          <button
+            type="button"
+            [disabled]="currentPage() >= totalPages() || totalPages() === 0"
+            (click)="goToPage(currentPage() + 1)"
+            title="Next Page"
+          >
+            ›
+          </button>
+          <button
+            type="button"
+            [disabled]="currentPage() >= totalPages() || totalPages() === 0"
+            (click)="goToPage(totalPages())"
+            title="Last Page"
+          >
+            »
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD / EDIT DOCUMENT ITEM -->
+@if (showModal()) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div class="modal-dialog modal-dialog-lg" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ isEditing() ? 'Edit Document' : 'Add New Document' }}</h3>
+        <button type="button" class="modal-close-btn" (click)="closeModal()">✕</button>
+      </div>
+
+      <form (submit)="$event.preventDefault(); saveDocument()">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group col-half">
+              <label>Document ID / Reference <span class="required">*</span></label>
+              <input
+                #firstFormInput
+                type="text"
+                [(ngModel)]="doc_id"
+                name="doc_id"
+                placeholder="e.g. Comment 0989 or Order98/01"
+                required
+                autofocus
+              />
+            </div>
+
+            <div class="form-group col-half">
+              <label>Document Category <span class="required">*</span></label>
+              <select
+                [ngModel]="doc_cat_select_id"
+                (ngModelChange)="onDocCategorySelect($event)"
+                name="doc_cat_select_id"
+                required
+              >
+                @for (c of docCategories(); track c.document_category_id) {
+                  <option [value]="c.document_category_id">{{ c.document_category_name }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Document Title <span class="required">*</span></label>
+            <input
+              type="text"
+              [(ngModel)]="doc_title"
+              name="doc_title"
+              placeholder="e.g. Invitation for Comments on Draft Policy"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea
+              rows="2"
+              [(ngModel)]="doc_desc"
+              name="doc_desc"
+              placeholder="Detailed description of the document notice..."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-half">
+              <label>Publish Date</label>
+              <input type="date" [(ngModel)]="doc_publish_date" name="doc_publish_date" />
+            </div>
+
+            <div class="form-group col-half">
+              <label>Expiry Date (Leave empty if none)</label>
+              <input type="date" [(ngModel)]="doc_expiry_date" name="doc_expiry_date" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-half">
+              <label>Link Type <span class="required">*</span></label>
+              <select [(ngModel)]="doc_link_type" name="doc_link_type">
+                <option value="external">external</option>
+                <option value="internal">internal</option>
+                <option value="file">File</option>
+              </select>
+            </div>
+
+            @if (doc_link_type === 'file' || doc_link_type === 'File') {
+              <div class="form-group col-half">
+                <label>Upload PDF File <span class="required">*</span></label>
+                <div
+                  class="custom-file-input"
+                  [class.disabled]="!!selectedFileName()"
+                  [class.uploading]="isUploadingFile()"
+                  (click)="!isUploadingFile() && !selectedFileName() && pdfDocFileInput.click()"
+                >
+                  <input
+                    #pdfDocFileInput
+                    type="file"
+                    (change)="onFileSelected($event)"
+                    accept=".pdf,application/pdf"
+                    [disabled]="!!selectedFileName()"
+                    style="display: none"
+                  />
+                  @if (isUploadingFile()) {
+                    <div class="file-picker-placeholder">
+                      <span class="file-btn" style="background: #2563eb; color: #ffffff"
+                        >Uploading...</span
+                      >
+                      <span class="file-text">Uploading to server...</span>
+                    </div>
+                  } @else if (!selectedFileName()) {
+                    <div class="file-picker-placeholder">
+                      <span class="file-btn">Choose PDF</span>
+                      <span class="file-text">No file chosen</span>
+                    </div>
+                  } @else {
+                    <div class="file-picker-selected">
+                      <span class="mini-pdf-badge">PDF</span>
+                      <span class="file-chosen-name" [title]="selectedFileName()">{{
+                        selectedFileName()
+                      }}</span>
+                      <button
+                        type="button"
+                        class="file-clear-btn"
+                        (click)="$event.stopPropagation(); removeFile(pdfDocFileInput)"
+                        title="Remove file and upload new"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  }
+                </div>
+                @if (selectedFileName() || doc_link_path) {
+                  <div class="file-view-bottom">
+                    <a
+                      [href]="getPDFUrl(doc_link_path)"
+                      (click)="openViewFile(doc_link_path); $event.preventDefault()"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="view-file-link"
+                      title="View attached document in new window"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <span>View File</span>
+                    </a>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="form-group col-half">
+                <label>Link / Path URL <span class="required">*</span></label>
+                <input
+                  type="text"
+                  [(ngModel)]="doc_link_path"
+                  name="doc_link_path"
+                  placeholder="https://example.gov.in/comments-invited or /documents/view"
+                  required
+                />
+              </div>
+            }
+          </div>
+
+          @if (doc_link_type === 'file' || doc_link_type === 'File') {
+            <div class="form-row">
+              <div class="form-group col-half">
+                <label>File Size Display</label>
+                <input
+                  type="text"
+                  [(ngModel)]="doc_size"
+                  name="doc_size"
+                  placeholder="e.g. 1.80 MB"
+                />
+              </div>
+
+              <div class="form-group col-half">
+                <label class="checkbox-label" style="margin-top: 28px">
+                  <input type="checkbox" [(ngModel)]="doc_isactive" name="doc_isactive" />
+                  <span>Is Active</span>
+                </label>
+              </div>
+            </div>
+          } @else {
+            <div class="form-row">
+              <div class="form-group col-half">
+                <label class="checkbox-label">
+                  <input type="checkbox" [(ngModel)]="doc_isactive" name="doc_isactive" />
+                  <span>Is Active</span>
+                </label>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn-save">
+            {{ isEditing() ? 'Update Document' : 'Save Document' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

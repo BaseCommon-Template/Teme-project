@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -13,6 +13,7 @@ import { MenuService } from '../../../../core/services/menu';
   styleUrl: './profiledropdown.css',
 })
 export class ProfileDropdownComponent {
+  @ViewChild('firstFormInput') firstFormInput?: ElementRef<HTMLInputElement>;
   @Input() isOpen = false;
   @Input() userName = '';
   @Input() userDesignation = '';
@@ -154,6 +155,9 @@ export class ProfileDropdownComponent {
     this.showConfirmPassword = false;
 
     this.isChangePasswordModalOpen = true;
+    setTimeout(() => {
+      this.firstFormInput?.nativeElement?.focus();
+    }, 100);
   }
   closeChangePasswordModal(): void {
     this.isChangePasswordModalOpen = false;

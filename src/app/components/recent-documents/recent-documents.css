@@ -1,0 +1,343 @@
+/* ==========================================================================
+   Recent Documents, User Personas & Important Links Component
+   Matches National Portal / MHA Layout Specification
+   ========================================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.recent-docs-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 40px 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.docs-container {
+  width: 98%;
+  max-width: 98%;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   2-Column Main Grid (Recent Documents & Important Links)
+   -------------------------------------------------------------------------- */
+.docs-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   Common Column Headings
+   -------------------------------------------------------------------------- */
+.col-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.heading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #173679;
+}
+
+.col-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #173679;
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   Column 1: Recent Documents (2x2 Cards Grid)
+   -------------------------------------------------------------------------- */
+.docs-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.docs-2x2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.doc-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1.5px solid #c8d6e5;
+  border-radius: 4px;
+  text-decoration: none;
+  min-height: 120px;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(23, 54, 121, 0.04);
+}
+
+.doc-category {
+  margin: 0 0 8px 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #173679;
+  line-height: 1.35;
+}
+
+.doc-description {
+  margin: 0;
+  font-size: 0.775rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.doc-card:hover {
+  border-color: #173679;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(23, 54, 121, 0.12);
+}
+
+.doc-card:hover .doc-category {
+  color: #0f2452;
+}
+
+.docs-action-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.view-more-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1.5px solid #173679;
+  border-radius: 3px;
+  background-color: transparent;
+  color: #173679;
+  font-size: 0.725rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.view-more-outline-btn:hover {
+  background-color: #173679;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Column 2: Explore User Personas (Interactive Carousel)
+   -------------------------------------------------------------------------- */
+.personas-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.persona-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.persona-avatar-wrap {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #b0c8fe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(23, 54, 121, 0.1);
+  transition: transform 0.25s ease;
+}
+
+.persona-card:hover .persona-avatar-wrap {
+  transform: scale(1.04);
+}
+
+.persona-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.persona-name {
+  margin: 14px 0 12px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #173679;
+}
+
+.persona-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.persona-nav-arrow {
+  background: transparent;
+  border: none;
+  color: #173679;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.15s ease;
+}
+
+.persona-nav-arrow:hover {
+  background-color: rgba(23, 54, 121, 0.1);
+  transform: scale(1.15);
+}
+
+.persona-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.persona-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #b0c8fe;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.persona-dot.active {
+  width: 18px;
+  border-radius: 4px;
+  background-color: #173679;
+}
+
+/* --------------------------------------------------------------------------
+   Column 3: Important Links
+   -------------------------------------------------------------------------- */
+.links-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.important-links-list {
+  display: flex;
+  flex-direction: column;
+  border-right: 3.5px solid #173679;
+  padding-right: 8px;
+}
+
+.important-link-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 6px;
+  color: #334155;
+  text-decoration: none;
+  font-size: 0.865rem;
+  font-weight: 500;
+  border-bottom: 1px solid #e2e8f0;
+  transition: all 0.18s ease;
+}
+
+.important-link-item:hover {
+  color: #173679;
+  padding-left: 8px;
+  background-color: rgba(23, 54, 121, 0.03);
+}
+
+.link-chevron {
+  color: #475569;
+  font-size: 0.825rem;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.important-link-item:hover .link-chevron {
+  color: #173679;
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   Floating Back To Top Button
+   -------------------------------------------------------------------------- */
+.floating-back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #173679;
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.3);
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-back-to-top:hover {
+  background-color: #0f2452;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.4);
+}
+
+.floating-back-to-top:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .docs-main-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .important-links-list {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .docs-2x2-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .col-title {
+    font-size: 1.15rem;
+  }
+
+  .floating-back-to-top {
+    bottom: 16px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+  }
+}

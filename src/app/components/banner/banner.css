@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Hero Banner Image Slideshow (Pure Image Slide with Fade In / Fade Out)
+   ========================================================================== */
+
+:host {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.hero-banner-container {
+  position: relative;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 480px;
+  min-height: 340px;
+  max-height: 65vh;
+  overflow: hidden;
+  background-color: #0b1120;
+}
+
+/* --------------------------------------------------------------------------
+   Slides Track & Smooth Cross-Fade Transitions
+   -------------------------------------------------------------------------- */
+.banner-slides-track {
+  position: relative;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.banner-slide {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.5s ease-in-out, visibility 0.5s ease;
+  z-index: 1;
+  background-color: #ffffff;
+}
+
+/* Active Slide Fades In */
+.banner-slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Slide Image (Clean, Unobstructed Full-Bleed Display)
+   -------------------------------------------------------------------------- */
+.slide-media {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.slide-img {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation Arrows (Previous & Next)
+   -------------------------------------------------------------------------- */
+.banner-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: #ffffff;
+  cursor: pointer;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.prev-btn {
+  left: 20px;
+}
+
+.next-btn {
+  right: 20px;
+}
+
+.banner-nav-btn:hover {
+  background-color: #173679;
+  border-color: #2563eb;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 6px 18px rgba(23, 54, 121, 0.45);
+}
+
+.banner-nav-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Indicators & Play/Pause Controls Bar
+   -------------------------------------------------------------------------- */
+.banner-bottom-bar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 16px;
+  background-color: rgba(11, 17, 32, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.indicators-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.45);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.indicator-dot:hover {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.indicator-dot.active {
+  width: 28px;
+  border-radius: 5px;
+  background-color: #2563eb;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.7);
+}
+
+.autoplay-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+
+.autoplay-toggle-btn:hover {
+  color: #2563eb;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .hero-banner-container {
+    height: 380px;
+  }
+
+  .banner-nav-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .prev-btn {
+    left: 14px;
+  }
+
+  .next-btn {
+    right: 14px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-banner-container {
+    height: 280px;
+    min-height: 240px;
+  }
+
+  .banner-nav-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .prev-btn {
+    left: 10px;
+  }
+
+  .next-btn {
+    right: 10px;
+  }
+
+  .banner-bottom-bar {
+    bottom: 12px;
+    padding: 4px 12px;
+    gap: 12px;
+  }
+
+  .indicator-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .indicator-dot.active {
+    width: 22px;
+  }
+}
+

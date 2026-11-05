@@ -1,7 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
-import { environment } from '../../environments/environment';
 import { CryptoHelper } from '../helpers/crypto-helper';
 
 export interface PoliceStationPayload {
@@ -33,15 +32,6 @@ export interface StatePayload {
 export class StateService {
   private http = inject(HttpClient);
 
-  private baseUrl = environment.apiUrl.endsWith('/')
-    ? environment.apiUrl
-    : environment.apiUrl + '/';
-
-  private headers = new HttpHeaders({
-    'Content-Type': 'application/json',
-    accept: '*/*',
-  });
-
   private handleError(error: any) {
     console.error('State API Error:', error);
     return throwError(() => error);
@@ -65,9 +55,7 @@ export class StateService {
     // console.log('API URL:', `${this.baseUrl}State/GetAll`);
 
     return this.http
-      .post<any>(`${this.baseUrl}State/GetAll`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/GetAll', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
   getAllStateNew(pageNumber: number = 1, recordPerPage: number = 50): Observable<any> {
@@ -83,9 +71,7 @@ export class StateService {
     // console.log('API URL:', `${this.baseUrl}State/GetAll`);
 
     return this.http
-      .post<any>(`${this.baseUrl}State/GetAllState`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/GetAllState', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -101,9 +87,7 @@ export class StateService {
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
 
     return this.http
-      .post<any>(`${this.baseUrl}State/GetById`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/GetById', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -148,9 +132,7 @@ export class StateService {
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
 
     return this.http
-      .post<any>(`${this.baseUrl}State/Add`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/Add', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -196,9 +178,7 @@ export class StateService {
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
 
     return this.http
-      .post<any>(`${this.baseUrl}State/Update`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/Update', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -227,9 +207,7 @@ export class StateService {
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
 
     return this.http
-      .post<any>(`${this.baseUrl}State/Delete`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/Delete', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -260,9 +238,7 @@ export class StateService {
     // console.log('API URL:', `${this.baseUrl}State/GetDistrictsByStateCode`);
 
     return this.http
-      .post<any>(`${this.baseUrl}State/GetDistrictsByStateCode`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/GetDistrictsByStateCode', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -300,9 +276,7 @@ export class StateService {
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
 
     return this.http
-      .post<any>(`${this.baseUrl}State/AddDistrict`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/AddDistrict', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -344,9 +318,7 @@ export class StateService {
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
 
     return this.http
-      .post<any>(`${this.baseUrl}State/UpdateDistrict`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/UpdateDistrict', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -370,9 +342,7 @@ export class StateService {
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
 
     return this.http
-      .post<any>(`${this.baseUrl}State/DeleteDistrict`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/DeleteDistrict', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -407,9 +377,8 @@ export class StateService {
 
     return this.http
       .post<any>(
-        `${this.baseUrl}State/GetPoliceStationsByStateCodeAndDistrictCode`,
+        'State/GetPoliceStationsByStateCodeAndDistrictCode',
         JSON.stringify(encryptedPayload),
-        { headers: this.headers },
       )
       .pipe(catchError(this.handleError.bind(this)));
   }
@@ -448,9 +417,7 @@ export class StateService {
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
 
     return this.http
-      .post<any>(`${this.baseUrl}State/AddPoliceStation`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/AddPoliceStation', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -488,9 +455,7 @@ export class StateService {
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
 
     return this.http
-      .post<any>(`${this.baseUrl}State/UpdatePoliceStation`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/UpdatePoliceStation', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 
@@ -520,9 +485,7 @@ export class StateService {
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
 
     return this.http
-      .post<any>(`${this.baseUrl}State/DeletePoliceStation`, JSON.stringify(encryptedPayload), {
-        headers: this.headers,
-      })
+      .post<any>('State/DeletePoliceStation', JSON.stringify(encryptedPayload))
       .pipe(catchError(this.handleError.bind(this)));
   }
 

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, signal, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Role, CreateRolePayload } from '../../../core/models/role.model';
@@ -11,6 +11,8 @@ import { Role, CreateRolePayload } from '../../../core/models/role.model';
   styleUrl: './role-modal.css',
 })
 export class RoleModalComponent implements OnChanges {
+  @ViewChild('firstFormInput') firstFormInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('editFirstFormInput') editFirstFormInput?: ElementRef<HTMLInputElement>;
   @Input() isOpen = false;
   @Input() editingRole: Role | null = null;
   @Output() close = new EventEmitter<void>();
@@ -54,6 +56,16 @@ export class RoleModalComponent implements OnChanges {
       }
       this.error.set(null);
       this.submitting.set(false);
+
+      if (this.isOpen) {
+        setTimeout(() => {
+          if (this.editingRole) {
+            this.editFirstFormInput?.nativeElement?.focus();
+          } else {
+            this.firstFormInput?.nativeElement?.focus();
+          }
+        }, 100);
+      }
     }
   }
 

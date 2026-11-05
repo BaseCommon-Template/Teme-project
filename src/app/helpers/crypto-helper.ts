@@ -1,8 +1,8 @@
 import * as CryptoJS from 'crypto-js';
 
 export class CryptoHelper {
-  private static readonly KEY = CryptoJS.enc.Utf8.parse('2914838113101438');
-  private static readonly IV = CryptoJS.enc.Utf8.parse('7133145846831438');
+  private static readonly KEY = CryptoJS.enc.Utf8.parse('2914838113101436');
+  private static readonly IV = CryptoJS.enc.Utf8.parse('7133145846831436');
 
   /** Decrypt AES (C# compatible) */
   static decrypt(cipherText: string): string {

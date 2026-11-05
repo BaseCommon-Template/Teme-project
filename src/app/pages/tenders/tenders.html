@@ -1,0 +1,241 @@
+<app-page-banner title="Tenders" parentCategory="Offerings" />
+
+<section id="content" class="tenders-page-wrapper">
+  <div class="tenders-container">
+
+    <div class="tenders-container-card">
+
+      <!-- Exposed Filter Form Toolbar -->
+      <div class="view-filters-wrap">
+        <form class="views-exposed-form" (submit)="$event.preventDefault()">
+
+          <!-- Search Input (Left) -->
+          <div class="filter-box-left">
+            <label for="search-tenders-input" class="form-item-label">Search Tenders</label>
+            <div class="search-input-wrap">
+              <input
+                id="search-tenders-input"
+                type="text"
+                placeholder="Search by tender ID, title or keyword..."
+                class="form-control"
+                [ngModel]="searchQuery()"
+                (ngModelChange)="setSearchQuery($event)"
+                [ngModelOptions]="{standalone: true}"
+              />
+              @if (searchQuery()) {
+              <button
+                type="button"
+                class="btn-clear"
+                (click)="setSearchQuery('')"
+                aria-label="Clear search text"
+              >
+                ✕
+              </button>
+              }
+            </div>
+          </div>
+
+          <!-- Right Group: Order + Items Per Page -->
+          <div class="filter-box-right">
+
+            <!-- Sort Order Dropdown -->
+            <div class="select-group">
+              <label for="sort-order-select" class="form-item-label">Order</label>
+              <select
+                id="sort-order-select"
+                class="form-select"
+                [ngModel]="sortOrder()"
+                (ngModelChange)="setSortOrder($event)"
+                [ngModelOptions]="{standalone: true}"
+              >
+                <option value="All">Sort by</option>
+                <option value="DESC">Latest</option>
+                <option value="ASC">Oldest</option>
+              </select>
+            </div>
+
+            <!-- Items Per Page Dropdown -->
+            <div class="select-group">
+              <label for="items-per-page-select" class="form-item-label">Items per page</label>
+              <select
+                id="items-per-page-select"
+                class="form-select"
+                [ngModel]="itemsPerPage()"
+                (ngModelChange)="setItemsPerPage($event)"
+                [ngModelOptions]="{standalone: true}"
+              >
+                <option [ngValue]="10">10 per page</option>
+                <option [ngValue]="15">15 per page</option>
+                <option [ngValue]="20">20 per page</option>
+              </select>
+            </div>
+
+            <!-- Reset Button -->
+            @if (searchQuery() || sortOrder() !== 'All' || itemsPerPage() !== 10) {
+            <div class="reset-group">
+              <button
+                type="button"
+                class="btn-reset-filters"
+                (click)="resetFilters()"
+                title="Reset all filters"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z" />
+                  <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466" />
+                </svg>
+                Reset
+              </button>
+            </div>
+            }
+
+          </div>
+        </form>
+      </div>
+
+      <!-- Active Filter Status & Results Counter -->
+      <div class="results-counter-bar">
+        <span class="results-count-text">
+          Showing <strong>{{ totalItems() === 0 ? 0 : (currentPage() - 1) * itemsPerPage() + 1 }}</strong> -
+          <strong>{{ Math.min(currentPage() * itemsPerPage(), totalItems()) }}</strong> of
+          <strong>{{ totalItems() }}</strong> tenders
+        </span>
+        @if (searchQuery() || sortOrder() !== 'All') {
+        <span class="filter-active-chip">
+          Filters Active
+        </span>
+        }
+      </div>
+
+      <!-- Main Tenders List Area (Table View matching Image 2) -->
+      <div class="view-content">
+
+        @if (paginatedTenders().length > 0) {
+        <div class="customTable">
+
+          <!-- Table Heading (Desktop Grid) -->
+          <div class="tableHeading">
+            <div class="th-col th-tender-id">TENDER ID</div>
+            <div class="th-col th-title">TITLE</div>
+            <div class="th-col th-pub-date">PUBLISH DATE</div>
+            <div class="th-col th-exp-date">EXPIRY DATE</div>
+            <div class="th-col th-type-size">TYPE/SIZE</div>
+          </div>
+
+          <!-- Tender Records (Card Rows) -->
+          <div class="tenders-rows-list">
+            @for (item of paginatedTenders(); track trackById($index, item)) {
+            <div class="customTablebdr">
+
+              <!-- Tender ID -->
+              <div class="td-col td-tender-id">
+                <span class="mobile-label">Tender Number:</span>
+                <span class="tender-id-box">{{ item.tenderId }}</span>
+              </div>
+
+              <!-- Title -->
+              <div class="td-col td-title">
+                <span class="mobile-label">Title:</span>
+                <div class="documentRecordTitle">
+                  @if (item.isNew) {
+                  <span class="badge-new-pill">NEW</span>
+                  }
+                  {{ item.title }}
+                </div>
+              </div>
+
+              <!-- Publish Date -->
+              <div class="td-col td-pub-date">
+                <span class="mobile-label">Publish Date:</span>
+                <div class="docDate">{{ item.publishDate }}</div>
+              </div>
+
+              <!-- Expiry Date -->
+              <div class="td-col td-exp-date">
+                <span class="mobile-label">Expiry Date:</span>
+                <div class="docDate">{{ item.expiryDate }}</div>
+              </div>
+
+              <!-- Type/Size & Action Button -->
+              <div class="td-col td-type-size">
+                <div class="docActionCol">
+                  <div class="file-info-group">
+                    <span class="pdf-icon-wrap" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#d9534f">
+                        <path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z" />
+                      </svg>
+                    </span>
+                    <span class="fileSize">{{ item.size }}</span>
+                  </div>
+                  <div class="viewButton">
+                    <a [href]="item.pdf" class="viewBtn" target="_blank" rel="noopener noreferrer"
+                      title="Open PDF file in new window" aria-label="View PDF file">
+                      VIEW
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            }
+          </div>
+
+        </div>
+        } @else {
+        <!-- Empty State -->
+        <div class="view-empty">
+          <p class="noResultView">No Tenders Available.</p>
+          <p class="empty-sub">No tenders matched your current search criteria.</p>
+          <button type="button" class="btn-reset-filters" (click)="resetFilters()">
+            Reset Filters
+          </button>
+        </div>
+        }
+
+      </div>
+
+      <!-- Pagination (Drupal-style pager) -->
+      @if (totalPages() > 1) {
+      <nav class="pager-nav" role="navigation" aria-label="Pagination">
+        <ul class="pager__items">
+
+          <!-- Previous Button -->
+          <li class="pager__item" [class.is-disabled]="currentPage() === 1">
+            <button type="button" class="pager__link" [disabled]="currentPage() === 1"
+              (click)="goToPage(currentPage() - 1)" aria-label="Previous page">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="14" viewBox="0 0 11 16" fill="currentColor">
+                <path d="M1.11201 7.19126L9.41183 1.15503C10.0728 0.674329 11 1.14648 11 1.96377V14.0362C11 14.8535 10.0728 15.3257 9.41183 14.845L1.11201 8.80874C0.562908 8.40939 0.562907 7.59061 1.11201 7.19126Z" />
+              </svg>
+            </button>
+          </li>
+
+          <!-- Page Numbers -->
+          @for (p of pageNumbers(); track $index) {
+          @if (p === '…') {
+          <li class="pager__item pager__ellipsis">&hellip;</li>
+          } @else {
+          <li class="pager__item" [class.pager__item--active]="currentPage() === p">
+            <button type="button" class="pager__link" [class.active]="currentPage() === p" (click)="goToPage(p)">
+              {{ p }}
+            </button>
+          </li>
+          }
+          }
+
+          <!-- Next Button -->
+          <li class="pager__item" [class.is-disabled]="currentPage() === totalPages()">
+            <button type="button" class="pager__link" [disabled]="currentPage() === totalPages()"
+              (click)="goToPage(currentPage() + 1)" aria-label="Next page">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="14" viewBox="0 0 11 16" fill="currentColor">
+                <path d="M9.88799 7.19126L1.58817 1.15503C0.927192 0.674329 0 1.14648 0 1.96377V14.0362C0 14.8535 0.927192 15.3257 1.58817 14.845L9.88799 8.80874C10.4371 8.40939 10.4371 7.59061 9.88799 7.19126Z" />
+              </svg>
+            </button>
+          </li>
+
+        </ul>
+      </nav>
+      }
+
+    </div>
+
+  </div>
+</section>

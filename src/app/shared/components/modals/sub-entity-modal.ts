@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, signal, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SubEntityFromAPI, CreateSubEntityPayload } from '../../../core/models/sub-entity.model';
@@ -12,6 +12,7 @@ import { Entity } from '../../../core/models/entity.model';
   styleUrl: './sub-entity-modal.css',
 })
 export class SubEntityModalComponent implements OnChanges {
+  @ViewChild('firstFormInput') firstFormInput?: ElementRef<HTMLSelectElement>;
   @Input() isOpen = false;
   @Input() isEditing = false;
   @Input() subEntity: SubEntityFromAPI | null = null;
@@ -63,6 +64,12 @@ export class SubEntityModalComponent implements OnChanges {
       }
       this.error.set(null);
       this.submitting.set(false);
+
+      if (this.isOpen) {
+        setTimeout(() => {
+          this.firstFormInput?.nativeElement?.focus();
+        }, 100);
+      }
     }
   }
 

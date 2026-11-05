@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Public Caution Notice Section (Formerly View Event)
+   Official Government Alert / Advisory Banner
+   ========================================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.view-event-section {
+  width: 100%;
+  background-color: #f1f3f6;
+  padding: 24px 0;
+  box-sizing: border-box;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.view-event-container {
+  width: 98%;
+  max-width: 98%;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.caution-notice-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background-color: #ffffff;
+  border-left: 5px solid #d97706;
+  border-radius: 6px;
+  padding: 18px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.caution-notice-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+}
+
+.caution-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  background-color: #fef3c7;
+  color: #b45309;
+  border-radius: 50%;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.caution-svg-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.caution-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.caution-paragraph {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #1f2937;
+  font-weight: 400;
+  text-align: justify;
+}
+
+.caution-keyword {
+  color: #b91c1c;
+  font-weight: 700;
+  font-size: 1.02rem;
+  margin-right: 6px;
+  display: inline-block;
+  letter-spacing: 0.2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .view-event-section {
+    padding: 18px 0;
+  }
+
+  .caution-notice-card {
+    padding: 14px 16px;
+    gap: 14px;
+  }
+
+  .caution-icon-wrap {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .caution-svg-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .caution-paragraph {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .caution-notice-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .caution-icon-wrap {
+    margin-top: 0;
+  }
+}

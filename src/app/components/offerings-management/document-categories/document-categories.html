@@ -1,0 +1,166 @@
+<div class="document-categories-page">
+  <!-- PAGE TITLE -->
+  <div class="page-title">
+    <h2>Documents Categories</h2>
+  </div>
+
+  <div class="main-content">
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <a routerLink="/dashboard" class="dashboard-link">Dashboard</a>
+      <span class="separator">›</span>
+      <strong>Masters</strong>
+      <span class="separator">›</span>
+      <strong>Documents Categories</strong>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <!-- SEARCH -->
+        <div class="search-box">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            [ngModel]="searchText()"
+            (ngModelChange)="onSearchChange($event)"
+            placeholder="Search documents categories..."
+            autocomplete="off"
+          />
+          @if (searchText()) {
+          <button type="button" class="clear-search" (click)="onSearchChange('')">×</button>
+          }
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <button type="button" class="publish-btn" (click)="openAddModal()">
+          + ADD DOC CATEGORY
+        </button>
+      </div>
+    </div>
+
+    <!-- AG GRID TABLE CONTAINER WITH LOADER -->
+    <div class="table-container" style="position: relative">
+      @if (isLoading()) {
+      <div class="loading-overlay">
+        <div class="spinner"></div>
+        <span class="loading-text">Loading Documents Categories...</span>
+      </div>
+      }
+
+      <div class="ag-theme-quartz offerings-grid">
+        <ag-grid-angular
+          style="width: 100%; height: 100%"
+          [rowData]="pagedDocCategories()"
+          [columnDefs]="colDefs"
+          [defaultColDef]="defaultColDef"
+          [rowHeight]="rowHeight"
+          [headerHeight]="headerHeight"
+          [pagination]="false"
+          (gridReady)="onGridReady($event)"
+          (cellClicked)="onCellClicked($event)"
+        />
+      </div>
+
+      <!-- PAGINATION FOOTER -->
+      <div class="server-pagination">
+        <div class="pagination-left">
+          <span>Page Size:</span>
+          <select [value]="pageSize()" (change)="onPageSizeChange($any($event.target).value)">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+          <span class="record-info">
+            {{ totalRecords() > 0 ? (currentPage() - 1) * pageSize() + 1 : 0 }}
+            to
+            {{ totalRecords() > 0 ? Math.min(currentPage() * pageSize(), totalRecords()) : 0 }}
+            of {{ totalRecords() }}
+          </span>
+        </div>
+
+        <div class="pagination-right">
+          <button type="button" [disabled]="currentPage() <= 1" (click)="goToPage(1)" title="First Page">
+            «
+          </button>
+          <button type="button" [disabled]="currentPage() <= 1" (click)="goToPage(currentPage() - 1)" title="Previous Page">
+            ‹
+          </button>
+          <span class="page-text"> Page {{ currentPage() }} of {{ totalPages() || 0 }} </span>
+          <button type="button" [disabled]="currentPage() >= totalPages() || totalPages() === 0" (click)="goToPage(currentPage() + 1)" title="Next Page">
+            ›
+          </button>
+          <button type="button" [disabled]="currentPage() >= totalPages() || totalPages() === 0" (click)="goToPage(totalPages())" title="Last Page">
+            »
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADD / EDIT DOCUMENTS CATEGORY -->
+@if (showModal()) {
+<div class="modal-backdrop" (click)="closeModal()">
+  <div class="modal-dialog" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ isEditing() ? 'Edit Documents Category' : 'Add Documents Category' }}</h3>
+      <button type="button" class="modal-close-btn" (click)="closeModal()">✕</button>
+    </div>
+
+    <form (submit)="$event.preventDefault(); saveDocCategory()">
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Category Name <span class="required">*</span></label>
+          <input
+            #firstFormInput
+            type="text"
+            [(ngModel)]="doc_cat_name"
+            name="doc_cat_name"
+            placeholder="e.g. Comments Invited"
+            required
+            autofocus
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Category Description</label>
+          <textarea
+            rows="3"
+            [(ngModel)]="doc_cat_desc"
+            name="doc_cat_desc"
+            placeholder="e.g. Documents and notices inviting comments from stakeholders..."
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-half">
+            <label>Sequence No</label>
+            <input type="number" [(ngModel)]="doc_cat_seq" name="doc_cat_seq" min="1" />
+          </div>
+
+          <div class="form-group col-half checkbox-align">
+            <label class="checkbox-label">
+              <input type="checkbox" [(ngModel)]="doc_cat_isactive" name="doc_cat_isactive" />
+              <span>Is Active</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+        <button type="submit" class="btn-save">
+          {{ isEditing() ? 'Update Category' : 'Save Category' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+}

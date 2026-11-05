@@ -1,0 +1,133 @@
+export interface TenderItem {
+  id: string;
+  tenderId: string;
+  title: string;
+  publishDate: string;
+  expiryDate: string;
+  pdf: string;
+  size: string;
+  isNew?: boolean;
+}
+
+export const TENDERS_DATA: TenderItem[] = [
+  {
+    id: 'tnd-1',
+    tenderId: 'DFSS/HQ/IT/NFDC-EOI/2025',
+    title: 'Expression of Interest : Establishment of National Forensic Data Centre',
+    publishDate: '27.06.2025',
+    expiryDate: '28.08.2025',
+    pdf: 'assets/pdfs/EoI NFDC.pdf',
+    size: '1.45 MB',
+    isNew: true,
+  },
+  {
+    id: 'tnd-2',
+    tenderId: 'DFSS/DNA-SEARCH/SW/2024',
+    title: 'Financial Quotations are invited for DNA Search and likelihood calculation software',
+    publishDate: '16.10.2024',
+    expiryDate: '15.12.2024',
+    pdf: 'assets/pdfs/dna search.pdf',
+    size: '820 KB',
+    isNew: true,
+  },
+  {
+    id: 'tnd-3',
+    tenderId: 'CFSL(D)/AMC/GAM/2024-25',
+    title: 'AMC for Genetic Analyzer Machine installed in CFSL, Delhi',
+    publishDate: '22.04.2024',
+    expiryDate: '22.05.2024',
+    pdf: 'assets/pdfs/AMC GAM Delhi.pdf',
+    size: '650 KB',
+    isNew: true,
+  },
+  {
+    id: 'tnd-4',
+    tenderId: 'CFSL/CHD/BIO/DNA-MIX/2023',
+    title: 'EOI DNA Mixer Analysis Software and Hardware 2023',
+    publishDate: '15.09.2023',
+    expiryDate: '16.10.2023',
+    pdf: 'http://www.cfslchandigarh.gov.in/(S(e43wdqwb0x44xov3yfgganvc))/Uploads/Media/Original/20230915152106_DNA%20Mixer%20Analysis%202023.pdf',
+    size: '1.12 MB',
+    isNew: true,
+  },
+  // {
+  //   id: 'tnd-5',
+  //   tenderId: 'DFSS/EQP/ED-XRF/2023',
+  //   title: 'Expression of Interest for ED-XRF (Energy Dispersive X-Ray Fluorescence)',
+  //   publishDate: '10.08.2023',
+  //   expiryDate: '28.08.2023',
+  //   pdf: ' https://dfss.mha.gov.in/pdfs/ED-XRF.pdf',
+  //   size: '940 KB',
+  //   isNew: true,
+  // },
+  // {
+  //   id: 'tnd-6',
+  //   tenderId: 'CFSL-P/STORE/GAM-3500/2022',
+  //   title: 'Supply of Consumables for Genetic Analyzer Machine (Model 3500 xL) installed at CFSL, Pune',
+  //   publishDate: '16.03.2022',
+  //   expiryDate: '16.04.2022',
+  //   pdf: ' https://dfss.mha.gov.in/pdfs/punetender160322.pdf',
+  //   size: '780 KB',
+  //   isNew: false,
+  // },
+  // {
+  //   id: 'tnd-7',
+  //   tenderId: 'CFSL-K/STORE/GAM/2022-01',
+  //   title: 'Supply of Consumables for Genetic Analyzer Machine (Model 3500 xL) installed at CFSL, Kamrup (Assam)',
+  //   publishDate: '14.03.2022',
+  //   expiryDate: '14.04.2022',
+  //   pdf: ' https://dfss.mha.gov.in/pdfs/kamruptender140322.pdf',
+  //   size: '810 KB',
+  //   isNew: false,
+  // },
+  // {
+  //   id: 'tnd-8',
+  //   tenderId: 'CFSL-B/AC-INSTALL/2021',
+  //   title: 'Supply, Installation, Testing & Commissioning of Split Air Conditioners at CFSL Bhopal',
+  //   publishDate: '23.09.2021',
+  //   expiryDate: '25.10.2021',
+  //   pdf: ' https://dfss.mha.gov.in/pdfs/actender.pdf',
+  //   size: '540 KB',
+  //   isNew: false,
+  // },
+  // {
+  //   id: 'tnd-9',
+  //   tenderId: 'DFSS/EMR-RESEARCH/2021-22',
+  //   title: 'Research Proposals Invited under EMR Scheme of Directorate of Forensic Science Services, MHA',
+  //   publishDate: '15.05.2021',
+  //   expiryDate: '15.07.2021',
+  //   pdf: ' https://dfss.mha.gov.in/pdfs/EMR%20English.pdf',
+  //   size: '1.25 MB',
+  //   isNew: false,
+  // },
+  // {
+  //   id: 'tnd-10',
+  //   tenderId: 'CFSL-KOL/DFU/EQP/2021',
+  //   title: 'Supply and Installation of Lab Equipment for Digital Forensics Unit, CFSL Kolkata',
+  //   publishDate: '28.01.2021',
+  //   expiryDate: '28.02.2021',
+  //   pdf: ' https://dfss.mha.gov.in/pdfs/tenders1.pdf',
+  //   size: '920 KB',
+  //   isNew: false,
+  // },
+  // {
+  //   id: 'tnd-11',
+  //   tenderId: 'CFSL(H)/CHEM/AMC-GCMS/2021',
+  //   title: 'Comprehensive Annual Maintenance Contract for GC-MS and HPLC Systems at CFSL Hyderabad',
+  //   publishDate: '10.01.2021',
+  //   expiryDate: '15.02.2021',
+  //   pdf: ' https://dfss.mha.gov.in/pdfs/TenderDoc_CFSL_Hyd.pdf',
+  //   size: '860 KB',
+  //   isNew: false,
+  // },
+  // {
+  //   id: 'tnd-12',
+  //   tenderId: 'CFSL-CHD/BAL/MIC-02/2020',
+  //   title: 'Procurement of High-Resolution Comparison Microscope for Ballistics Division, CFSL Chandigarh',
+  //   publishDate: '18.11.2020',
+  //   expiryDate: '20.12.2020',
+  //   pdf: ' https://dfss.mha.gov.in/pdfs/CFSL_Chd_Tender_2020.pdf',
+  //   size: '1.05 MB',
+  //   isNew: false,
+  // },
+];
