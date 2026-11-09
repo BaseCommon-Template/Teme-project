@@ -181,7 +181,10 @@
       <!-- MODAL HEADER -->
       <!-- ================================================= -->
 
-      <div class="modal-header">
+      <div
+        class="modal-header"
+        [style.background-color]="themeService.currentThemeDefinition().primaryColor"
+      >
         <div class="modal-heading">
           <div>
             <h3>
@@ -700,7 +703,10 @@
   <div class="access-modal-overlay">
     <div class="access-modal">
       <!-- HEADER -->
-      <div class="access-modal-header">
+      <div
+        class="access-modal-header"
+        [style.background-color]="themeService.currentThemeDefinition().primaryColor"
+      >
         <div class="access-header-content">
           <div>
             <h3>Access Configuration</h3>

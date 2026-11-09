@@ -24,6 +24,7 @@ import {
 
 import Swal from 'sweetalert2';
 import { RoleApiService, RoleApiPayload, RoleRecord } from '../../services/role-api.service';
+import { ThemeService } from '../../core/services/theme.service';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -55,6 +56,7 @@ export interface RoleItem {
 })
 export class RoleManagement implements OnInit, AfterViewInit {
   private readonly roleApiService = inject(RoleApiService);
+  readonly themeService = inject(ThemeService);
   private gridApi!: GridApi<RoleItem>;
 
   @ViewChild('searchInput') searchInput!: ElementRef<HTMLInputElement>;

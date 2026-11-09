@@ -592,7 +592,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 18px;
-  background: #1c4587;
+  background: var(--primary-color);
   color: #ffffff;
 }
 
@@ -1456,7 +1456,7 @@
 
   padding: 14px 18px;
 
-  background: #21478d;
+  background: var(--primary-color);
   color: #ffffff;
 
   display: flex;

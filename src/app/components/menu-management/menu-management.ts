@@ -24,6 +24,7 @@ import Swal from 'sweetalert2';
 import { CryptoHelper } from '../../core/helpers/crypto-helper';
 import { MenuManagementService } from '../../core/services/menu-management';
 import { MenuService } from '../../core/services/menu';
+import { ThemeService } from '../../core/services/theme.service';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -82,6 +83,7 @@ export interface RoleMaster {
 export class MenuManagement implements OnInit, AfterViewInit {
   private readonly menuService = inject(MenuManagementService);
   private readonly appMenuService = inject(MenuService);
+  readonly themeService = inject(ThemeService);
 
   private gridApi!: GridApi<MenuItem>;
 

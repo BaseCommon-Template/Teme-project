@@ -29,6 +29,7 @@ import {
   UserRoleOption,
 } from '../../core/services/user-management';
 import { CryptoHelper } from '../../helpers/crypto-helper';
+import { ThemeService } from '../../core/services/theme.service';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -95,6 +96,7 @@ export interface UserAccessInfo {
 export class Usersmanagement implements OnInit, AfterViewInit {
   private readonly userService = inject(UserManagementService);
   private readonly cdr = inject(ChangeDetectorRef);
+  readonly themeService = inject(ThemeService);
 
   private gridApi!: GridApi<UserItem>;
 

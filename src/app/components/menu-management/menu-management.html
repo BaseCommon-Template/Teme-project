@@ -164,7 +164,10 @@
       <!-- MODAL HEADER -->
       <!-- ================================================= -->
 
-      <div class="modal-header">
+      <div
+        class="modal-header"
+        [style.background-color]="themeService.currentThemeDefinition().primaryColor"
+      >
         <div class="modal-title">
           <h3>
             {{ isEditMode() ? 'Edit Menu' : 'Add New Menu' }}
