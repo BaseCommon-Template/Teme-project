@@ -74,7 +74,7 @@
 }
 
 .theme-title {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: #1e293b;
   line-height: 1.2;
@@ -86,7 +86,7 @@
 }
 
 .theme-active-icon {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--primary-color, #0f4c81);
 }

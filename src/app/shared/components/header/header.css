@@ -24,14 +24,14 @@
 .hindi-title {
   color: #333333;
   margin: 30px 0px 0px 0px;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 300;
   line-height: 1;
 }
 
 .home-affairs {
   color: #000000;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: 0.025em;
   line-height: 1.2;
@@ -47,7 +47,7 @@
 
 .center-title {
   font-family: 'Montserrat', 'Poppins', sans-serif;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -83,7 +83,7 @@
 
 .separator {
   color: var(--accent-color, #0056b3);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 400;
   user-select: none;
 }
@@ -95,11 +95,11 @@
 
   .hindi-title,
   .home-affairs {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .center-title {
-    font-size: 22px;
+    font-size: 24px;
     letter-spacing: 0.06em;
   }
 }
@@ -126,11 +126,11 @@
 
   .hindi-title,
   .home-affairs {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .center-title {
-    font-size: 20px;
+    font-size: 22px;
     letter-spacing: 0.05em;
   }
 }

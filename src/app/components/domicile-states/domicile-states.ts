@@ -172,7 +172,7 @@ export class DomicileStates implements OnInit, AfterViewInit {
         if (!params.data) return '';
         return `
           <span style="
-            font-size:12px;
+            font-size:14px;
             color:#333;
             white-space:nowrap;
             overflow:hidden;
@@ -226,7 +226,7 @@ export class DomicileStates implements OnInit, AfterViewInit {
                     color:#e11d48;
                   `
               }
-              font-size:11px;
+              font-size:13px;
               font-weight:600;
               line-height:1;
               white-space:nowrap;

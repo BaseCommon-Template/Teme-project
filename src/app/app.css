@@ -33,11 +33,11 @@
 }
 
 .coming-soon-logo span {
-  font-size: 40px;
+  font-size: 42px;
 }
 
 .coming-soon-container h1 {
-  font-size: 48px;
+  font-size: 50px;
   color: #12395a;
   margin-bottom: 15px;
   font-weight: 700;
@@ -45,7 +45,7 @@
 
 .coming-soon-footer {
   margin-top: 40px;
-  font-size: 13px;
+  font-size: 15px;
   color: #98a2b3;
 }
 
@@ -55,7 +55,7 @@
   }
 
   .coming-soon-container h1 {
-    font-size: 36px;
+    font-size: 38px;
   }
 
   .coming-soon-logo {
@@ -64,6 +64,6 @@
   }
 
   .coming-soon-logo span {
-    font-size: 32px;
+    font-size: 34px;
   }
 }

@@ -126,7 +126,7 @@ export class DomicileDistricts implements OnInit, AfterViewInit {
         if (!params.data) return '';
         return `
           <span style="
-            font-size:12px;
+            font-size:14px;
             color:#333;
             font-weight:600;
             white-space:nowrap;
@@ -171,7 +171,7 @@ export class DomicileDistricts implements OnInit, AfterViewInit {
               background:#eff6ff;
               border:1px solid #bfdbfe;
               color:#1d4ed8;
-              font-size:11px;
+              font-size:13px;
               font-weight:600;
               line-height:1;
               white-space:nowrap;
@@ -227,7 +227,7 @@ export class DomicileDistricts implements OnInit, AfterViewInit {
                     color:#e11d48;
                   `
               }
-              font-size:11px;
+              font-size:13px;
               font-weight:600;
               line-height:1;
               white-space:nowrap;

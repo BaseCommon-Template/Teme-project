@@ -101,7 +101,7 @@ export class UpdateWebsiteStatusComponent implements OnInit {
           icon: 'success',
           title: 'Website Status Updated',
           html: `
-            <div style="text-align: left; font-size: 13px; line-height: 1.6;">
+            <div style="text-align: left; font-size: 15px; line-height: 1.6;">
               <p><strong>Website Status:</strong> <span style="color: ${this.isWebsiteOpen() ? '#16a34a' : '#dc2626'}; font-weight: bold;">${statusLabel}</span></p>
             </div>
           `,
