@@ -16,7 +16,10 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(color-mix(in srgb, var(--primary-color) 16%, transparent) 1.25px, transparent 1.25px);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--primary-color) 16%, transparent) 1.25px,
+    transparent 1.25px
+  );
   background-size: 26px 26px;
   mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45) 10%, rgba(0, 0, 0, 0.85) 85%);
   -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45) 10%, rgba(0, 0, 0, 0.85) 85%);
@@ -66,28 +69,35 @@
 }
 
 .theme-login-banner {
-  background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 55%, var(--accent-color) 100%) !important;
+  background: linear-gradient(
+    135deg,
+    var(--secondary-color) 0%,
+    var(--primary-color) 55%,
+    var(--accent-color) 100%
+  ) !important;
   position: relative;
   isolation: isolate;
 }
 
 .login-side-image {
-  transition: transform 0.5s ease, filter 0.35s ease;
+  transition:
+    transform 0.5s ease,
+    filter 0.35s ease;
 }
 
-.login-page-bg[data-theme='royal-maroon'] .login-side-image {
+.login-page-bg[data-theme="royal-maroon"] .login-side-image {
   filter: hue-rotate(142deg) saturate(1.12) brightness(0.88);
 }
 
-.login-page-bg[data-theme='forest-green'] .login-side-image {
+.login-page-bg[data-theme="forest-green"] .login-side-image {
   filter: hue-rotate(-56deg) saturate(0.9) brightness(0.88);
 }
 
-.login-page-bg[data-theme='royal-purple'] .login-side-image {
+.login-page-bg[data-theme="royal-purple"] .login-side-image {
   filter: hue-rotate(58deg) saturate(1.1) brightness(0.94);
 }
 
-.login-page-bg[data-theme='dark-slate'] .login-side-image {
+.login-page-bg[data-theme="dark-slate"] .login-side-image {
   filter: saturate(0.16) brightness(0.75) contrast(1.08);
 }
 
