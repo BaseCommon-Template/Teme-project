@@ -1,12 +1,42 @@
 /* Custom component styles for header matching https://careerprogression.mha.gov.in/ */
 .main-header {
-  background: var(--header-bg, #ffffff);
+  background-color: var(--header-bg, #ffffff);
+  background-image:
+    radial-gradient(
+      circle at 6% 50%,
+      color-mix(in srgb, var(--secondary-color, #037ebe) 10%, transparent) 0%,
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 94% 25%,
+      color-mix(in srgb, var(--primary-color, #0f4c81) 9%, transparent) 0%,
+      transparent 28%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 0%,
+      transparent 42%,
+      color-mix(in srgb, var(--secondary-color, #037ebe) 4%, transparent) 42%,
+      color-mix(in srgb, var(--secondary-color, #037ebe) 4%, transparent) 58%,
+      transparent 58%,
+      transparent 100%
+    ),
+    radial-gradient(
+      color-mix(in srgb, var(--primary-color, #0f4c81) 8%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    18px 18px;
   justify-content: space-between;
   align-items: center;
   padding: 26px 30px;
   display: flex;
   position: relative;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .header-left {
@@ -46,24 +76,54 @@
 }
 
 .center-title {
-  font-family: 'Montserrat', 'Poppins', sans-serif;
+  position: relative;
+  font-family:
+    "Poppins",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    sans-serif;
   font-size: 28px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 300;
+  letter-spacing: normal;
   color: var(--primary-color, #1a2a6c);
   white-space: nowrap;
   margin: 0;
-  line-height: 1.2;
+  padding-bottom: 8px;
+  line-height: 1;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.center-title::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--secondary-color, #037ebe) 50%,
+    transparent 100%
+  );
+  opacity: 0.7;
 }
 
 .right-icons {
   align-items: center;
   gap: 10px;
   display: flex;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--body-bg, #f0f7ff) 75%, #ffffff);
+  border: 1px solid var(--border-color, #cbd5e1);
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.08);
 }
 
 #bhashini-placeholder {
@@ -100,7 +160,6 @@
 
   .center-title {
     font-size: 24px;
-    letter-spacing: 0.06em;
   }
 }
 
@@ -131,6 +190,5 @@
 
   .center-title {
     font-size: 22px;
-    letter-spacing: 0.05em;
   }
 }

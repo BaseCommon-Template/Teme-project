@@ -290,7 +290,7 @@
 :host ::ng-deep .menu-management-grid .ag-header-cell-label,
 :host ::ng-deep .menu-management-grid .ag-header-cell-text {
   color: #ffffff !important;
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
   font-weight: 700 !important;
 }
 
@@ -324,7 +324,7 @@
   padding-right: 8px !important;
   border-right: 1px solid #d8d8d8 !important;
   color: #222;
-  font-size: 16px !important;
+  font-size: 1rem !important;
 }
 
 :host ::ng-deep .menu-type-pill {
@@ -335,7 +335,7 @@
   height: 24px;
   padding: 0 10px;
   border-radius: 13px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1;
 }
@@ -909,7 +909,7 @@
   background: #4285d4;
   color: #fff;
   border: 1px solid #3778c5;
-  font-size: 13px;
+  font-size: 1.125rem;
   font-weight: 700;
   text-align: left;
 }
@@ -919,7 +919,7 @@
   padding: 4px 8px;
   border: 1px solid #e1e1e1;
   background: #fff;
-  font-size: 13px;
+  font-size: 1rem;
   vertical-align: middle;
 }
 

@@ -57,7 +57,7 @@
      Centralized Theme CSS Variables (Default: Ocean Blue)
      ======================================================================== */
   --primary-color: #0f4c81;
-  --secondary-color: #1e3a5f;
+  --secondary-color: #037ebe;
   --accent-color: #0284c7;
   --body-bg: #f0f7ff;
   --card-bg: #ffffff;
@@ -149,7 +149,7 @@ body {
     Roboto,
     "Helvetica Neue",
     sans-serif;
-  font-size: 20px;
+  font-size: 1.25rem;
   background-color: var(--body-bg);
   color: var(--text-color);
   margin: 0;
@@ -178,14 +178,14 @@ textarea {
   font-size: inherit;
 }
 
-/* AG-Grid global font size +2px */
+/* AG-Grid global font size +2px (rem so A+/A- scales tables) */
 .ag-theme-quartz,
 .ag-theme-alpine,
 .ag-root-wrapper,
 [class*="ag-theme-"] {
-  --ag-font-size: 16px !important;
-  --ag-data-font-size: 16px !important;
-  --ag-header-font-size: 18px !important;
+  --ag-font-size: 1rem !important;
+  --ag-data-font-size: 1rem !important;
+  --ag-header-font-size: 1.125rem !important;
 }
 
 /* Custom Nav/Header colors matching project */
@@ -521,8 +521,8 @@ textarea.ng-invalid.ng-touched {
 /* Page Title & Header Bar Theme */
 .page-title,
 [class*="page-title"] {
-  background: var(--primary-color) !important;
-  border-left: 7px solid var(--accent-color) !important;
+  background: var(--secondary-color, #037ebe) !important;
+  border-left: 6px solid var(--primary-color, #0f4c81) !important;
   border-bottom: 1px solid var(--border-color) !important;
   color: #ffffff !important;
 }
@@ -580,7 +580,7 @@ html body [class*="grid"] .ag-header-icon,
 html body [class*="grid"] .ag-header-cell-menu-button {
   color: #ffffff !important;
   font-weight: 700 !important;
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
 }
 
 html body .ag-cell,
@@ -589,7 +589,7 @@ html body div .ag-cell,
 html body div .ag-cell-value,
 html body [class*="grid"] .ag-cell,
 html body [class*="grid"] .ag-cell-value {
-  font-size: 16px !important;
+  font-size: 1rem !important;
 }
 
 html body .ag-header-cell-menu-button:hover,
@@ -613,7 +613,7 @@ tr.theme-table-header {
   background: var(--table-header-bg) !important;
   color: #ffffff !important;
   font-weight: 700 !important;
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
   border-color: var(--secondary-color) !important;
 }
 
@@ -622,12 +622,12 @@ html body .role-table td,
 html body .access-role-row:not(.access-role-header) > div {
   background-color: var(--card-bg) !important;
   color: var(--text-color) !important;
-  font-size: 16px !important;
+  font-size: 1rem !important;
   border-color: var(--border-color) !important;
 }
 
 html body table.text-sm tbody td {
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
 }
 
 html body table tbody tr:hover td,
@@ -643,7 +643,6 @@ html body .save-btn,
 html body .access-submit-btn,
 html body .back-btn,
 html body .btn-primary,
-html body .navbar-login-btn,
 html body [class*="publish-btn"],
 .theme-btn-primary,
 .theme-action-btn,
@@ -697,7 +696,7 @@ button[type="submit"]:not(.bg-transparent):not(.text-slate-700):not(.text-red-60
 nav,
 nav.bg-\[\#18181b\] {
   background-color: var(--primary-color) !important;
-  border-bottom: 1px solid var(--secondary-color) !important;
+  border-bottom: 4px solid var(--secondary-color) !important;
 }
 
 nav a:not(app-profile-dropdown *),
@@ -744,13 +743,21 @@ nav div.bg-\[\#18181b\] {
   border-left: 4px solid var(--primary-color) !important;
 }
 
+html body .navbar-login-btn,
 .navbar-login-btn {
-  background-color: var(--accent-color) !important;
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%) !important;
   color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 50px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
 }
 
+html body .navbar-login-btn:hover,
 .navbar-login-btn:hover {
-  background-color: var(--accent-hover) !important;
+  background: var(--accent-hover) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+  transform: translateY(-1px);
 }
 
 /* Header & Portal Title */
@@ -916,5 +923,5 @@ footer [class*="text-amber-500"] {
 }
 
 .bg-\[\#FF9933\] {
-  background-color: #d5d5d5 !important;
+  background-color: var(--secondary-color, #037ebe) !important;
 }

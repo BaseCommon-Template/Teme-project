@@ -20,8 +20,7 @@
               <a
                 [routerLink]="menu.app_router_path || '/'"
                 (click)="onNavigate(menu.app_router_path, $event)"
-                routerLinkActive="navbar-active-border"
-                [routerLinkActiveOptions]="{ exact: menu.app_router_path === '/' }"
+                [class.navbar-active-border]="isMenuActive(menu)"
                 class="h-full px-3.5 flex items-center text-sm font-medium hover:bg-white/10 transition-all text-white/90 hover:text-white no-underline border-b-4 border-transparent gap-1 cursor-pointer"
               >
                 <span>{{ menu.menu_name }}</span>
@@ -32,8 +31,7 @@
                   menu.app_router_path && menu.app_router_path !== '/' ? menu.app_router_path : null
                 "
                 (click)="onNavigate(menu.app_router_path, $event)"
-                routerLinkActive="navbar-active-border"
-                [routerLinkActiveOptions]="{ exact: false }"
+                [class.navbar-active-border]="isMenuActive(menu)"
                 class="h-full px-3.5 flex items-center text-sm font-medium hover:bg-white/10 transition-all text-white/90 hover:text-white no-underline border-b-4 border-transparent gap-1.5 cursor-pointer bg-transparent"
               >
                 <span>{{ menu.menu_name }}</span>
@@ -52,7 +50,7 @@
                       <a
                         [routerLink]="child.app_router_path || '/'"
                         (click)="onNavigate(child.app_router_path, $event)"
-                        routerLinkActive="dropdown-active-item"
+                        [class.dropdown-active-item]="isMenuActive(child)"
                         class="px-4 py-2 text-xs hover:bg-white/10 text-white/80 hover:text-white transition-colors flex items-center justify-between no-underline cursor-pointer"
                       >
                         <span>{{ child.menu_name }}</span>
@@ -65,6 +63,7 @@
                             : null
                         "
                         (click)="onNavigate(child.app_router_path, $event)"
+                        [class.dropdown-active-item]="isMenuActive(child)"
                         class="px-4 py-2 text-xs hover:bg-white/10 text-white/80 hover:text-white transition-colors flex items-center justify-between cursor-pointer no-underline"
                       >
                         <span>{{ child.menu_name }}</span>
@@ -79,7 +78,7 @@
                           <a
                             [routerLink]="grandChild.app_router_path || '/'"
                             (click)="onNavigate(grandChild.app_router_path, $event)"
-                            routerLinkActive="dropdown-active-item"
+                            [class.dropdown-active-item]="isMenuActive(grandChild)"
                             class="px-4 py-2 text-xs hover:bg-white/10 text-white/80 hover:text-white transition-colors no-underline cursor-pointer"
                           >
                             {{ grandChild.menu_name }}
@@ -217,7 +216,7 @@
           <a
             routerLink="/auth/userlogin"
             (click)="onNavigate('/auth/userlogin', $event)"
-            class="px-4 py-1.5 rounded-md navbar-login-btn bg-[#FF9933] hover:bg-[#e68a00] text-white text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center gap-1.5 no-underline cursor-pointer border-none"
+            class="px-5 py-1.5 rounded-[50px] navbar-login-btn text-white text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center gap-1.5 no-underline cursor-pointer"
           >
             <span>
               <svg
@@ -258,6 +257,7 @@
             <a
               [routerLink]="menu.app_router_path || '/'"
               (click)="onNavigate(menu.app_router_path, $event)"
+              [class.navbar-active-border]="isMenuActive(menu)"
               class="block px-3 py-2 rounded-md text-xs font-semibold hover:bg-white/10 text-white/90 no-underline cursor-pointer"
             >
               {{ menu.menu_name }}
@@ -268,6 +268,7 @@
                 menu.app_router_path && menu.app_router_path !== '/' ? menu.app_router_path : null
               "
               (click)="onNavigate(menu.app_router_path, $event)"
+              [class.navbar-active-border]="isMenuActive(menu)"
               class="block px-3 py-2 text-xs font-bold text-white uppercase tracking-wider no-underline cursor-pointer hover:bg-white/5 rounded-md"
             >
               {{ menu.menu_name }}
@@ -277,6 +278,7 @@
                 <a
                   [routerLink]="child.app_router_path || '/'"
                   (click)="onNavigate(child.app_router_path, $event)"
+                  [class.dropdown-active-item]="isMenuActive(child)"
                   class="block px-3 py-1.5 rounded-md text-xs text-slate-300 hover:text-white hover:bg-white/10 no-underline cursor-pointer"
                 >
                   {{ child.menu_name }}

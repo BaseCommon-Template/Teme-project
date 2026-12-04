@@ -1,12 +1,12 @@
 <div class="p-4 sm:p-6 lg:p-8 max-w-[100%] mx-auto bg-slate-50">
   <!-- Top Banner / Header Bar -->
-  <div class="bg-[#FF9933] flex items-center">
-    <div class="w-1.5 h-15 bg-[#18181b] mr-3.5"></div>
-    <h1 class="text-lg sm:text-xl font-bold text-[#18181b] m-0 tracking-tight">Dashboard</h1>
+  <div class="flex items-center" style="background-color: var(--secondary-color, #037ebe);">
+    <div class="w-1.5 h-15 mr-3.5" style="background-color: var(--primary-color, #0f4c81);"></div>
+    <h1 class="text-lg sm:text-xl font-bold text-white m-0 tracking-tight">Dashboard</h1>
   </div>
   <div class="bg-[#fff] border border-gray-200 p-5 shadow-md">
     <!-- Main Grid Layout -->
-    <div class="grid grid-cols-2 lg:grid-cols-6 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-6 gap-6">
       <!-- Left Column: Statistics Cards -->
       <div class="lg:col-span-6 space-y-6">
         <div>
@@ -19,10 +19,10 @@
             <span>LOREM IPSUM STATISTICS</span>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div (click)="openAgniveerTable('all', stats().agniveerCount)" role="button"
               [tabindex]="stats().agniveerCount > 0 ? 0 : -1"
-              class="bg-[#e0f2fe] border border-sky-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
+              class="stat-card stat-card-sky bg-[#e0f2fe] border border-sky-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-slate-800 tracking-tight uppercase">
                   TOTAL LOREM IPSUM
@@ -45,7 +45,7 @@
             <!-- Card 2: REHABILITATED -->
             <div (click)="openAgniveerTable('rehabilitated', stats().rehabCount)" role="button"
               [tabindex]="stats().rehabCount > 0 ? 0 : -1"
-              class="bg-[#d1fae5] border border-emerald-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
+              class="stat-card stat-card-emerald bg-[#d1fae5] border border-emerald-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-black tracking-tight uppercase">
                   LOREM IPSUM
@@ -67,7 +67,7 @@
             </div>
             <div (click)="openAgniveerTable('all', stats().agniveerCount)" role="button"
               [tabindex]="stats().agniveerCount > 0 ? 0 : -1"
-              class="bg-[#e0f2fe] border border-sky-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
+              class="stat-card stat-card-sky bg-[#e0f2fe] border border-sky-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-black tracking-tight uppercase">
                   LOREM IPSUM
@@ -90,7 +90,7 @@
             <!-- Card 2: REHABILITATED -->
             <div (click)="openAgniveerTable('rehabilitated', stats().rehabCount)" role="button"
               [tabindex]="stats().rehabCount > 0 ? 0 : -1"
-              class="bg-[#d1fae5] border border-emerald-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
+              class="stat-card stat-card-emerald bg-[#d1fae5] border border-emerald-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-slate-800 tracking-tight uppercase">
                   LOREM IPSUM
@@ -111,25 +111,10 @@
               </div>
             </div>
 
-
-          </div>
-        </div>
-
-        <div>
-          <div class="flex items-center gap-2 text-slate-600 font-bold text-xs uppercase tracking-wider mb-3">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <span>LOREM IPSUM </span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <!-- Card 1: PART B FILLED -->
+            <!-- Card 5: PART B FILLED -->
             <div (click)="openAgniveerTable('partB_filled', stats().agniveerPartBCountFill, 1, 'B')" role="button"
               [tabindex]="stats().agniveerPartBCountFill > 0 ? 0 : -1"
-              class="bg-[#ede9fe] border border-violet-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
+              class="stat-card stat-card-violet bg-[#ede9fe] border border-violet-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-slate-800 tracking-tight uppercase">
                   LOREM IPSUM
@@ -148,11 +133,11 @@
               </div>
             </div>
 
-            <!-- Card 2: PART B NOT FILLED -->
+            <!-- Card 6: PART B NOT FILLED -->
             <div (click)="
                 openAgniveerTable('partB_not_filled', stats().agniveerPartBCountNotFill, 0, 'B')
               " role="button" [tabindex]="stats().agniveerPartBCountNotFill > 0 ? 0 : -1"
-              class="bg-[#fef3c7] border border-amber-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
+              class="stat-card stat-card-amber bg-[#fef3c7] border border-amber-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-slate-800 tracking-tight uppercase">
                   LOREM IPSUM
@@ -170,25 +155,12 @@
                 {{ stats().agniveerPartBCountNotFill }}
               </div>
             </div>
-          </div>
-        </div>
 
-        <div>
-          <div class="flex items-center gap-2 text-slate-600 font-bold text-xs uppercase tracking-wider mb-3">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-            </svg>
-            <span>LOREM IPSUM </span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <!-- Card 1: PART C FILLED -->
+            <!-- Card 7: PART C FILLED -->
             <div (click)="
                 openAgniveerTable('partC_filled', stats().agniveerPreferenceDraftCount, 1, 'C')
               " role="button" [tabindex]="stats().agniveerPreferenceDraftCount > 0 ? 0 : -1"
-              class="bg-[#ccfbf1] border border-teal-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
+              class="stat-card stat-card-teal bg-[#ccfbf1] border border-teal-200/90 rounded-2xl p-4 shadow-2xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex flex-col justify-between min-h-[120px]">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-slate-800 tracking-tight uppercase">
                   LOREM IPSUM
@@ -206,119 +178,11 @@
                 {{ stats().agniveerPreferenceDraftCount }}
               </div>
             </div>
-
-
           </div>
         </div>
 
 
       </div>
-
-      <!-- <div class="lg:col-span-5">
-        <div
-          class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col justify-between h-full min-h-[460px]"
-        >
-          <div>
-            <div class="flex items-center gap-2.5 mb-4">
-              <div class="w-1.5 h-6 bg-[#FF9933] rounded-full"></div>
-              <h2
-                class="text-base sm:text-lg font-bold text-slate-900 m-0 uppercase tracking-tight"
-              >
-                NOTIFICATIONS
-              </h2>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 mb-4">
-              <button
-                (click)="setActiveTab('notification')"
-                class="bg-[#18181b] text-white font-bold text-xs py-1.5 px-4 rounded-xl flex items-center gap-1.5 shadow-2xs cursor-pointer border-none"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-3.5 h-3.5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-                  />
-                </svg>
-                <span>Notifications</span>
-              </button>
-            </div>
-
-            <div class="rounded-xl border border-slate-200 overflow-hidden mb-4 shadow-2xs">
-              <div class="overflow-x-auto">
-                <table class="notifications-table-wrapper w-full text-xs text-left border-collapse">
-                  <thead class="bg-[#18181b] text-white font-bold theme-table-header">
-                    <tr>
-                      <th class="py-2.5 px-3 w-12 text-center border-r border-white/10">
-                        Sr. No.
-                      </th>
-
-                      <th class="py-2.5 px-3 border-r border-white/10">Title</th>
-
-                      <th class="py-2.5 px-3 text-center">Action</th>
-                    </tr>
-                  </thead>
-
-                  <tbody class="divide-y divide-slate-200 bg-white">
-                    @if (notifications().length > 0) {
-                      @for (
-                        notification of notifications();
-                        track notification.id;
-                        let i = $index
-                      ) {
-                        <tr class="hover:bg-slate-50 transition-colors">
-                          <td
-                            class="py-2.5 px-3 text-center font-medium text-slate-600 border-r border-slate-100"
-                          >
-                            {{ i + 1 }}
-                          </td>
-
-                          <td
-                            class="py-2.5 px-3 font-semibold text-slate-800 border-r border-slate-100"
-                          >
-                            {{ notification.title }}
-                          </td>
-
-                          <td class="py-2.5 px-3 text-center">
-                            @if (notification.attachmentPath) {
-                              <button
-                                type="button"
-                                (click)="viewDetails(notification)"
-                                class="inline-block bg-[#18181b] hover:bg-[#27272a] text-white text-xs font-bold px-4 py-1 rounded-full transition-colors shadow-2xs border-0 cursor-pointer"
-                              >
-                                View
-                              </button>
-                            } @else {
-                              <span class="text-slate-400 text-xs"> N/A </span>
-                            }
-                          </td>
-                        </tr>
-                      }
-                    } @else {
-                      <tr>
-                        <td
-                          colspan="3"
-                          class="py-8 text-center text-slate-400 font-medium text-xs"
-                        >
-                          No published notifications found.
-                        </td>
-                      </tr>
-                    }
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div> -->
     </div>
   </div>
 </div>

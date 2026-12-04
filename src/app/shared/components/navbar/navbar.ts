@@ -1,6 +1,8 @@
 import { Component, computed, inject, signal, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter } from 'rxjs';
 
 import { MenuService } from '../../../core/services/menu';
 import { AuthService } from '../../../services/auth';
@@ -12,7 +14,7 @@ import { CryptoHelper } from '../../../helpers/crypto-helper';
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, ProfileDropdownComponent],
+  imports: [CommonModule, RouterLink, ProfileDropdownComponent],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
@@ -29,6 +31,54 @@ export class NavbarComponent {
 
   readonly isMobileMenuOpen = signal<boolean>(false);
   readonly isProfileDropdownOpen = signal<boolean>(false);
+  readonly currentUrl = signal<string>(this.normalizePath(this.router.url));
+
+  constructor() {
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe((event) => {
+        this.currentUrl.set(this.normalizePath(event.urlAfterRedirects || event.url));
+      });
+  }
+
+  private normalizePath(path: string | null | undefined): string {
+    if (!path) return '/';
+    const cleaned = String(path).trim().split(/[?#]/)[0].trim();
+    if (!cleaned || cleaned === '#' || cleaned === 'javascript:void(0)') return '';
+    if (cleaned.startsWith('http://') || cleaned.startsWith('https://')) return cleaned;
+    const withSlash = cleaned.startsWith('/') ? cleaned : '/' + cleaned;
+    const lower = withSlash.toLowerCase();
+    return lower.length > 1 && lower.endsWith('/') ? lower.slice(0, -1) : lower;
+  }
+
+  isMenuActive(menu: any): boolean {
+    if (!menu) return false;
+
+    const hasChildren = Array.isArray(menu.children) && menu.children.length > 0;
+    if (hasChildren && menu.children.some((child: any) => this.isMenuActive(child))) {
+      return true;
+    }
+
+    const rawPath = menu.app_router_path;
+    if (!rawPath || rawPath === '#' || rawPath === 'javascript:void(0)') {
+      return false;
+    }
+
+    const target = this.normalizePath(rawPath);
+    if (!target || target.startsWith('http://') || target.startsWith('https://')) {
+      return false;
+    }
+
+    const cur = this.currentUrl();
+    if (target === '/') {
+      return !hasChildren && cur === '/';
+    }
+
+    return cur === target || cur.startsWith(target + '/');
+  }
 
   // =====================================================
   // LOGIN STATUS

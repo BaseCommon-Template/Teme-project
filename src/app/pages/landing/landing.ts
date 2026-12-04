@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { LucideCircleArrowRight } from '@lucide/angular';
 import { MenuService } from '../../core/services/menu';
 import { LandingPage } from '../../services/landingPage/landing-page';
 import { PublicMenuService } from '../../services/public-menu';
@@ -38,7 +39,7 @@ export interface LandingGazetteItem {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, LucideCircleArrowRight],
   templateUrl: './landing.html',
   styleUrl: './landing.css',
 })
@@ -51,9 +52,14 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   // Banner carousel
   readonly images = [
-    'assets/images/1.png',
-    // 'assets/images/2.png',
-    // 'assets/images/3.png',
+    'slide1.jpg',
+    'slide2.jpg',
+    'slide3.jpeg',
+    'slide4.jpg',
+    'slide5.jpeg',
+    'slide6.jpg',
+    'slide7.jpg',
+    'slide8.jpg',
   ];
 
   readonly currentSlide = signal<number>(0);

@@ -1,9 +1,9 @@
 export const environment = {
   production: false,
   baseUrl: 'http://localhost:4200/',
-  apiUrl: 'https://mhastaging.nic.in/complaintextraction/api/',
-  photoPath: 'https://mhastaging.nic.in/complaintextraction/api',
-  signaturePath: 'https://mhastaging.nic.in/complaintextraction/api/',
+  apiUrl: 'https://mhastaging.nic.in/commonapi/api/',
+  photoPath: 'https://mhastaging.nic.in/commonapi/api',
+  signaturePath: 'https://mhastaging.nic.in/commonapi/api/',
   //  baseUrl: 'http://10.19.1.9/',
   // apiUrl: 'http://10.19.1.9/',
   // signaturePath: 'http://10.19.1.9/',

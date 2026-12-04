@@ -18,6 +18,7 @@ import { CommonService } from '../../../services/common-service';
 import { LoginService } from '../../../services/login-service';
 import { MenuService } from '../../../core/services/menu';
 import { SsoService } from '../../../core/services/sso';
+import { ThemeService } from '../../../core/services/theme.service';
 import { CryptoHelper } from '../../../helpers/crypto-helper';
 import { environment } from '../../../../environments/environment';
 import { LandingPage } from '../../../services/landingPage/landing-page';
@@ -37,6 +38,7 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
   private readonly menuService = inject(MenuService);
   private readonly landingPage = inject(LandingPage);
   private readonly ssoService = inject(SsoService);
+  readonly themeService = inject(ThemeService);
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
 
@@ -184,18 +186,19 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
             if (typeof dec === 'string') {
               try {
                 dec = JSON.parse(dec);
-              } catch (e) {}
+              } catch (e) { }
             }
             if (typeof dec === 'string') {
               try {
                 dec = JSON.parse(dec);
-              } catch (e) {}
+              } catch (e) { }
             }
             decryptedData = dec;
           } catch (e) {
             decryptedData = rawData;
           }
         }
+        console.log('cap', decryptedData)
 
         if (Array.isArray(decryptedData) && decryptedData.length > 0) {
           decryptedData = decryptedData[0];
@@ -217,10 +220,12 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
    * JanParichay SSO Login
    */
   onJanParichayLogin() {
+    this.error.set(null);
+    this.ssoLoading.set(true);
+
     this.loginService.janParichayLoginAPI().subscribe({
       next: (res: any) => {
-        /* console.log('JanParichay login API response:', res) */
-        // Extract url and codeVerifier from response
+        this.ssoLoading.set(false);
         const url = res?.url;
         const codeVerifier = res?.codeVerifier;
         if (codeVerifier) {
@@ -230,10 +235,13 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
         if (url) {
           window.location.href = url;
         } else {
+          this.error.set('JanParichay redirect URL was not returned by the server.');
           console.error('No redirect URL found in the API response.');
         }
       },
       error: (err: any) => {
+        this.ssoLoading.set(false);
+        this.error.set('Unable to connect to JanParichay SSO. Please try again.');
         console.error('JanParichay login API error:', err);
       },
     });
@@ -287,12 +295,12 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
       const normalizedRoles = rawRoles.map((role: any) => ({
         roleId: Number(
           role.roleId ??
-            role.roleid ??
-            role.role_id ??
-            role.rolId ??
-            role.rolid ??
-            role.rol_id ??
-            (typeof role === 'number' ? role : 0),
+          role.roleid ??
+          role.role_id ??
+          role.rolId ??
+          role.rolid ??
+          role.rol_id ??
+          (typeof role === 'number' ? role : 0),
         ),
 
         roleName:
@@ -320,18 +328,18 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
       const selectedRole = normalizedRoles.reduce((prev: any, curr: any) => {
         const prevPriority = Number(
           prev?.priority ??
-            prev?.Priority ??
-            prev?.rolePriority ??
-            prev?.RolePriority ??
-            Number.MAX_SAFE_INTEGER,
+          prev?.Priority ??
+          prev?.rolePriority ??
+          prev?.RolePriority ??
+          Number.MAX_SAFE_INTEGER,
         );
 
         const currPriority = Number(
           curr?.priority ??
-            curr?.Priority ??
-            curr?.rolePriority ??
-            curr?.RolePriority ??
-            Number.MAX_SAFE_INTEGER,
+          curr?.Priority ??
+          curr?.rolePriority ??
+          curr?.RolePriority ??
+          Number.MAX_SAFE_INTEGER,
         );
 
         return currPriority < prevPriority ? curr : prev;
@@ -352,11 +360,11 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
     ) {
       extractedRoleId = Number(
         loginData.roleId ??
-          loginData.role_id ??
-          loginData.roleid ??
-          loginData.rolId ??
-          loginData.rolid ??
-          loginData.rol_id,
+        loginData.role_id ??
+        loginData.roleid ??
+        loginData.rolId ??
+        loginData.rolid ??
+        loginData.rol_id,
       );
       const fallbackRoleName = loginData.roleName || loginData.role_name;
       this.authService.setRoleId(extractedRoleId, fallbackRoleName);
@@ -428,21 +436,21 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
           // =====================================================
           const landingMenu = Array.isArray(menuList)
             ? menuList.find((menu: any) => {
-                const isLanding =
-                  menu?.IsLanding === true ||
-                  Number(menu?.IsLanding) === 1 ||
-                  String(menu?.IsLanding).toLowerCase() === 'true' ||
-                  String(menu?.IsLanding) === '1';
+              const isLanding =
+                menu?.IsLanding === true ||
+                Number(menu?.IsLanding) === 1 ||
+                String(menu?.IsLanding).toLowerCase() === 'true' ||
+                String(menu?.IsLanding) === '1';
 
-                const isActive =
-                  menu?.Active !== false &&
-                  String(menu?.Active).toLowerCase() !== 'false' &&
-                  Number(menu?.Active) !== 0;
+              const isActive =
+                menu?.Active !== false &&
+                String(menu?.Active).toLowerCase() !== 'false' &&
+                Number(menu?.Active) !== 0;
 
-                const controllerName = String(menu?.ControllerName ?? '').trim();
+              const controllerName = String(menu?.ControllerName ?? '').trim();
 
-                return isLanding && isActive && !!controllerName;
-              })
+              return isLanding && isActive && !!controllerName;
+            })
             : null;
 
           // console.log('First Landing Menu:', landingMenu);
@@ -1225,9 +1233,9 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
             this.uniqueOtpRefId =
               Number(
                 res?.uniqueotprefid ??
-                  res?.Uniqueotprefid ??
-                  loginData?.uniqueotprefid ??
-                  loginData?.Uniqueotprefid,
+                res?.Uniqueotprefid ??
+                loginData?.uniqueotprefid ??
+                loginData?.Uniqueotprefid,
               ) || 0;
 
             // =====================================================

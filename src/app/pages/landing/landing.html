@@ -2,45 +2,49 @@
   <!-- =========================================================
        1. BANNER CAROUSEL
   ========================================================= -->
-  <div class="relative w-full overflow-hidden select-none bg-slate-900">
-    <!-- Image Slides -->
-    <div class="relative w-full">
-      @for (img of images; track $index; let idx = $index) {
-      <div [class.opacity-100]="idx === currentSlide()" [class.opacity-0]="idx !== currentSlide()"
-        [class.z-10]="idx === currentSlide()" [class.z-0]="idx !== currentSlide()" [class.relative]="idx === 0"
-        [class.absolute]="idx !== 0" class="top-0 left-0 w-full transition-opacity duration-700 ease-in-out">
-        <img [src]="img" [alt]="'Slide ' + (idx + 1)" class="w-full h-auto block" style="width: 100%; height: auto" />
+  <div class="banner-slider-wrapper relative z-10 w-full select-none">
+    <div class="banner-slider-box relative w-full overflow-hidden bg-slate-900">
+      <!-- Image Slides -->
+      <div class="relative w-full">
+        @for (img of images; track $index; let idx = $index) {
+        <div [class.opacity-100]="idx === currentSlide()" [class.opacity-0]="idx !== currentSlide()"
+          [class.z-10]="idx === currentSlide()" [class.z-0]="idx !== currentSlide()"
+          [class.relative]="idx === currentSlide()" [class.absolute]="idx !== currentSlide()"
+          [class.pointer-events-none]="idx !== currentSlide()"
+          class="top-0 left-0 w-full transition-opacity duration-700 ease-in-out">
+          <img [src]="img" [alt]="'Slide ' + (idx + 1)" class="w-full h-auto block" />
+        </div>
+        }
+      </div>
+
+      @if (images.length > 1) {
+      <!-- Left Arrow -->
+      <button type="button" (click)="prevSlide()"
+        class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center text-lg sm:text-xl transition-all cursor-pointer border border-white/20 backdrop-blur-xs"
+        aria-label="Previous slide">
+        ❮
+      </button>
+
+      <!-- Right Arrow -->
+      <button type="button" (click)="nextSlide()"
+        class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center text-lg sm:text-xl transition-all cursor-pointer border border-white/20 backdrop-blur-xs"
+        aria-label="Next slide">
+        ❯
+      </button>
+
+      <!-- Indicator Dots -->
+      <div
+        class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-md">
+        @for (img of images; track $index; let idx = $index) {
+        <button type="button" (click)="goToSlide(idx)" [class.w-7]="idx === currentSlide()"
+          [class.bg-white]="idx === currentSlide()" [class.w-2.5]="idx !== currentSlide()"
+          [class.bg-white/50]="idx !== currentSlide()"
+          class="h-2.5 rounded-full transition-all duration-300 border-none cursor-pointer p-0"
+          [attr.aria-label]="'Go to slide ' + (idx + 1)"></button>
+        }
       </div>
       }
     </div>
-
-    @if (images.length > 1) {
-    <!-- Left Arrow -->
-    <button type="button" (click)="prevSlide()"
-      class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center text-lg sm:text-xl transition-all cursor-pointer border border-white/20 backdrop-blur-xs"
-      aria-label="Previous slide">
-      ❮
-    </button>
-
-    <!-- Right Arrow -->
-    <button type="button" (click)="nextSlide()"
-      class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center text-lg sm:text-xl transition-all cursor-pointer border border-white/20 backdrop-blur-xs"
-      aria-label="Next slide">
-      ❯
-    </button>
-
-    <!-- Indicator Dots -->
-    <div
-      class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-md">
-      @for (img of images; track $index; let idx = $index) {
-      <button type="button" (click)="goToSlide(idx)" [class.w-7]="idx === currentSlide()"
-        [class.bg-white]="idx === currentSlide()" [class.w-2.5]="idx !== currentSlide()"
-        [class.bg-white/50]="idx !== currentSlide()"
-        class="h-2.5 rounded-full transition-all duration-300 border-none cursor-pointer p-0"
-        [attr.aria-label]="'Go to slide ' + (idx + 1)"></button>
-      }
-    </div>
-    }
   </div>
 
   <!-- Highly Visible 1-Line Alert Banner with Marquee Auto-Scroll -->
@@ -64,170 +68,36 @@
   } -->
 
   <!-- =========================================================
-       2. MAIN CONTENT (ABOUT US & WHAT'S NEW)
+       2. MAIN CONTENT (ABOUT US)
   ========================================================= -->
-  <div id="maincontent" class="w-full bg-white py-8 lg:py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <!-- ── Left Column: ABOUT US ── -->
-        <div class="lg:col-span-5 flex flex-col justify-between min-h-[300px]">
-          <div>
-            <!-- Title with vertical bar -->
-            <div class="flex items-center gap-2 mb-4">
-              <div class="w-1 h-6 bg-[#FF9933] rounded-full theme-accent-bar"></div>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 uppercase tracking-tight m-0">
-                ABOUT US
-              </h2>
-            </div>
-
-            <!-- Description Paragraph -->
-            <p class="text-slate-700 text-sm sm:text-base leading-relaxed text-justify m-0">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-            </p>
-          </div>
-
-          <!-- Read More Button -->
-          <div class="mt-6 flex justify-end">
-            <a routerLink="/about"
-              class="px-6 py-2.5 rounded-lg bg-[#18181b] hover:bg-[#27272a] text-white text-sm font-bold transition-colors no-underline shadow-xs cursor-pointer theme-btn-primary">
-              Read More
-            </a>
-          </div>
-        </div>
-
-        <!-- ── Right Column: WHAT'S NEW ── -->
-        <div class="lg:col-span-7 flex flex-col gap-3">
-          <!-- Title with Bookmark Icon -->
-          <div class="flex items-center gap-2.5 mb-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
-              stroke="#FF9933" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-              class="w-6 h-6 text-[#FF9933] theme-accent-icon">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 uppercase tracking-tight m-0">
-              WHAT'S NEW
+  <div id="maincontent" class="w-full bg-slate-50 py-10 lg:py-14">
+    <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+      <section class="about-card relative rounded-2xl border shadow-xs overflow-hidden">
+        <div class="relative z-10 p-6 sm:p-8 lg:p-10 flex flex-col gap-5">
+          <div class="flex items-center gap-3">
+            <div class="w-1 h-8 theme-accent-bar shrink-0"></div>
+            <h2 class="about-heading m-0">
+              About Us
             </h2>
           </div>
 
-          <!-- Outer Card Box -->
-          <div
-            class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden min-h-[320px] flex flex-col theme-card-box">
-            <!-- Top Tabs Header -->
-            <div class="p-3 border-b border-slate-100 bg-white">
-              <div class="flex flex-wrap items-center gap-2">
-                <!-- Notifications Tab -->
-                <button
-                  type="button"
-                  (click)="activeTab.set('notification')"
-                  [class.bg-[#18181b]]="activeTab() === 'notification'"
-                  [class.text-white]="activeTab() === 'notification'"
-                  [class.bg-[#f4f4f5]]="activeTab() !== 'notification'"
-                  [class.text-[#18181b]]="activeTab() !== 'notification'"
-                  class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer border-none theme-tab-btn">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                  </svg>
-                  Notifications
-                </button>
-              </div>
-            </div>
+          <p class="about-description text-sm sm:text-base leading-relaxed text-justify m-0">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
+            dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+            ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+            fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+            mollit anim id est laborum.
+          </p>
 
-            <!-- Tab Content Area -->
-            <div class="p-5 flex-1 flex flex-col justify-start">
-              <!-- TAB 1: NOTIFICATIONS -->
-              @if (activeTab() === 'notification') {
-                @if (notifications().length === 0) {
-                  <div class="text-center py-12 text-slate-400 text-sm font-medium">
-                    No notifications available.
-                  </div>
-                } @else {
-                  <div class="overflow-x-auto rounded-xl border border-slate-200">
-                    <table class="w-full text-sm border-collapse">
-                      <!-- TABLE HEADER -->
-                      <thead>
-                        <tr class="bg-[#18181b] text-white text-xs theme-table-header">
-                          <th class="text-left px-3 py-2.5 font-semibold w-20">Sr. No.</th>
-
-                          <th class="text-left px-3 py-2.5 font-semibold">Title</th>
-
-                          <th class="text-right px-3 py-2.5 font-semibold">Actions</th>
-                        </tr>
-                      </thead>
-
-                      <!-- TABLE BODY -->
-                      <tbody>
-                        @for (item of notifications(); track item.id; let idx = $index) {
-                          <tr class="border-b border-slate-100 hover:bg-slate-50">
-                            <td class="px-3 py-2.5 text-slate-600">
-                              {{ idx + 1 }}
-                            </td>
-
-                            <td class="px-3 py-2.5 text-slate-700 font-medium">
-                              {{ item.title }}
-                            </td>
-
-                            <td class="px-3 py-2.5 text-right">
-                              <button
-                                type="button"
-                                (click)="viewDetails(item)"
-                                class="px-3 py-1.5 rounded-lg bg-[#18181b] text-white cursor-pointer text-xs font-bold hover:bg-[#27272a] theme-action-btn"
-                              >
-                                View
-                              </button>
-                            </td>
-                          </tr>
-                        }
-                      </tbody>
-                    </table>
-                  </div>
-                }
-              }
-            </div>
-
-              <!-- TAB 3: GAZETTE NOTIFICATIONS -->
-              <!-- @if (activeTab() === 'gazette') {
-                @if (gazetteItems().length === 0) {
-                  <div class="text-center py-12 text-slate-400 text-sm font-medium">
-                    No gazette notifications yet.
-                  </div>
-                } @else {
-                  <div class="overflow-x-auto rounded-xl border border-slate-200">
-                    <table class="w-full text-sm border-collapse">
-                      <thead>
-                        <tr class="bg-[#18181b] text-white text-xs theme-table-header">
-                          <th class="text-left px-3 py-2.5 font-semibold w-8">Sr. No.</th>
-                          <th class="text-left px-3 py-2.5 font-semibold">Description</th>
-                          <th class="text-left px-3 py-2.5 font-semibold whitespace-nowrap">
-                            Date
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        @for (item of gazetteItems(); track item.id; let idx = $index) {
-                          <tr class="border-t border-slate-100 hover:bg-slate-50 transition-colors">
-                            <td class="px-3 py-2.5 text-slate-800 text-xs font-medium">
-                              {{ idx + 1 }}
-                            </td>
-                            <td class="px-3 py-2.5">
-                              <p class="text-slate-800 font-semibold text-xs leading-snug m-0">
-                                {{ item.narration }}
-                              </p>
-                            </td>
-                            <td class="px-3 py-2.5 text-slate-600 text-xs whitespace-nowrap">
-                              {{ item.date }}
-                            </td>
-                          </tr>
-                        }
-                      </tbody>
-                    </table>
-                  </div>
-                }
-              } -->
+          <div class="pt-1 flex justify-end">
+            <a routerLink="/about"
+              class="inline-flex items-center gap-2 px-6 py-2.5 rounded-[50px] text-white text-sm font-bold transition-all no-underline shadow-sm hover:shadow-md cursor-pointer theme-btn-primary">
+              <span>Read More</span>
+              <svg lucideCircleArrowRight class="w-4 h-4" [strokeWidth]="2.2"></svg>
+            </a>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 

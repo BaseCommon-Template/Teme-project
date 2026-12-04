@@ -220,24 +220,6 @@ export class RoleManagement implements OnInit, AfterViewInit {
     },
 
     // ---------------------------------------------------
-    // ROLE ID
-    // ---------------------------------------------------
-    {
-      field: 'role_id',
-      headerName: 'ROLE ID',
-      width: 120,
-      minWidth: 100,
-      flex: 0.6,
-      cellRenderer: (params: ICellRendererParams<RoleItem>) => {
-        return `
-          <span class="user-text user-id-text">
-            ${params.value ?? '-'}
-          </span>
-        `;
-      },
-    },
-
-    // ---------------------------------------------------
     // ROLE NAME
     // ---------------------------------------------------
     {
@@ -265,7 +247,7 @@ export class RoleManagement implements OnInit, AfterViewInit {
       flex: 0.6,
       cellRenderer: (params: ICellRendererParams<RoleItem>) => {
         return `
-          <span style="width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; background:#f1f5f9; color:#29466b; font-size:13px; font-weight:700;">
+          <span style="width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; background:#f1f5f9; color:#29466b; font-size:0.8125rem; font-weight:700;">
             ${params.value ?? '-'}
           </span>
         `;
@@ -284,7 +266,7 @@ export class RoleManagement implements OnInit, AfterViewInit {
       cellRenderer: (params: ICellRendererParams<RoleItem>) => {
         const enabled = params.value === true;
         return `
-          <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:22px; border-radius:10px; background:${enabled ? '#eff6ff' : '#f8fafc'}; border:1px solid ${enabled ? '#bfdbfe' : '#e2e8f0'}; color:${enabled ? '#2563eb' : '#64748b'}; font-size:13px; font-weight:700;">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:22px; border-radius:10px; background:${enabled ? '#eff6ff' : '#f8fafc'}; border:1px solid ${enabled ? '#bfdbfe' : '#e2e8f0'}; color:${enabled ? '#2563eb' : '#64748b'}; font-size:0.8125rem; font-weight:700;">
             ${enabled ? 'Y' : 'N'}
           </span>
         `;
@@ -303,7 +285,7 @@ export class RoleManagement implements OnInit, AfterViewInit {
       cellRenderer: (params: ICellRendererParams<RoleItem>) => {
         const enabled = params.value === true;
         return `
-          <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:22px; border-radius:10px; background:${enabled ? '#eff6ff' : '#f8fafc'}; border:1px solid ${enabled ? '#bfdbfe' : '#e2e8f0'}; color:${enabled ? '#2563eb' : '#64748b'}; font-size:13px; font-weight:700;">
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:22px; border-radius:10px; background:${enabled ? '#eff6ff' : '#f8fafc'}; border:1px solid ${enabled ? '#bfdbfe' : '#e2e8f0'}; color:${enabled ? '#2563eb' : '#64748b'}; font-size:0.8125rem; font-weight:700;">
             ${enabled ? 'Y' : 'N'}
           </span>
         `;

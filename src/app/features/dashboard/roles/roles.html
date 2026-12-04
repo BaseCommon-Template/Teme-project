@@ -49,8 +49,7 @@
             <table class="w-full text-xs text-left border-collapse">
               <thead class="bg-[#254260] text-white font-semibold">
                 <tr>
-                  <th class="p-3.5 pl-6 w-16">Role ID</th>
-                  <th class="p-3.5">Role Name</th>
+                  <th class="p-3.5 pl-6">Role Name</th>
                   <th class="p-3.5 text-center">Priority</th>
                   <th class="p-3.5 text-center">OTP Enforced</th>
                   <th class="p-3.5 text-center">IP Restricted</th>
@@ -61,8 +60,7 @@
               <tbody class="divide-y divide-slate-100">
                 @for (role of filteredRoles(); track role.role_id) {
                   <tr class="hover:bg-slate-50 transition-colors">
-                    <td class="p-3.5 pl-6 font-mono font-bold text-slate-800">{{ role.role_id }}</td>
-                    <td class="p-3.5 font-bold text-slate-800">{{ role.role_name }}</td>
+                    <td class="p-3.5 pl-6 font-bold text-slate-800">{{ role.role_name }}</td>
                     <td class="p-3.5 text-center font-bold text-blue-700">{{ role.priority || 1 }}</td>
                     <td class="p-3.5 text-center">
                       <span

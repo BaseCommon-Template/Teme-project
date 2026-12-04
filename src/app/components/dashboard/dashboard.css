@@ -4,3 +4,89 @@
   overflow-x: auto;
 }
 
+/* Creative Layered Background Design for Dashboard Stat Cards */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --card-accent: rgba(14, 165, 233, 0.16);
+  --card-ring: rgba(14, 165, 233, 0.22);
+  --card-dot: rgba(14, 165, 233, 0.14);
+}
+
+.stat-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle dot-grid texture across the card */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(var(--card-dot) 1.25px, transparent 1.25px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 60%);
+  background-size: 16px 16px, 100% 100%;
+  background-position: 0 0, 0 0;
+  pointer-events: none;
+}
+
+/* Decorative overlapping circles / ripple rings in bottom-right corner */
+.stat-card::after {
+  content: '';
+  position: absolute;
+  right: -26px;
+  bottom: -26px;
+  width: 118px;
+  height: 118px;
+  border-radius: 9999px;
+  z-index: 0;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.55), var(--card-accent) 70%);
+  box-shadow:
+    0 0 0 12px color-mix(in srgb, var(--card-accent) 55%, transparent),
+    -38px 18px 0 -18px var(--card-ring);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.stat-card:hover::after {
+  transform: scale(1.1) translate(-4px, -4px);
+}
+
+/* Card Color Variants */
+.stat-card-sky {
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  --card-accent: rgba(2, 132, 199, 0.18);
+  --card-ring: rgba(2, 132, 199, 0.14);
+  --card-dot: rgba(2, 132, 199, 0.14);
+}
+
+.stat-card-emerald {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  --card-accent: rgba(5, 150, 105, 0.18);
+  --card-ring: rgba(5, 150, 105, 0.14);
+  --card-dot: rgba(5, 150, 105, 0.14);
+}
+
+.stat-card-violet {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+  --card-accent: rgba(124, 58, 237, 0.16);
+  --card-ring: rgba(124, 58, 237, 0.13);
+  --card-dot: rgba(124, 58, 237, 0.13);
+}
+
+.stat-card-amber {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  --card-accent: rgba(217, 119, 6, 0.18);
+  --card-ring: rgba(217, 119, 6, 0.14);
+  --card-dot: rgba(217, 119, 6, 0.14);
+}
+
+.stat-card-teal {
+  background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+  --card-accent: rgba(13, 148, 136, 0.18);
+  --card-ring: rgba(13, 148, 136, 0.14);
+  --card-dot: rgba(13, 148, 136, 0.14);
+}

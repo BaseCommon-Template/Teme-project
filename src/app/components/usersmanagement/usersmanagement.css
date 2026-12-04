@@ -287,13 +287,13 @@
 
 :host ::ng-deep .users-grid .ag-header-cell-label {
   color: #ffffff !important;
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
   font-weight: 700 !important;
 }
 
 :host ::ng-deep .users-grid .ag-header-cell-text {
   color: #ffffff !important;
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
   font-weight: 700 !important;
 }
 
@@ -331,13 +331,13 @@
   padding-right: 8px !important;
   border-right: 1px solid #d8d8d8 !important;
   color: #222;
-  font-size: 16px !important;
+  font-size: 1rem !important;
 }
 
 .user-text {
   display: block;
   width: 100%;
-  font-size: 16px !important;
+  font-size: 1rem !important;
   color: #555;
   white-space: nowrap;
   overflow: hidden;
@@ -1745,7 +1745,7 @@
 
   color: #ffffff;
 
-  font-size: 12px;
+  font-size: 1.125rem;
   font-weight: 700;
 }
 
@@ -1757,7 +1757,7 @@
   padding: 0 12px;
 
   border-right: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 14px;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 
@@ -1801,7 +1801,7 @@
 .access-role-name strong {
   display: block;
 
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 650;
 
   color: #26364d;
@@ -1812,7 +1812,7 @@
 
   margin-top: 2px;
 
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: #94a3b8;
 }
 

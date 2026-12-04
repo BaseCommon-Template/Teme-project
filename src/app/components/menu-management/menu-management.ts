@@ -258,7 +258,7 @@ export class MenuManagement implements OnInit, AfterViewInit {
             align-items:center;
             height:100%;
             width:100%;
-            font-size:14px;
+            font-size:0.875rem;
             color:#222;
             font-weight:500;
           "

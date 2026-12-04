@@ -458,13 +458,13 @@
 
 :host ::ng-deep .domicile-districts-grid .ag-header-cell-label {
   color: #ffffff !important;
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
   font-weight: 700 !important;
 }
 
 :host ::ng-deep .domicile-districts-grid .ag-header-cell-text {
   color: #ffffff !important;
-  font-size: 18px !important;
+  font-size: 1.125rem !important;
   font-weight: 700 !important;
 }
 
@@ -505,7 +505,7 @@
   padding-right: 8px !important;
   border-right: 1px solid #d8d8d8 !important;
   color: #222;
-  font-size: 16px !important;
+  font-size: 1rem !important;
 }
 
 /* =========================================================
