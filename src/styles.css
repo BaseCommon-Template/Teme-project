@@ -550,19 +550,37 @@ textarea.ng-invalid.ng-touched {
 }
 
 /* AG Grid Header Theme */
+[class*="ag-theme-"] {
+  --ag-header-background-color: var(--table-header-bg) !important;
+  --ag-header-foreground-color: var(--table-header-text, #ffffff) !important;
+  --ag-header-column-separator-color: rgba(255, 255, 255, 0.18) !important;
+  --ag-header-cell-hover-background-color: var(--secondary-color) !important;
+}
+
+.ag-layout-auto-height .ag-center-cols-viewport,
+.ag-layout-auto-height .ag-center-cols-container {
+  min-height: 76px !important;
+}
+
 html body .ag-header,
+html body .ag-header-viewport,
+html body .ag-header-container,
+html body .ag-pinned-left-header,
+html body .ag-pinned-right-header,
 html body .ag-header-row,
 html body .ag-header-cell,
 html body div .ag-header,
+html body div .ag-header-viewport,
 html body div .ag-header-row,
 html body div .ag-header-cell,
 html body [class*="grid"] .ag-header,
+html body [class*="grid"] .ag-header-viewport,
 html body [class*="grid"] .ag-header-row,
 html body [class*="grid"] .ag-header-cell {
   background-color: var(--table-header-bg) !important;
   background: var(--table-header-bg) !important;
-  color: #ffffff !important;
-  border-right-color: var(--secondary-color) !important;
+  color: var(--table-header-text, #ffffff) !important;
+  border-right-color: rgba(255, 255, 255, 0.18) !important;
   border-bottom-color: var(--secondary-color) !important;
 }
 

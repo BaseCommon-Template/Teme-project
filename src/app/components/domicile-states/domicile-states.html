@@ -78,7 +78,7 @@
       }
 
       <div class="ag-theme-quartz domicile-states-grid">
-        <ag-grid-angular style="width: 100%; height: 100%" [rowData]="rowData" [columnDefs]="colDefs"
+        <ag-grid-angular style="width: 100%" domLayout="autoHeight" [rowData]="rowData" [columnDefs]="colDefs"
           [defaultColDef]="defaultColDef" [rowHeight]="rowHeight" [headerHeight]="headerHeight" [pagination]="false"
           (gridReady)="onGridReady($event)"  />
       </div>
@@ -93,6 +93,7 @@
             <option value="20">20</option>
             <option value="25">25</option>
             <option value="50">50</option>
+            <option value="100">100</option>
           </select>
 
           <span class="record-info">
@@ -167,7 +168,7 @@
         }
 
         <div class="ag-theme-quartz domicile-states-grid">
-          <ag-grid-angular style="width: 100%; height: 100%" [rowData]="categoryRowData" [columnDefs]="categoryColDefs"
+          <ag-grid-angular style="width: 100%" domLayout="autoHeight" [rowData]="categoryRowData" [columnDefs]="categoryColDefs"
             [defaultColDef]="defaultColDef" [rowHeight]="rowHeight" [headerHeight]="headerHeight"
             [pagination]="false" />
         </div>
@@ -182,6 +183,7 @@
               <option value="20">20</option>
               <option value="25">25</option>
               <option value="50">50</option>
+              <option value="100">100</option>
             </select>
 
             <span class="record-info">
