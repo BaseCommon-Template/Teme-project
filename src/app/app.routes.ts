@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { AuthGuard } from './services/auth-guard';
+import { navSecurityMatchGuard } from './services/nav-security/nav-security.guard';
 
 export const routes: Routes = [
   // ── Public Routes ───────────────────────────────────────────────
@@ -76,6 +77,7 @@ export const routes: Routes = [
       import('./components/update-website-status/update-website-status').then(
         (m) => m.UpdateWebsiteStatusComponent,
       ),
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
   },
 
@@ -84,6 +86,7 @@ export const routes: Routes = [
     path: 'masters/menumanagement',
     loadComponent: () =>
       import('./components/menu-management/menu-management').then((m) => m.MenuManagement),
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
     // data: { roles: [1] },
   },
@@ -92,6 +95,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./components/role-management/role-management').then((m) => m.RoleManagement),
     // data: { type: 'rolemanagement', roles: [1] },
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
   },
 
@@ -100,6 +104,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./components/usersmanagement/usersmanagement').then((m) => m.Usersmanagement),
     // data: { type: 'usersmanagement', roles: [1] },
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
   },
 
@@ -107,6 +112,7 @@ export const routes: Routes = [
     path: 'masters/domicilestates',
     loadComponent: () =>
       import('./components/domicile-states/domicile-states').then((m) => m.DomicileStates),
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
     // data: { roles: [1] },
   },
@@ -114,6 +120,7 @@ export const routes: Routes = [
     path: 'masters/domicilestate',
     loadComponent: () =>
       import('./components/domicile-states/domicile-states').then((m) => m.DomicileStates),
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
     // data: { roles: [1] },
   },
@@ -121,6 +128,7 @@ export const routes: Routes = [
     path: 'masters/state',
     loadComponent: () =>
       import('./components/domicile-states/domicile-states').then((m) => m.DomicileStates),
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
     // data: { roles: [1] },
   },
@@ -128,12 +136,14 @@ export const routes: Routes = [
     path: 'domicilestates',
     loadComponent: () =>
       import('./components/domicile-states/domicile-states').then((m) => m.DomicileStates),
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
   },
   {
     path: 'masters/domiciledistricts',
     loadComponent: () =>
       import('./components/domicile-districts/domicile-districts').then((m) => m.DomicileDistricts),
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
     // data: { roles: [1] },
   },
@@ -141,6 +151,7 @@ export const routes: Routes = [
     path: 'masters/domiciledistrict',
     loadComponent: () =>
       import('./components/domicile-districts/domicile-districts').then((m) => m.DomicileDistricts),
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
     // data: { roles: [1] },
   },
@@ -148,6 +159,7 @@ export const routes: Routes = [
     path: 'masters/district',
     loadComponent: () =>
       import('./components/domicile-districts/domicile-districts').then((m) => m.DomicileDistricts),
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
     // data: { roles: [1] },
   },
@@ -155,6 +167,7 @@ export const routes: Routes = [
     path: 'domiciledistricts',
     loadComponent: () =>
       import('./components/domicile-districts/domicile-districts').then((m) => m.DomicileDistricts),
+    canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
   },
 

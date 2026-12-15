@@ -9,6 +9,7 @@ import { CryptoHelper } from '../helpers/crypto-helper';
 import { LoginService } from './login-service';
 import { CommonService } from './common-service';
 import { MenuService } from '../core/services/menu';
+import { NavSecurityService } from './nav-security/nav-security.service';
 
 @Injectable({
   providedIn: 'root',
@@ -731,6 +732,10 @@ export class AuthService {
     const idleService = this.injector.get(IdleService);
     idleService.stopWatching();
 
+    try {
+      this.injector.get(NavSecurityService).logoutReset();
+    } catch {}
+
     this.zone.run(() => {
       this.commonService.isLogin = false;
       this.commonService.menuList = [];
@@ -802,6 +807,10 @@ export class AuthService {
   private clearLocalData(userId: string): void {
     const idleService = this.injector.get(IdleService);
     idleService.stopWatching();
+
+    try {
+      this.injector.get(NavSecurityService).logoutReset();
+    } catch {}
 
     this.stopTokenRefreshTimer();
 
