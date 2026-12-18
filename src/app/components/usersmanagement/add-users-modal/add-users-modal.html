@@ -1,0 +1,250 @@
+<div class="add-users-page">
+  <div class="page-header-bar">
+    <div>
+      <h2>Add Users</h2>
+      <div class="breadcrumb">
+        <a routerLink="/dashboard" class="dashboard-link">Dashboard</a>
+        <span class="separator">›</span>
+        <a routerLink="/masters/usersmanagement" class="dashboard-link">Users</a>
+        <span class="separator">›</span>
+        <strong>Add Users</strong>
+      </div>
+    </div>
+
+    <button type="button" class="btn-back" (click)="goBack()">← Back to Users</button>
+  </div>
+
+  <div class="bulk-card">
+    <!-- TOP BAR WITH ADD MORE OPTION -->
+    <div class="bulk-top-actions">
+      <span class="row-count-badge">Total Rows: {{ userRows.length }}</span>
+      <div>
+        <button type="button" class="btn-add-more" (click)="addMoreRow()">+ Add More</button>
+      </div>
+    </div>
+
+    <!-- TABLE UI -->
+    <div class="bulk-table-wrapper">
+      <table class="bulk-users-table">
+        <thead>
+          <tr>
+            <th class="col-sno">#</th>
+            <th>Role <span class="req">*</span></th>
+            <th>Organisation <span class="req">*</span></th>
+            @if (hasAnyStateUtRow()) {
+              <th>Organisation Type (State/UT)</th>
+            }
+            @if (hasAnyStateSelectedRow()) {
+              <th>District</th>
+            }
+            <th>User ID <span class="req">*</span></th>
+            <th>User Name <span class="req">*</span></th>
+            <th>Email <span class="req">*</span></th>
+            <th>Phone</th>
+            <th>Designation <span class="req">*</span></th>
+            <th>Rank</th>
+            <th>Password <span class="req">*</span></th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (row of userRows; track row.rowKey; let i = $index) {
+            <tr>
+              <td class="col-sno">{{ i + 1 }}</td>
+
+              <!-- 1st Col: Role Dropdown -->
+              <td>
+                <select
+                  [(ngModel)]="row.roleId"
+                  [name]="'role_' + row.rowKey"
+                  [class.input-invalid]="submitted && !row.roleId"
+                >
+                  <option value="">Select Role</option>
+                  @for (role of roleOptions; track role.roleid) {
+                    <option [value]="role.roleid">{{ role.rolename }}</option>
+                  }
+                </select>
+              </td>
+
+              <!-- 2nd Col: Organisation Dropdown -->
+              <td>
+                <select
+                  [(ngModel)]="row.organisation"
+                  [name]="'org_' + row.rowKey"
+                  (change)="onOrganisationChange(row)"
+                  [class.input-invalid]="submitted && !row.organisation"
+                >
+                  <option value="">Select Organisation</option>
+                  @for (org of organisationOptions; track org) {
+                    <option [value]="org">{{ org }}</option>
+                  }
+                </select>
+              </td>
+
+              <!-- 3rd Col (Conditional): Organisation Type (State/UT) - Not Mandatory -->
+              @if (hasAnyStateUtRow()) {
+                <td>
+                  @if (isStateUtSelected(row)) {
+                    <select
+                      [(ngModel)]="row.stateCd"
+                      [name]="'state_' + row.rowKey"
+                      (change)="onStateChange(row)"
+                    >
+                      <option value="">Select State/UT (Optional)</option>
+                      @for (st of statesList; track st.state_cd) {
+                        <option [value]="st.state_cd">{{ st.state_name }}</option>
+                      }
+                    </select>
+                  } @else {
+                    <span class="na-dash">—</span>
+                  }
+                </td>
+              }
+
+              <!-- 4th Col (Conditional): District Dropdown (when State selected) -->
+              @if (hasAnyStateSelectedRow()) {
+                <td>
+                  @if (isStateUtSelected(row) && row.stateCd) {
+                    <select
+                      [(ngModel)]="row.districtCd"
+                      [name]="'dist_' + row.rowKey"
+                      [disabled]="row.loadingDistricts"
+                    >
+                      <option value="">
+                        {{ row.loadingDistricts ? 'Loading...' : 'Select District (Optional)' }}
+                      </option>
+                      @for (dist of row.districts; track dist.district_cd) {
+                        <option [value]="dist.district_cd">{{ dist.district_name }}</option>
+                      }
+                    </select>
+                  } @else {
+                    <span class="na-dash">—</span>
+                  }
+                </td>
+              }
+
+              <!-- User ID -->
+              <td>
+                <input
+                  type="text"
+                  [(ngModel)]="row.userId"
+                  [name]="'userId_' + row.rowKey"
+                  placeholder="e.g. USR_001"
+                  maxlength="50"
+                  [class.input-invalid]="
+                    submitted &&
+                    (!row.userId.trim() || !/^[A-Za-z0-9@_-]+$/.test(row.userId.trim()))
+                  "
+                />
+              </td>
+
+              <!-- User Name -->
+              <td>
+                <input
+                  type="text"
+                  [(ngModel)]="row.userName"
+                  [name]="'userName_' + row.rowKey"
+                  placeholder="Full Name"
+                  maxlength="100"
+                  [class.input-invalid]="submitted && !row.userName.trim()"
+                />
+              </td>
+
+              <!-- Email -->
+              <td>
+                <input
+                  type="email"
+                  [(ngModel)]="row.email"
+                  [name]="'email_' + row.rowKey"
+                  placeholder="name@gov.in"
+                  [class.input-invalid]="submitted && !isEmailValid(row.email)"
+                />
+              </td>
+
+              <!-- Phone -->
+              <td>
+                <input
+                  type="text"
+                  [(ngModel)]="row.phone"
+                  [name]="'phone_' + row.rowKey"
+                  placeholder="10-digit mobile"
+                  maxlength="10"
+                  [class.input-invalid]="submitted && !isPhoneValid(row.phone)"
+                />
+              </td>
+
+              <!-- Designation -->
+              <td>
+                <input
+                  type="text"
+                  [(ngModel)]="row.designation"
+                  [name]="'desig_' + row.rowKey"
+                  placeholder="Designation"
+                  [class.input-invalid]="submitted && !row.designation.trim()"
+                />
+              </td>
+
+              <!-- Rank -->
+              <td>
+                <input
+                  type="text"
+                  [(ngModel)]="row.rank"
+                  [name]="'rank_' + row.rowKey"
+                  placeholder="Rank"
+                />
+              </td>
+
+              <!-- Password -->
+              <td>
+                <div class="password-cell">
+                  <input
+                    [type]="row.showPassword ? 'text' : 'password'"
+                    [(ngModel)]="row.password"
+                    [name]="'pwd_' + row.rowKey"
+                    placeholder="6-16 chars"
+                    maxlength="16"
+                    [class.input-invalid]="
+                      submitted &&
+                      (row.password.trim().length < 6 || row.password.trim().length > 16)
+                    "
+                  />
+                  <button
+                    type="button"
+                    class="pwd-toggle"
+                    (click)="toggleRowPassword(row)"
+                    [title]="row.showPassword ? 'Hide' : 'Show'"
+                  >
+                    {{ row.showPassword ? 'Hide' : 'Show' }}
+                  </button>
+                </div>
+              </td>
+
+              <!-- Remove Row -->
+              <td class="col-action">
+                <button
+                  type="button"
+                  class="btn-remove-row"
+                  [disabled]="userRows.length <= 1"
+                  (click)="removeRow(i)"
+                  title="Remove Row"
+                >
+                  ×
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bulk-footer">
+      <button type="button" class="btn-cancel" [disabled]="isSaving()" (click)="goBack()">
+        Cancel
+      </button>
+      <button type="button" class="btn-save" [disabled]="isSaving()" (click)="saveBulkUsers()">
+        {{ isSaving() ? 'Saving...' : 'Save Users' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -2135,3 +2135,112 @@
     padding: 12px 18px;
   }
 }
+
+/* ===================================================== */
+/* ROLE TABLE IN MODAL                                   */
+/* ===================================================== */
+
+.role-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.role-table-header label {
+  margin-bottom: 0;
+}
+
+.btn-add-role-row {
+  background: #0f766e;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-add-role-row:hover {
+  background: #0d9488;
+}
+
+.role-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.role-assign-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.role-assign-table thead th {
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+.role-assign-table thead th span {
+  color: #dc2626;
+}
+
+.role-assign-table tbody td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.role-assign-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.role-assign-table select {
+  width: 100%;
+  min-width: 125px;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-size: 12px;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.role-assign-table select.input-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.role-na-dash {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.role-col-action {
+  width: 36px;
+  text-align: center !important;
+}
+
+.btn-remove-role-row {
+  border: 1px solid #fecaca;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}

@@ -273,175 +273,124 @@
         </div>
 
         <!-- ================================================= -->
-        <!-- ROW 2 : ROLE - FULL WIDTH -->
+        <!-- ROW 2 : ROLE TABLE (ROLE, ORGANISATION, ORG. TYPE, DISTRICT) -->
         <!-- ================================================= -->
 
         <div class="form-row">
-          <div class="form-group role-multiselect-group full-width">
-            <label> ROLE <span>*</span> </label>
+          <div class="form-group full-width">
+            <div class="role-table-header">
+              <label> ROLE <span>*</span> </label>
+              <button type="button" class="btn-add-role-row" (click)="addRoleRow()">
+                + Add More
+              </button>
+            </div>
 
-            <div class="role-multiselect">
-              <div class="role-select-box" (click)="toggleRoleDropdown()">
-                <div class="selected-role-chips">
-                  @if (formData.roleIds.length === 0) {
-                    <span class="role-placeholder"> Select roles </span>
-                  } @else {
-                    @for (roleId of formData.roleIds; track roleId) {
-                      <span class="role-chip">
-                        <span>
-                          {{ getRoleName(roleId) }}
-                        </span>
-
-                        <button
-                          type="button"
-                          class="role-chip-remove"
-                          (click)="$event.stopPropagation(); removeRole(roleId)"
-                          title="Remove role"
+            <div class="role-table-wrapper">
+              <table class="role-assign-table">
+                <thead>
+                  <tr>
+                    <th>Role <span>*</span></th>
+                    <th>Organisation</th>
+                    <th>Org. Type</th>
+                    @if (hasAnyStateSelectedRoleRow()) {
+                      <th>District</th>
+                    }
+                    @if (roleRows.length > 1) {
+                      <th class="role-col-action"></th>
+                    }
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of roleRows; track row.rowKey; let i = $index) {
+                    <tr>
+                      <!-- 1. Role Dropdown -->
+                      <td>
+                        <select
+                          [(ngModel)]="row.roleId"
+                          [name]="'roleRow_role_' + row.rowKey"
+                          (ngModelChange)="syncRoleIdsFromRows()"
+                          [class.input-invalid]="submitted && !row.roleId"
                         >
-                          ×
-                        </button>
-                      </span>
-                    }
-                  }
-                </div>
+                          <option value="">Select Role</option>
+                          @for (role of roleOptions; track role.roleid) {
+                            <option [value]="role.roleid">{{ role.rolename }}</option>
+                          }
+                        </select>
+                      </td>
 
-                <span class="role-dropdown-arrow" [class.open]="roleDropdownOpen"> ▾ </span>
-              </div>
+                      <!-- 2. Organisation Dropdown -->
+                      <td>
+                        <select
+                          [(ngModel)]="row.organisation"
+                          [name]="'roleRow_org_' + row.rowKey"
+                          (change)="onRoleRowOrganisationChange(row)"
+                        >
+                          <option value="">Select Organisation</option>
+                          @for (org of organisationOptions; track org) {
+                            <option [value]="org">{{ org }}</option>
+                          }
+                        </select>
+                      </td>
 
-              <!-- ================================================= -->
-              <!-- ROLE DROPDOWN -->
-              <!-- ================================================= -->
+                      <!-- 3. Org. Type (State dropdown when State/UT selected, optional) -->
+                      <td>
+                        @if (isRoleRowStateUt(row)) {
+                          <select
+                            [(ngModel)]="row.stateCd"
+                            [name]="'roleRow_state_' + row.rowKey"
+                            (change)="onRoleRowStateChange(row)"
+                          >
+                            <option value="">Select State (Optional)</option>
+                            @for (st of statesList; track st.state_cd) {
+                              <option [value]="st.state_cd">{{ st.state_name }}</option>
+                            }
+                          </select>
+                        } @else {
+                          <span class="role-na-dash">—</span>
+                        }
+                      </td>
 
-              @if (roleDropdownOpen) {
-                <div class="role-dropdown-panel" (click)="$event.stopPropagation()">
-                  <!-- ROLE SEARCH -->
-
-                  <div class="role-search-box">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <circle cx="11" cy="11" r="8"></circle>
-
-                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-
-                    <input
-                      type="text"
-                      [(ngModel)]="roleSearchText"
-                      name="roleSearch"
-                      placeholder="Search roles..."
-                      autocomplete="off"
-                    />
-                  </div>
-
-                  <!-- ROLE LIST -->
-
-                  <div class="role-options-list">
-                    @if (filteredRoleOptions.length === 0) {
-                      <div class="no-role-found">No roles found</div>
-                    } @else {
-                      @for (role of filteredRoleOptions; track role.roleid) {
-                        <label class="role-option">
-                          <input
-                            type="checkbox"
-                            [checked]="isRoleSelected(Number(role.roleid))"
-                            (change)="toggleRole(role)"
-                          />
-
-                          <span class="role-option-name">
-                            {{ role.rolename }}
-                          </span>
-                        </label>
+                      <!-- 4. District Dropdown (shown when State selected) -->
+                      @if (hasAnyStateSelectedRoleRow()) {
+                        <td>
+                          @if (isRoleRowStateUt(row) && row.stateCd) {
+                            <select
+                              [(ngModel)]="row.districtCd"
+                              [name]="'roleRow_dist_' + row.rowKey"
+                              [disabled]="row.loadingDistricts"
+                            >
+                              <option value="">
+                                {{ row.loadingDistricts ? 'Loading...' : 'Select District' }}
+                              </option>
+                              @for (dist of row.districts; track dist.district_cd) {
+                                <option [value]="dist.district_cd">{{ dist.district_name }}</option>
+                              }
+                            </select>
+                          } @else {
+                            <span class="role-na-dash">—</span>
+                          }
+                        </td>
                       }
-                    }
-                  </div>
-                </div>
-              }
+
+                      @if (roleRows.length > 1) {
+                        <td class="role-col-action">
+                          <button
+                            type="button"
+                            class="btn-remove-role-row"
+                            (click)="removeRoleRow(i)"
+                            title="Remove"
+                          >
+                            ×
+                          </button>
+                        </td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
-
-        <!-- ================================================= -->
-        <!-- ROW 3 : ORGANIZATION TYPE + ORGANIZATION -->
-        <!-- ================================================= -->
-
-        @if (hasRole12() || hasRole13()) {
-          <div class="form-row">
-            <!-- ORGANIZATION TYPE -->
-
-            <div class="form-group">
-              <label> ORGANIZATION TYPE </label>
-
-              <select
-                [(ngModel)]="formData.organization_type"
-                name="organization_type"
-                #organizationTypeCtrl="ngModel"
-                /* required */
-                (change)="onOrganizationTypeChange($any($event.target).value)"
-                [class.input-invalid]="
-                  organizationTypeCtrl.invalid && (organizationTypeCtrl.touched || submitted)
-                "
-              >
-                <option value="">Select Organization Type</option>
-
-                @for (item of organizationTypes; track item.organization_type_id) {
-                  <option [value]="item.organization_type_id">
-                    {{ item.organization_type }}
-                  </option>
-                }
-              </select>
-              <!-- 
-              @if (organizationTypeCtrl.invalid && (organizationTypeCtrl.touched || submitted)) {
-                <div class="validation-error">Organization Type is required.</div>
-              } -->
-            </div>
-
-            <!-- ORGANIZATION -->
-
-            @if (hasRole13()) {
-              <div class="form-group">
-                <label> ORGANIZATION </label>
-
-                <select
-                  [(ngModel)]="formData.organization"
-                  name="organization"
-                  #organizationCtrl="ngModel"
-                  /* required */
-                  [disabled]="!formData.organization_type"
-                  [class.input-invalid]="
-                    organizationCtrl.invalid && (organizationCtrl.touched || submitted)
-                  "
-                >
-                  <option value="">
-                    {{
-                      formData.organization_type
-                        ? 'Select Organization'
-                        : 'Select Organization Type first'
-                    }}
-                  </option>
-
-                  @for (item of organizations; track item.organisation_id) {
-                    <option [value]="item.organisation_id">
-                      {{ item.organisation_name }}
-                    </option>
-                  }
-                </select>
-
-                <!-- @if (organizationCtrl.invalid && (organizationCtrl.touched || submitted)) {
-                  <div class="validation-error">Organization is required.</div>
-                } -->
-              </div>
-            }
-          </div>
-        }
 
         <!-- ================================================= -->
         <!-- ROW 4 : DESIGNATION + RANK -->
@@ -572,10 +521,13 @@
                 name="password"
                 #passwordCtrl="ngModel"
                 required
-                minlength="6"
-                maxlength="16"
+                minlength="8"
+                maxlength="15"
                 placeholder="Password"
-                [class.input-invalid]="passwordCtrl.invalid && (passwordCtrl.touched || submitted)"
+                [class.input-invalid]="
+                  (passwordCtrl.invalid || passwordValidationErrors.length > 0) &&
+                  (passwordCtrl.touched || submitted)
+                "
               />
 
               <!-- EYE BUTTON -->
@@ -635,14 +587,17 @@
               </button>
             </div>
 
-            @if (passwordCtrl.invalid && (passwordCtrl.touched || submitted)) {
+            @if (
+              (passwordCtrl.invalid || passwordValidationErrors.length > 0) &&
+              (passwordCtrl.touched || submitted)
+            ) {
               <div class="validation-error">
                 @if (passwordCtrl.errors?.['required']) {
                   Password is required.
-                } @else if (
-                  passwordCtrl.errors?.['minlength'] || passwordCtrl.errors?.['maxlength']
-                ) {
-                  Password must be between 6 and 16 characters.
+                } @else {
+                  @for (err of passwordValidationErrors; track err) {
+                    <div>{{ err }}</div>
+                  }
                 }
               </div>
             }

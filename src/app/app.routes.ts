@@ -107,6 +107,14 @@ export const routes: Routes = [
     canMatch: [navSecurityMatchGuard],
     canActivate: [AuthGuard],
   },
+  {
+    path: 'master/add-user',
+    loadComponent: () =>
+      import('./components/usersmanagement/add-users-modal/add-users-modal').then(
+        (m) => m.AddUsersModal,
+      ),
+    canActivate: [AuthGuard],
+  },
 
   {
     path: 'masters/domicilestates',

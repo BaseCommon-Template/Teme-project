@@ -536,6 +536,7 @@
               #newPasswordCtrl="ngModel"
               required
               minlength="8"
+              maxlength="15"
               autocomplete="new-password"
               placeholder="Enter new password"
               class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
@@ -596,22 +597,20 @@
             </button>
           </div>
 
-          @if ((newPasswordCtrl.touched || changePasswordSubmitted) && newPasswordCtrl.invalid) {
+          @if ((newPasswordCtrl.touched || changePasswordSubmitted) && newPasswordCtrl.errors?.['required']) {
             <p class="mt-1 text-[11px] text-red-600 font-medium">
-              @if (newPasswordCtrl.errors?.['required']) {
-                New Password is required.
-              } @else if (newPasswordCtrl.errors?.['minlength']) {
-                New Password must be at least 8 characters.
-              }
+              New Password is required.
             </p>
           } @else if (
             (newPasswordCtrl.touched || changePasswordSubmitted) &&
             newPassword &&
-            !isValidNewPassword(newPassword)
+            newPasswordErrors.length > 0
           ) {
-            <p class="mt-1 text-[11px] text-red-600 font-medium">
-              Password must contain uppercase, lowercase, number and special character.
-            </p>
+            <div class="mt-1 text-[11px] text-red-600 font-medium space-y-0.5">
+              @for (err of newPasswordErrors; track err) {
+                <p class="m-0">• {{ err }}</p>
+              }
+            </div>
           }
         </div>
 
@@ -629,6 +628,7 @@
               #confirmPasswordCtrl="ngModel"
               required
               minlength="8"
+              maxlength="15"
               autocomplete="new-password"
               placeholder="Confirm new password"
               class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"

@@ -22,6 +22,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 import { CryptoHelper } from '../../../helpers/crypto-helper';
 import { environment } from '../../../../environments/environment';
 import { LandingPage } from '../../../services/landingPage/landing-page';
+import { PasswordService } from '../../../services/password.service';
 
 @Component({
   selector: 'app-user-login',
@@ -39,6 +40,7 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
   private readonly landingPage = inject(LandingPage);
   private readonly ssoService = inject(SsoService);
   readonly themeService = inject(ThemeService);
+  private readonly passwordService = inject(PasswordService);
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
 
@@ -155,15 +157,18 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
   }
 
   isValidNewPassword(password: string): boolean {
-    // Minimum 8 characters
-    // At least one uppercase
-    // At least one lowercase
-    // At least one number
-    // At least one special character
+    return this.passwordService.isValid(password, {
+      username: this.username,
+      previousPasswords: this.oldPassword ? [this.oldPassword] : [],
+    });
+  }
 
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
-
-    return passwordRegex.test(password);
+  get newPasswordErrors(): string[] {
+    if (!this.newPassword) return [];
+    return this.passwordService.validatePassword(this.newPassword, {
+      username: this.username,
+      previousPasswords: this.oldPassword ? [this.oldPassword] : [],
+    }).errors;
   }
 
   /**

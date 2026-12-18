@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../../services/auth';
 import { MenuService } from '../../../../core/services/menu';
+import { PasswordService } from '../../../../services/password.service';
 
 @Component({
   selector: 'app-profile-dropdown',
@@ -13,6 +14,7 @@ import { MenuService } from '../../../../core/services/menu';
   styleUrl: './profiledropdown.css',
 })
 export class ProfileDropdownComponent {
+  private readonly passwordService = inject(PasswordService);
   @Input() isOpen = false;
   @Input() userName = '';
   @Input() userDesignation = '';
@@ -168,9 +170,24 @@ export class ProfileDropdownComponent {
   }
 
   isValidNewPassword(password: string): boolean {
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+    return this.passwordService.isValid(password, {
+      username: this.userName,
+      userId: this.user?.userid ?? this.user?.userId,
+      previousPasswords: this.passwordFormData.oldpassword
+        ? [this.passwordFormData.oldpassword]
+        : [],
+    });
+  }
 
-    return passwordRegex.test(password);
+  get newPasswordErrors(): string[] {
+    if (!this.passwordFormData.newpassword) return [];
+    return this.passwordService.validatePassword(this.passwordFormData.newpassword, {
+      username: this.userName,
+      userId: this.user?.userid ?? this.user?.userId,
+      previousPasswords: this.passwordFormData.oldpassword
+        ? [this.passwordFormData.oldpassword]
+        : [],
+    }).errors;
   }
 
   submitChangePassword(form: any): void {

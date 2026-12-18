@@ -30,6 +30,8 @@ import {
 } from '../../core/services/user-management';
 import { CryptoHelper } from '../../helpers/crypto-helper';
 import { ThemeService } from '../../core/services/theme.service';
+import { StateService } from '../../services/state.service';
+import { PasswordService } from '../../services/password.service';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -86,6 +88,16 @@ export interface UserAccessInfo {
   roles: UserAccessRole[];
 }
 
+export interface RoleAssignmentRow {
+  rowKey: number;
+  roleId: string;
+  organisation: string;
+  stateCd: string;
+  districtCd: string;
+  districts: Array<{ district_cd: number; district_name: string }>;
+  loadingDistricts: boolean;
+}
+
 @Component({
   selector: 'app-usersmanagement',
   standalone: true,
@@ -95,6 +107,8 @@ export interface UserAccessInfo {
 })
 export class Usersmanagement implements OnInit, AfterViewInit {
   private readonly userService = inject(UserManagementService);
+  private readonly stateService = inject(StateService);
+  private readonly passwordService = inject(PasswordService);
   private readonly cdr = inject(ChangeDetectorRef);
   readonly themeService = inject(ThemeService);
 
@@ -117,6 +131,10 @@ export class Usersmanagement implements OnInit, AfterViewInit {
   rowData: UserItem[] = [];
 
   roleOptions: UserRoleOption[] = [];
+  statesList: Array<{ state_cd: number; state_name: string }> = [];
+  organisationOptions: string[] = ['State/UT', 'Central', 'Agency', 'Other'];
+  roleRows: RoleAssignmentRow[] = [];
+  private roleRowCounter = 1;
   organizationTypes: any[] = [];
   organizations: any[] = [];
   allOrganizationRecords: any[] = [];
@@ -222,6 +240,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.loadUsers();
     this.loadRoles();
+    this.loadStates();
   }
 
   ngAfterViewInit(): void {
@@ -234,6 +253,16 @@ export class Usersmanagement implements OnInit, AfterViewInit {
     setTimeout(() => {
       this.firstFormInput?.nativeElement.focus();
     }, 100);
+  }
+
+  get passwordValidationErrors(): string[] {
+    if (!this.formData.password) {
+      return [];
+    }
+    return this.passwordService.validatePassword(this.formData.password, {
+      username: this.formData.username,
+      userId: this.formData.userId,
+    }).errors;
   }
 
   togglePasswordVisibility(): void {
@@ -613,6 +642,124 @@ export class Usersmanagement implements OnInit, AfterViewInit {
         this.cdr.detectChanges();
       },
     });
+  }
+
+  loadStates(): void {
+    this.stateService.getAllState(1, 1000).subscribe({
+      next: (res: any) => {
+        try {
+          const data = this.parseApiData(res);
+          const records = this.extractArray(data);
+          this.statesList = records
+            .map((item: any) => {
+              const s = item.State || item;
+              return {
+                state_cd: Number(s.StateCd ?? s.state_cd ?? 0),
+                state_name: String(s.StateName ?? s.state_name ?? ''),
+              };
+            })
+            .filter((s) => s.state_cd > 0 && !!s.state_name);
+          this.cdr.detectChanges();
+        } catch (error) {
+          console.error('Failed to parse States response:', error);
+          this.statesList = [];
+        }
+      },
+      error: (error: any) => {
+        console.error('States API Error:', error);
+        this.statesList = [];
+      },
+    });
+  }
+
+  createEmptyRoleRow(roleId: string = ''): RoleAssignmentRow {
+    return {
+      rowKey: this.roleRowCounter++,
+      roleId,
+      organisation: '',
+      stateCd: '',
+      districtCd: '',
+      districts: [],
+      loadingDistricts: false,
+    };
+  }
+
+  addRoleRow(): void {
+    this.roleRows = [...this.roleRows, this.createEmptyRoleRow()];
+  }
+
+  removeRoleRow(index: number): void {
+    if (this.roleRows.length <= 1) return;
+    this.roleRows = this.roleRows.filter((_, i) => i !== index);
+    this.syncRoleIdsFromRows();
+  }
+
+  isRoleRowStateUt(row: RoleAssignmentRow): boolean {
+    return row.organisation === 'State/UT';
+  }
+
+  hasAnyStateUtRoleRow(): boolean {
+    return this.roleRows.some((r) => this.isRoleRowStateUt(r));
+  }
+
+  hasAnyStateSelectedRoleRow(): boolean {
+    return this.roleRows.some((r) => this.isRoleRowStateUt(r) && !!r.stateCd);
+  }
+
+  onRoleRowOrganisationChange(row: RoleAssignmentRow): void {
+    if (!this.isRoleRowStateUt(row)) {
+      row.stateCd = '';
+      row.districtCd = '';
+      row.districts = [];
+      row.loadingDistricts = false;
+    }
+  }
+
+  onRoleRowStateChange(row: RoleAssignmentRow): void {
+    row.districtCd = '';
+    row.districts = [];
+
+    if (!row.stateCd) {
+      return;
+    }
+
+    const stateCode = Number(row.stateCd);
+    row.loadingDistricts = true;
+
+    this.stateService.getDistrictsByStateCode(stateCode, 1, 1000).subscribe({
+      next: (res: any) => {
+        try {
+          const data = this.parseApiData(res);
+          const records = this.extractArray(data);
+          row.districts = records
+            .map((d: any) => ({
+              district_cd: Number(d.district_cd ?? d.DistrictCd ?? 0),
+              district_name: String(d.district_name ?? d.DistrictName ?? ''),
+            }))
+            .filter((d) => d.district_cd > 0 && !!d.district_name);
+        } catch (error) {
+          console.error('Failed to parse Districts response:', error);
+          row.districts = [];
+        } finally {
+          row.loadingDistricts = false;
+          this.cdr.detectChanges();
+        }
+      },
+      error: (error: any) => {
+        console.error('GetDistrictsByStateCode API Error:', error);
+        row.districts = [];
+        row.loadingDistricts = false;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  syncRoleIdsFromRows(): void {
+    const ids = this.roleRows
+      .map((r) => Number(r.roleId))
+      .filter((id) => id > 0);
+    this.formData.roleIds = Array.from(new Set(ids));
+    this.updateSelectedRoles();
   }
 
   // =====================================================
@@ -1062,6 +1209,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
     this.selectedUser.set(null);
     this.submitted = false;
     this.formData = this.getEmptyForm();
+    this.roleRows = [this.createEmptyRoleRow()];
     this.showPassword = false;
     this.showOldPassword = false;
     this.isModalOpen.set(true);
@@ -1107,6 +1255,11 @@ export class Usersmanagement implements OnInit, AfterViewInit {
       organization: '',
       is_active: user.is_active,
     };
+
+    this.roleRows =
+      this.formData.roleIds.length > 0
+        ? this.formData.roleIds.map((id) => this.createEmptyRoleRow(String(id)))
+        : [this.createEmptyRoleRow()];
 
     // ==========================================
     // FIND ORGANIZATION TYPE
@@ -1396,6 +1549,16 @@ export class Usersmanagement implements OnInit, AfterViewInit {
     //   return;
     // }
 
+    this.syncRoleIdsFromRows();
+    if (this.formData.roleIds.length === 0) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Role Required',
+        text: 'Please select at least one Role in the Role table.',
+      });
+      return;
+    }
+
     // Angular form validation
     if (form?.invalid) {
       Object.keys(form.controls).forEach((key) => {
@@ -1438,19 +1601,40 @@ export class Usersmanagement implements OnInit, AfterViewInit {
       return;
     }
 
-    if (!this.isEditMode() && (!password || password.length < 6 || password.length > 16)) {
-      return;
+    if (!this.isEditMode()) {
+      const pwdResult = this.passwordService.validatePassword(password, {
+        username,
+        userId: userid,
+      });
+      if (!pwdResult.valid) {
+        return;
+      }
     }
 
     if (this.isEditMode() && password) {
-      if (password.length < 6 || password.length > 16) {
+      const pwdResult = this.passwordService.validatePassword(password, {
+        username,
+        userId: userid,
+      });
+      if (!pwdResult.valid) {
         return;
       }
     }
 
     // ==========================================
-    // ORGANISATION
+    // ORGANISATION / ROLE ROWS
     // ==========================================
+
+    const primaryRow = this.roleRows.find((r) => Boolean(r.roleId)) || this.roleRows[0];
+    const stateRow = this.roleRows.find((r) => this.isRoleRowStateUt(r) && Boolean(r.stateCd));
+    const selectedState = stateRow
+      ? this.statesList.find((s) => Number(s.state_cd) === Number(stateRow.stateCd))
+      : undefined;
+    const selectedDistrict =
+      stateRow && stateRow.districtCd
+        ? stateRow.districts.find((d) => Number(d.district_cd) === Number(stateRow.districtCd))
+        : undefined;
+    const isStateUser = Boolean(selectedState);
 
     const selectedOrganisation = this.organizations.find(
       (item: any) => Number(item.organisation_id) === Number(this.formData.organization),
@@ -1479,9 +1663,22 @@ export class Usersmanagement implements OnInit, AfterViewInit {
         emailId: email,
       },
 
-      roles: this.formData.roleIds.map((roleId) => ({
-        role_id: Number(roleId),
-      })),
+      roles: this.roleRows
+        .filter((r) => Number(r.roleId) > 0)
+        .map((r) => {
+          const st = this.statesList.find((s) => Number(s.state_cd) === Number(r.stateCd));
+          const dist = r.districts.find((d) => Number(d.district_cd) === Number(r.districtCd));
+          const rowStateUser = this.isRoleRowStateUt(r) && Boolean(st);
+          return {
+            role_id: Number(r.roleId),
+            organisation: r.organisation || null,
+            is_state_user: rowStateUser,
+            state_cd: rowStateUser ? Number(st!.state_cd) : null,
+            state_name: rowStateUser ? st!.state_name : null,
+            district_cd: rowStateUser && dist ? Number(dist.district_cd) : null,
+            district_name: rowStateUser && dist ? dist.district_name : null,
+          };
+        }),
 
       isActive: true,
 
@@ -1496,14 +1693,28 @@ export class Usersmanagement implements OnInit, AfterViewInit {
             organisation_id: Number(selectedOrganisation.organisation_id),
             organisation_name: String(selectedOrganisation.organisation_name),
           }
-        : null,
+        : primaryRow?.organisation
+          ? { organisation_name: primaryRow.organisation }
+          : null,
 
       organisation_type: selectedOrganisationType
         ? {
             organisation_type_id: Number(selectedOrganisationType.organization_type_id),
             organisation_type_name: String(selectedOrganisationType.organization_type),
           }
-        : null,
+        : isStateUser
+          ? {
+              organisation_type_name: 'State/UT',
+              state_cd: Number(selectedState!.state_cd),
+              state_name: selectedState!.state_name,
+            }
+          : null,
+
+      is_state_user: isStateUser,
+      state_cd: isStateUser ? Number(selectedState!.state_cd) : null,
+      state_name: isStateUser ? selectedState!.state_name : null,
+      district_cd: isStateUser && selectedDistrict ? Number(selectedDistrict.district_cd) : null,
+      district_name: isStateUser && selectedDistrict ? selectedDistrict.district_name : null,
     };
 
     if (this.isEditMode() && !password) {
