@@ -4,29 +4,55 @@
 }
 
 .navbar-menu-link {
-  background: linear-gradient(135deg, var(--accent-color, #0284c7) 0%, var(--accent-hover, #0369a1) 100%);
-  color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  border-radius: 50px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  position: relative;
+  isolation: isolate;
   white-space: nowrap;
-  transition: all 0.4s ease;
+  transition: color 0.3s ease;
 }
 
-.navbar-menu-link:hover {
-  background: var(--accent-hover, #0369a1);
+.navbar-menu-link > span {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar-menu-link::before {
+  content: "";
+  position: absolute;
+  inset: 10px 0;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--accent-color, #0284c7) 0%, var(--accent-hover, #0369a1) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.navbar-menu-link:hover::before,
+.group:hover > .navbar-menu-link::before,
+.navbar-menu-link.navbar-active-border::before {
+  opacity: 1;
+  transform: scale(1);
   border-color: rgba(255, 255, 255, 0.65);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transform: translateY(-1px);
+}
+
+.navbar-menu-link:hover,
+.group:hover > .navbar-menu-link {
+  color: #ffffff;
 }
 
 .navbar-active-border {
   color: #ffffff !important;
   font-weight: 700 !important;
-  background: linear-gradient(135deg, var(--secondary-color, #037ebe) 0%, var(--accent-color, #0284c7) 100%) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
-  border-radius: 50px !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24) !important;
+  background-color: var(--secondary-color, #037ebe) !important;
+}
+
+.navbar-menu-link.navbar-active-border {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
 }
 
 /* Smooth animated dropdown & nested submenu reveal */
