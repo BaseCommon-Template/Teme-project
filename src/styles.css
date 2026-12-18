@@ -599,6 +599,7 @@ html body [class*="grid"] .ag-header-cell-menu-button {
   color: #ffffff !important;
   font-weight: 700 !important;
   font-size: 1.125rem !important;
+  text-transform: none !important;
 }
 
 html body .ag-cell,
@@ -632,6 +633,7 @@ tr.theme-table-header {
   color: #ffffff !important;
   font-weight: 700 !important;
   font-size: 1.125rem !important;
+  text-transform: none !important;
   border-color: var(--secondary-color) !important;
 }
 

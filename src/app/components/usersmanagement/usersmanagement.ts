@@ -262,7 +262,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
 
   colDefs: ColDef<UserItem>[] = [
     {
-      headerName: 'SR. NO.',
+      headerName: 'Sr. No.',
       width: 70,
       minWidth: 70,
       maxWidth: 80,
@@ -274,7 +274,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
 
     {
       field: 'userId',
-      headerName: 'USER ID',
+      headerName: 'User ID',
       flex: 1,
       minWidth: 150,
       sortable: true,
@@ -286,7 +286,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
 
     {
       field: 'name',
-      headerName: 'NAME',
+      headerName: 'Name',
       flex: 1.4,
       minWidth: 180,
       sortable: true,
@@ -298,7 +298,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
 
     {
       field: 'designation',
-      headerName: 'DESIGNATION',
+      headerName: 'Designation',
       flex: 1,
       minWidth: 150,
       sortable: true,
@@ -310,7 +310,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
 
     {
       field: 'rank',
-      headerName: 'RANK',
+      headerName: 'Rank',
       flex: 0.9,
       minWidth: 130,
       sortable: true,
@@ -320,7 +320,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
 
     {
       field: 'role',
-      headerName: 'ROLE',
+      headerName: 'Role',
       flex: 1,
       minWidth: 150,
       sortable: true,
@@ -332,7 +332,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
 
     {
       field: 'email',
-      headerName: 'EMAIL',
+      headerName: 'Email',
       flex: 1.5,
       minWidth: 230,
       sortable: true,
@@ -346,7 +346,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
 
     {
       field: 'phone',
-      headerName: 'PHONE',
+      headerName: 'Phone',
       flex: 1,
       minWidth: 150,
       sortable: true,
@@ -380,7 +380,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
 
     {
       field: 'is_active',
-      headerName: 'STATUS',
+      headerName: 'Status',
       width: 120,
       minWidth: 115,
       maxWidth: 130,
@@ -401,7 +401,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
     },
 
     {
-      headerName: 'ACTIONS',
+      headerName: 'Actions',
       width: 150,
       minWidth: 150,
       maxWidth: 250,

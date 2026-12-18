@@ -201,7 +201,7 @@ export class RoleManagement implements OnInit, AfterViewInit {
     // SR NO
     // ---------------------------------------------------
     {
-      headerName: 'SR. NO.',
+      headerName: 'Sr. No.',
       width: 75,
       minWidth: 70,
       maxWidth: 85,
@@ -224,7 +224,7 @@ export class RoleManagement implements OnInit, AfterViewInit {
     // ---------------------------------------------------
     {
       field: 'role_name',
-      headerName: 'ROLE NAME',
+      headerName: 'Role Name',
       minWidth: 200,
       flex: 1.3,
       cellRenderer: (params: ICellRendererParams<RoleItem>) => {
@@ -241,7 +241,7 @@ export class RoleManagement implements OnInit, AfterViewInit {
     // ---------------------------------------------------
     {
       field: 'priority',
-      headerName: 'PRIORITY',
+      headerName: 'Priority',
       width: 120,
       minWidth: 100,
       flex: 0.6,
@@ -297,7 +297,7 @@ export class RoleManagement implements OnInit, AfterViewInit {
     // ---------------------------------------------------
     {
       field: 'status',
-      headerName: 'STATUS',
+      headerName: 'Status',
       minWidth: 140,
       flex: 0.8,
       cellRenderer: (params: ICellRendererParams<RoleItem>) => {
@@ -317,7 +317,7 @@ export class RoleManagement implements OnInit, AfterViewInit {
     // ACTIONS
     // ---------------------------------------------------
     {
-      headerName: 'ACTIONS',
+      headerName: 'Actions',
       width: 100,
       minWidth: 95,
       maxWidth: 110,

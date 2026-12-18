@@ -143,7 +143,7 @@ export class DomicileStates implements OnInit, AfterViewInit {
 
   colDefs: ColDef<StateItem>[] = [
     {
-      headerName: 'SR. NO.',
+      headerName: 'Sr. No.',
       width: 100,
       minWidth: 100,
       maxWidth: 100,
@@ -165,7 +165,7 @@ export class DomicileStates implements OnInit, AfterViewInit {
     },
     {
       field: 'state_name',
-      headerName: 'STATE / UT NAME',
+      headerName: 'State / UT Name',
       minWidth: 250,
       flex: 1.35,
       cellRenderer: (params: ICellRendererParams<StateItem>) => {
@@ -187,7 +187,7 @@ export class DomicileStates implements OnInit, AfterViewInit {
     },
     {
       field: 'is_active',
-      headerName: 'STATUS',
+      headerName: 'Status',
       width: 175,
       minWidth: 115,
       maxWidth: 135,
@@ -245,7 +245,7 @@ export class DomicileStates implements OnInit, AfterViewInit {
       },
     },
     {
-      headerName: 'ACTIONS',
+      headerName: 'Actions',
       width: 250,
       minWidth: 150,
       maxWidth: 250,
@@ -345,7 +345,7 @@ export class DomicileStates implements OnInit, AfterViewInit {
 
   categoryColDefs: ColDef<CategoryItem>[] = [
     {
-      headerName: 'SR. NO.',
+      headerName: 'Sr. No.',
       width: 100,
       valueGetter: (params) => (params.node?.rowIndex ?? 0) + 1,
       sortable: false,
@@ -353,7 +353,7 @@ export class DomicileStates implements OnInit, AfterViewInit {
     },
     {
       field: 'category',
-      headerName: 'CATEGORY',
+      headerName: 'Category',
       minWidth: 250,
       flex: 1,
     },

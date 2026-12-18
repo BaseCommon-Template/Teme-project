@@ -97,7 +97,7 @@ export class DomicileDistricts implements OnInit, AfterViewInit {
 
   colDefs: ColDef<DistrictItem>[] = [
     {
-      headerName: 'SR. NO.',
+      headerName: 'Sr. No.',
       width: 90,
       minWidth: 90,
       maxWidth: 90,
@@ -119,7 +119,7 @@ export class DomicileDistricts implements OnInit, AfterViewInit {
     },
     {
       field: 'district_name',
-      headerName: 'DISTRICT NAME',
+      headerName: 'District Name',
       minWidth: 200,
       flex: 1.5,
       cellRenderer: (params: ICellRendererParams<DistrictItem>) => {
@@ -141,7 +141,7 @@ export class DomicileDistricts implements OnInit, AfterViewInit {
       },
     },
     {
-      headerName: 'POLICE STATIONS',
+      headerName: 'Police Stations',
       minWidth: 160,
       flex: 1.2,
       cellRenderer: (params: ICellRendererParams<DistrictItem>) => {
@@ -188,7 +188,7 @@ export class DomicileDistricts implements OnInit, AfterViewInit {
     },
     {
       field: 'is_active',
-      headerName: 'STATUS',
+      headerName: 'Status',
       width: 140,
       minWidth: 115,
       maxWidth: 140,
@@ -246,7 +246,7 @@ export class DomicileDistricts implements OnInit, AfterViewInit {
       },
     },
     {
-      headerName: 'ACTIONS',
+      headerName: 'Actions',
       width: 140,
       minWidth: 140,
       maxWidth: 140,

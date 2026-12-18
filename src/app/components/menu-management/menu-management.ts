@@ -224,7 +224,7 @@ export class MenuManagement implements OnInit, AfterViewInit {
     // SR NO
     // =====================================================
     {
-      headerName: 'SR. NO.',
+      headerName: 'Sr. No.',
       width: 70,
       minWidth: 70,
       maxWidth: 80,
@@ -242,7 +242,7 @@ export class MenuManagement implements OnInit, AfterViewInit {
     // =====================================================
     {
       field: 'menu_name',
-      headerName: 'MENU NAME',
+      headerName: 'Menu Name',
 
       flex: 1.5,
       minWidth: 180,
@@ -274,7 +274,7 @@ export class MenuManagement implements OnInit, AfterViewInit {
     // =====================================================
     {
       field: 'parent_name',
-      headerName: 'PARENT MENU',
+      headerName: 'Parent Menu',
 
       flex: 1.2,
       minWidth: 150,
@@ -292,7 +292,7 @@ export class MenuManagement implements OnInit, AfterViewInit {
     // =====================================================
     {
       field: 'controller_name',
-      headerName: 'CONTROLLER',
+      headerName: 'Controller',
 
       flex: 1.6,
       minWidth: 200,
@@ -310,7 +310,7 @@ export class MenuManagement implements OnInit, AfterViewInit {
     // =====================================================
     {
       field: 'menu_type',
-      headerName: 'MENU TYPE',
+      headerName: 'Menu Type',
 
       width: 120,
       minWidth: 110,
@@ -349,7 +349,7 @@ export class MenuManagement implements OnInit, AfterViewInit {
     // =====================================================
     {
       field: 'priority',
-      headerName: 'PRIORITY',
+      headerName: 'Priority',
 
       width: 90,
       minWidth: 80,
@@ -368,7 +368,7 @@ export class MenuManagement implements OnInit, AfterViewInit {
     // =====================================================
     {
       field: 'active',
-      headerName: 'STATUS',
+      headerName: 'Status',
 
       width: 120,
       minWidth: 115,
@@ -410,7 +410,7 @@ export class MenuManagement implements OnInit, AfterViewInit {
     // ACTIONS
     // =====================================================
     {
-      headerName: 'ACTIONS',
+      headerName: 'Actions',
 
       width: 120,
       minWidth: 110,
