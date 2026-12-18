@@ -6,6 +6,7 @@ import { filter } from 'rxjs';
 
 import { MenuService } from '../../../core/services/menu';
 import { AuthService } from '../../../services/auth';
+import { NavSecurityService } from '../../../services/nav-security/nav-security.service';
 import { ProfileDropdownComponent } from './profiledropdown/profiledropdown';
 import Swal from 'sweetalert2';
 import { LoginService } from '../../../services/login-service';
@@ -26,6 +27,7 @@ export class NavbarComponent {
   }>();
   readonly menuService = inject(MenuService);
   readonly authService = inject(AuthService);
+  private readonly navSecurity = inject(NavSecurityService);
   private readonly router = inject(Router);
   readonly loginService = inject(LoginService);
 
@@ -290,7 +292,7 @@ export class NavbarComponent {
 
           const landingUrl = String(landingMenu.ControllerName).trim();
 
-          this.router.navigateByUrl(landingUrl);
+          void this.navSecurity.navigate(landingUrl);
         } catch (error) {
           this.menuService.refresh(false);
 
@@ -346,9 +348,27 @@ export class NavbarComponent {
     }
 
     if (targetPath) {
-      this.router.navigateByUrl(targetPath).catch((err) => {
-        // console.warn('Navigation error for path:', targetPath, err);
-      });
+      event?.preventDefault();
+      const publicOrLandingRoutes = [
+        '/',
+        '/about',
+        '/contact',
+        '/faq',
+        '/terms-conditions',
+        '/website-policies',
+        '/no-access',
+        '/unauthrize',
+        '/auth/userlogin',
+        '/login',
+        '/dashboard',
+      ];
+
+      if (!this.isLoggedIn() || publicOrLandingRoutes.includes(targetPath)) {
+        void this.router.navigateByUrl(targetPath).catch(() => {});
+        return;
+      }
+
+      void this.navSecurity.navigate(targetPath).catch(() => {});
     }
   }
 

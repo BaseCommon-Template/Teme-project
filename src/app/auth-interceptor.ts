@@ -165,7 +165,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   }
 
   if (roleId && roleId !== 'undefined' && roleId !== 'null' && roleId !== '') {
-    headersToSet['role-id'] = String(roleId);
+    const plainRoleId = CryptoHelper.decrypt(String(roleId)) || String(roleId);
+    headersToSet['role-id'] = CryptoHelper.encrypt(plainRoleId);
   }
 
   if (Object.keys(headersToSet).length > 0) {
