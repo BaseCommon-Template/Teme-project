@@ -742,9 +742,29 @@ nav app-profile-dropdown .sign-out-btn * {
   stroke: #dc2626 !important;
 }
 
-nav .navbar-active-border {
-  border-bottom: 4px solid var(--accent-color) !important;
-  background-color: var(--secondary-color) !important;
+html body .navbar-menu-link,
+.navbar-menu-link {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 50px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+html body .navbar-menu-link:hover,
+.navbar-menu-link:hover {
+  background: var(--accent-hover) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+  transform: translateY(-1px);
+}
+
+nav .navbar-active-border,
+html body .navbar-menu-link.navbar-active-border {
+  background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+  border-radius: 50px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24) !important;
   color: #ffffff !important;
 }
 

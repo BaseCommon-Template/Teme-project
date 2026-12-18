@@ -4,6 +4,56 @@
   width: 100%;
 }
 
+.about-page-bg {
+  background-color: var(--body-bg, #f8fafc);
+  background-image:
+    radial-gradient(circle at 10% 15%, color-mix(in srgb, var(--secondary-color) 10%, transparent) 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, color-mix(in srgb, var(--accent-color) 9%, transparent) 0%, transparent 42%);
+}
+
+.about-page-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--primary-color) 14%, transparent) 1.25px, transparent 1.25px);
+  background-size: 26px 26px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-bg-ring {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  border: 1px dashed color-mix(in srgb, var(--primary-color) 18%, transparent);
+}
+
+.about-bg-ring-left {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -100px;
+  box-shadow: 0 0 0 32px color-mix(in srgb, var(--secondary-color) 4%, transparent);
+}
+
+.about-bg-ring-right {
+  width: 340px;
+  height: 340px;
+  bottom: -120px;
+  right: -110px;
+  box-shadow: 0 0 0 36px color-mix(in srgb, var(--accent-color) 4%, transparent);
+}
+
+.about-header-strip {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--primary-color) 7%, #ffffff) 0%,
+    #ffffff 65%
+  );
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
 .theme-title-bar {
   border-left-color: var(--accent-color) !important;
 }

@@ -13,15 +13,15 @@
       </div>
 
       <!-- Desktop Navigation Links -->
-      <div class="hidden lg:flex items-stretch space-x-1 flex-1 overflow-visible h-full">
+      <div class="hidden lg:flex items-center gap-2 flex-1 overflow-visible h-full">
         @for (menu of menuService.menuTree(); track menu.menu_id) {
-          <div class="relative group flex items-stretch h-full">
+          <div class="relative group flex items-center h-full">
             @if (!menu.children || menu.children.length === 0) {
               <a
                 [routerLink]="menu.app_router_path || '/'"
                 (click)="onNavigate(menu.app_router_path, $event)"
                 [class.navbar-active-border]="isMenuActive(menu)"
-                class="h-full px-3.5 flex items-center text-sm font-medium hover:bg-white/10 transition-all text-white/90 hover:text-white no-underline border-b-4 border-transparent gap-1 cursor-pointer"
+                class="navbar-menu-link px-5 py-1.5 rounded-[50px] flex items-center text-xs sm:text-sm font-bold transition-all text-white no-underline gap-1.5 cursor-pointer shadow-sm"
               >
                 <span>{{ menu.menu_name }}</span>
               </a>
@@ -32,26 +32,26 @@
                 "
                 (click)="onNavigate(menu.app_router_path, $event)"
                 [class.navbar-active-border]="isMenuActive(menu)"
-                class="h-full px-3.5 flex items-center text-sm font-medium hover:bg-white/10 transition-all text-white/90 hover:text-white no-underline border-b-4 border-transparent gap-1.5 cursor-pointer bg-transparent"
+                class="navbar-menu-link px-5 py-1.5 rounded-[50px] flex items-center text-xs sm:text-sm font-bold transition-all text-white no-underline gap-1.5 cursor-pointer shadow-sm"
               >
                 <span>{{ menu.menu_name }}</span>
-                <span class="text-[10px] text-white/70 group-hover:rotate-180 transition-transform"
+                <span class="text-[10px] text-white/80 group-hover:rotate-180 transition-transform"
                   >▼</span
                 >
               </a>
 
               <!-- Level 1 Dropdown -->
               <div
-                class="absolute left-0 top-full hidden group-hover:flex flex-col min-w-56 bg-[#27272a] shadow-2xl rounded-lg py-2 z-50 border border-zinc-700"
+                class="navbar-dropdown-menu absolute left-0 top-full flex flex-col min-w-56 bg-[#27272a] shadow-2xl rounded-xl py-2 z-50 border border-zinc-700"
               >
                 @for (child of menu.children; track child.menu_id) {
-                  <div class="relative group/sub">
+                  <div class="relative has-submenu">
                     @if (!child.children || child.children.length === 0) {
                       <a
                         [routerLink]="child.app_router_path || '/'"
                         (click)="onNavigate(child.app_router_path, $event)"
                         [class.dropdown-active-item]="isMenuActive(child)"
-                        class="px-4 py-2 text-xs hover:bg-white/10 text-white/80 hover:text-white transition-colors flex items-center justify-between no-underline cursor-pointer"
+                        class="navbar-dropdown-item mx-1.5 px-3.5 py-2 rounded-lg text-xs text-white/85 hover:text-white flex items-center justify-between no-underline cursor-pointer"
                       >
                         <span>{{ child.menu_name }}</span>
                       </a>
@@ -64,22 +64,22 @@
                         "
                         (click)="onNavigate(child.app_router_path, $event)"
                         [class.dropdown-active-item]="isMenuActive(child)"
-                        class="px-4 py-2 text-xs hover:bg-white/10 text-white/80 hover:text-white transition-colors flex items-center justify-between cursor-pointer no-underline"
+                        class="navbar-dropdown-item mx-1.5 px-3.5 py-2 rounded-lg text-xs text-white/85 hover:text-white flex items-center justify-between cursor-pointer no-underline"
                       >
                         <span>{{ child.menu_name }}</span>
-                        <span class="text-[9px] text-white/60">▶</span>
+                        <span class="submenu-arrow text-[9px] text-white/70">▶</span>
                       </a>
 
                       <!-- Level 2 Dropdown -->
                       <div
-                        class="absolute left-full top-0 hidden group-hover/sub:flex flex-col min-w-56 bg-[#18181b] shadow-2xl rounded-lg py-2 z-50 border border-zinc-700"
+                        class="navbar-submenu absolute left-full top-0 flex flex-col min-w-56 bg-[#18181b] shadow-2xl rounded-xl py-2 z-50 border border-zinc-700"
                       >
                         @for (grandChild of child.children; track grandChild.menu_id) {
                           <a
                             [routerLink]="grandChild.app_router_path || '/'"
                             (click)="onNavigate(grandChild.app_router_path, $event)"
                             [class.dropdown-active-item]="isMenuActive(grandChild)"
-                            class="px-4 py-2 text-xs hover:bg-white/10 text-white/80 hover:text-white transition-colors no-underline cursor-pointer"
+                            class="navbar-dropdown-item mx-1.5 px-3.5 py-2 rounded-lg text-xs text-white/85 hover:text-white no-underline cursor-pointer"
                           >
                             {{ grandChild.menu_name }}
                           </a>
@@ -258,7 +258,7 @@
               [routerLink]="menu.app_router_path || '/'"
               (click)="onNavigate(menu.app_router_path, $event)"
               [class.navbar-active-border]="isMenuActive(menu)"
-              class="block px-3 py-2 rounded-md text-xs font-semibold hover:bg-white/10 text-white/90 no-underline cursor-pointer"
+              class="navbar-menu-link block px-4 py-2 rounded-[50px] text-xs font-bold text-white no-underline cursor-pointer"
             >
               {{ menu.menu_name }}
             </a>
@@ -269,7 +269,7 @@
               "
               (click)="onNavigate(menu.app_router_path, $event)"
               [class.navbar-active-border]="isMenuActive(menu)"
-              class="block px-3 py-2 text-xs font-bold text-white uppercase tracking-wider no-underline cursor-pointer hover:bg-white/5 rounded-md"
+              class="navbar-menu-link block px-4 py-2 rounded-[50px] text-xs font-bold text-white tracking-wider no-underline cursor-pointer"
             >
               {{ menu.menu_name }}
             </a>
