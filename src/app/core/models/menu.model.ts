@@ -19,6 +19,7 @@ export interface Menu {
   menu_category: string;
   is_active: boolean;
   is_visible_in_navbar: boolean;
+  is_hidden?: boolean;
   is_deleted?: boolean;
   position?: number;
   priority?: number;

@@ -62,11 +62,12 @@ export class NavSecurityService {
     const roleId = this.getRoleId();
     const plainRoleId = roleId ? CryptoHelper.decrypt(String(roleId)) || String(roleId) : '';
     const encryptedRoleId = plainRoleId ? CryptoHelper.encrypt(plainRoleId) : '';
+    const encryptedControllerName = controllerName ? CryptoHelper.encrypt(controllerName) : '';
 
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`,
       'role-id': encryptedRoleId,
-      'controller-name': controllerName,
+      'controller-name': encryptedControllerName,
     });
 
     return this.http.post<any>(this.checkPageAccessUrl, {}, { headers }).pipe(

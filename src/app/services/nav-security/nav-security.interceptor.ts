@@ -18,11 +18,12 @@ export const navSecurityInterceptor: HttpInterceptorFn = (req, next) => {
   const roleId = navSecurity.getRoleId();
   const plainRoleId = roleId ? CryptoHelper.decrypt(String(roleId)) || String(roleId) : '';
   const encryptedRoleId = plainRoleId ? CryptoHelper.encrypt(plainRoleId) : '';
+  const encryptedControllerName = CryptoHelper.encrypt(controllerName);
 
   const cloned = req.clone({
     setHeaders: {
       'role-id': encryptedRoleId,
-      'controller-name': controllerName,
+      'controller-name': encryptedControllerName,
     },
   });
 

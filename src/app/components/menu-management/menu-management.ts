@@ -53,6 +53,7 @@ export interface MenuItem {
   description: string | null;
   menu_type: number;
   active: boolean;
+  is_hidden: boolean;
   priority: number;
   roles: MenuRole[];
   lang_labels: any;
@@ -195,6 +196,8 @@ export class MenuManagement implements OnInit, AfterViewInit {
     priority: 1,
 
     active: true,
+
+    isHidden: false,
 
     roles: [
       {
@@ -607,6 +610,20 @@ export class MenuManagement implements OnInit, AfterViewInit {
             item.active === 1 ||
             item.active === '1' ||
             item.active === 'true',
+
+          is_hidden:
+            item.is_hidden === true ||
+            item.is_hidden === 1 ||
+            item.is_hidden === '1' ||
+            item.is_hidden === 'true' ||
+            item.isHidden === true ||
+            item.isHidden === 1 ||
+            item.isHidden === '1' ||
+            item.isHidden === 'true' ||
+            item.IsHidden === true ||
+            item.IsHidden === 1 ||
+            item.IsHidden === '1' ||
+            item.IsHidden === 'true',
 
           priority: Number(item.priority ?? 0),
 
@@ -1089,6 +1106,7 @@ export class MenuManagement implements OnInit, AfterViewInit {
       menuType: 1,
       priority: 1,
       active: true,
+      isHidden: false,
       roles: [],
     };
 
@@ -1124,6 +1142,8 @@ export class MenuManagement implements OnInit, AfterViewInit {
       priority: Number(item.priority ?? 1),
 
       active: item.active,
+
+      isHidden: Boolean(item.is_hidden),
 
       // roles: item.roles?.length
       //   ? item.roles.map((role) => ({
@@ -1352,6 +1372,8 @@ export class MenuManagement implements OnInit, AfterViewInit {
 
         priority: Number(this.formData.priority),
 
+        isHidden: Boolean(this.formData.isHidden),
+
         roles: this.formData.roles.map((role) => ({
           roleId: Number(role.roleId),
           priority: Number(role.priority),
@@ -1427,6 +1449,8 @@ export class MenuManagement implements OnInit, AfterViewInit {
       priority: Number(this.formData.priority),
 
       active: Boolean(this.formData.active),
+
+      isHidden: Boolean(this.formData.isHidden),
 
       roles: this.formData.roles.map((role) => ({
         roleId: Number(role.roleId),

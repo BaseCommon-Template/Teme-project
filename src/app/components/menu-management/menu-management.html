@@ -417,6 +417,40 @@
           }
         </div>
 
+        <div class="form-row status-form-row">
+          <div class="form-group status-group">
+            <label>HIDE MENU</label>
+
+            <div class="menu-status-control">
+              <div class="menu-status-info">
+                <div
+                  class="menu-status-dot"
+                  [class.active]="!formData.isHidden"
+                  [class.inactive]="formData.isHidden"
+                ></div>
+
+                <div class="menu-status-text">
+                  <span
+                    class="menu-status-title"
+                    [class.active-text]="!formData.isHidden"
+                    [class.inactive-text]="formData.isHidden"
+                  >
+                    {{ formData.isHidden ? 'Hidden' : 'Visible' }}
+                  </span>
+                </div>
+              </div>
+
+              <label class="menu-status-switch">
+                <input type="checkbox" [(ngModel)]="formData.isHidden" name="isHidden" />
+
+                <span class="menu-status-slider">
+                  <span class="menu-status-slider-dot"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
         @if (isEditMode()) {
           <div class="form-row status-form-row">
             <div class="form-group status-group">

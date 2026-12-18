@@ -233,8 +233,12 @@ function normalizeMenuItem(m: any, currentRoleId?: number): Menu {
 
   const routerPath = mapControllerToRoute(rawPath);
 
+  const isHidden = Boolean(m.is_hidden ?? m.isHidden ?? m.IsHidden ?? false);
+
   const children = Array.isArray(m.children)
-    ? m.children.map((c: any) => normalizeMenuItem(c, currentRoleId))
+    ? m.children
+        .map((c: any) => normalizeMenuItem(c, currentRoleId))
+        .filter((c: Menu) => !c.is_hidden)
     : [];
 
   const priorityNum = extractPriority(m, currentRoleId);
@@ -258,6 +262,7 @@ function normalizeMenuItem(m: any, currentRoleId?: number): Menu {
             : true,
     is_visible_in_navbar:
       m.is_visible_in_navbar !== undefined ? Boolean(m.is_visible_in_navbar) : true,
+    is_hidden: isHidden,
     is_deleted: Boolean(m.is_deleted ?? m.IsDeleted ?? false),
     position: priorityNum,
     priority: priorityNum,
@@ -380,10 +385,10 @@ export class MenuService {
 
   readonly menuTree = computed(() => buildMenuTree(this.navbarMenusSignal()));
   readonly activeMenus = computed(() =>
-    this.navbarMenusSignal().filter((m) => m.is_active && !m.is_deleted),
+    this.navbarMenusSignal().filter((m) => m.is_active && !m.is_deleted && !m.is_hidden),
   );
   readonly activeAllMenus = computed(() =>
-    this.allMenusSignal().filter((m) => m.is_active && !m.is_deleted),
+    this.allMenusSignal().filter((m) => m.is_active && !m.is_deleted && !m.is_hidden),
   );
 
   readonly currentMenu = computed(() =>
@@ -591,7 +596,9 @@ export class MenuService {
       const sortedNormalized = normalized.slice().sort(compareMenusByPriority);
 
       // 6. Visible menus
-      const visibleMenus = sortedNormalized.filter((m: any) => m.is_visible_in_navbar !== false);
+      const visibleMenus = sortedNormalized.filter(
+        (m: any) => m.is_visible_in_navbar !== false && !m.is_hidden,
+      );
 
       // 7. Update signals
       this.allMenusSignal.set(sortedNormalized);
@@ -601,7 +608,10 @@ export class MenuService {
 
       // 8. Update CommonService
       try {
-        this.commonService.menuList = this.commonService.buildMenuTree(rawList);
+        const visibleRawList = rawList.filter(
+          (m: any) => !Boolean(m?.is_hidden ?? m?.isHidden ?? m?.IsHidden ?? false),
+        );
+        this.commonService.menuList = this.commonService.buildMenuTree(visibleRawList);
       } catch (e) {
         console.warn('Could not update CommonService.menuList:', e);
       }
