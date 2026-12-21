@@ -231,6 +231,7 @@
               maxlength="50"
               pattern="^[A-Za-z0-9@_-]+$"
               placeholder="e.g. USR_001@NIC"
+              [disabled]="isEditMode()"
               (keydown)="preventUserIdInvalidCharacters($event)"
               (input)="sanitizeUserId()"
               [class.input-invalid]="userIdCtrl.invalid && (userIdCtrl.touched || submitted)"

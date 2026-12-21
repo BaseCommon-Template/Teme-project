@@ -22,6 +22,30 @@ export interface PasswordValidationResult {
   providedIn: 'root',
 })
 export class PasswordService {
+  private readonly commonWords: string[] = [
+    'password',
+    'p@ssword',
+    'p@ssw0rd',
+    'passw0rd',
+    'admin',
+    'administrator',
+    'welcome',
+    'letmein',
+    'changeme',
+    'qwerty',
+    'iloveyou',
+    'sunshine',
+    'princess',
+    'football',
+    'superman',
+    'trustno1',
+    'india',
+    'dragon',
+    'master',
+    'shadow',
+    'monkey',
+  ];
+
   private readonly commonPasswords = new Set<string>([
     'password',
     'password1',
@@ -220,6 +244,24 @@ export class PasswordService {
     const alphaOnly = lowerPassword.replace(/[^a-z]/g, '');
     if (alphaOnly.length >= 5 && this.commonPasswords.has(alphaOnly)) {
       return true;
+    }
+
+    const leetNormalized = lowerPassword
+      .replace(/@/g, 'a')
+      .replace(/0/g, 'o')
+      .replace(/[1!]/g, 'i')
+      .replace(/3/g, 'e')
+      .replace(/\$/g, 's')
+      .replace(/[^a-z]/g, '');
+
+    for (const word of this.commonWords) {
+      if (
+        lowerPassword.includes(word) ||
+        alphaOnly.includes(word) ||
+        leetNormalized.includes(word)
+      ) {
+        return true;
+      }
     }
 
     return false;

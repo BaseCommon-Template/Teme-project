@@ -54,8 +54,8 @@ export class StateService {
   // =====================================================
   getAllState(pageNumber: number = 1, recordPerPage: number = 50): Observable<any> {
     const payload = {
-      page_number: pageNumber,
-      record_per_page: recordPerPage,
+      // page_number: pageNumber,
+      // record_per_page: recordPerPage,
     };
 
     const encryptedPayload = CryptoHelper.encrypt(JSON.stringify(payload));
@@ -65,7 +65,7 @@ export class StateService {
     // console.log('API URL:', `${this.baseUrl}State/GetAll`);
 
     return this.http
-      .post<any>(`${this.baseUrl}State/GetAll`, JSON.stringify(encryptedPayload), {
+      .post<any>(`${this.baseUrl}Country/GetAll`, JSON.stringify(payload), {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError.bind(this)));

@@ -22,7 +22,10 @@ import { ThemeService } from '../../../core/services/theme.service';
 import { CryptoHelper } from '../../../helpers/crypto-helper';
 import { environment } from '../../../../environments/environment';
 import { LandingPage } from '../../../services/landingPage/landing-page';
-import { PasswordService } from '../../../services/password.service';
+import {
+  PasswordService,
+  PasswordValidationCheck,
+} from '../../../services/password.service';
 
 @Component({
   selector: 'app-user-login',
@@ -67,6 +70,7 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
   showOldPassword = false;
   showNewPassword = false;
   showConfirmPassword = false;
+  showPasswordRules = false;
 
   changePasswordLoading = false;
   changePasswordSubmitted = false;
@@ -156,6 +160,10 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
 
+  togglePasswordRules(): void {
+    this.showPasswordRules = !this.showPasswordRules;
+  }
+
   isValidNewPassword(password: string): boolean {
     return this.passwordService.isValid(password, {
       username: this.username,
@@ -169,6 +177,17 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
       username: this.username,
       previousPasswords: this.oldPassword ? [this.oldPassword] : [],
     }).errors;
+  }
+
+  get newPasswordChecks(): PasswordValidationCheck[] {
+    const checks = this.passwordService.validatePassword(this.newPassword || '', {
+      username: this.username,
+      previousPasswords: this.oldPassword ? [this.oldPassword] : [],
+    }).checks;
+    if (!this.newPassword) {
+      return checks.map((c) => ({ ...c, passed: false }));
+    }
+    return checks;
   }
 
   /**

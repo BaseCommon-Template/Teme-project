@@ -4,7 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../../services/auth';
 import { MenuService } from '../../../../core/services/menu';
-import { PasswordService } from '../../../../services/password.service';
+import {
+  PasswordService,
+  PasswordValidationCheck,
+} from '../../../../services/password.service';
 
 @Component({
   selector: 'app-profile-dropdown',
@@ -38,6 +41,7 @@ export class ProfileDropdownComponent {
   showOldPassword = false;
   showNewPassword = false;
   showConfirmPassword = false;
+  showPasswordRules = false;
 
   passwordFormData = {
     oldpassword: '',
@@ -179,6 +183,10 @@ export class ProfileDropdownComponent {
     });
   }
 
+  togglePasswordRules(): void {
+    this.showPasswordRules = !this.showPasswordRules;
+  }
+
   get newPasswordErrors(): string[] {
     if (!this.passwordFormData.newpassword) return [];
     return this.passwordService.validatePassword(this.passwordFormData.newpassword, {
@@ -188,6 +196,21 @@ export class ProfileDropdownComponent {
         ? [this.passwordFormData.oldpassword]
         : [],
     }).errors;
+  }
+
+  get newPasswordChecks(): PasswordValidationCheck[] {
+    const pwd = this.passwordFormData.newpassword || '';
+    const checks = this.passwordService.validatePassword(pwd, {
+      username: this.userName,
+      userId: this.user?.userid ?? this.user?.userId,
+      previousPasswords: this.passwordFormData.oldpassword
+        ? [this.passwordFormData.oldpassword]
+        : [],
+    }).checks;
+    if (!pwd) {
+      return checks.map((c) => ({ ...c, passed: false }));
+    }
+    return checks;
   }
 
   submitChangePassword(form: any): void {

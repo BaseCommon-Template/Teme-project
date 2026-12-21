@@ -49,6 +49,14 @@ export interface UserItem {
   organization: string;
   is_active: boolean;
   created_at: string;
+  rolesDetail?: Array<{
+    roleId: number;
+    roleName: string;
+    stateId: number | null;
+    stateName: string | null;
+    districtId: number | null;
+    districtName: string | null;
+  }>;
 }
 
 interface UserFormData {
@@ -131,7 +139,11 @@ export class Usersmanagement implements OnInit, AfterViewInit {
   rowData: UserItem[] = [];
 
   roleOptions: UserRoleOption[] = [];
-  statesList: Array<{ state_cd: number; state_name: string }> = [];
+  statesList: Array<{
+    state_cd: number;
+    state_name: string;
+    districts: Array<{ district_cd: number; district_name: string }>;
+  }> = [];
   organisationOptions: string[] = ['State/UT', 'Central', 'Agency', 'Other'];
   roleRows: RoleAssignmentRow[] = [];
   private roleRowCounter = 1;
@@ -619,6 +631,12 @@ export class Usersmanagement implements OnInit, AfterViewInit {
               rolename: String(role.RoleName ?? role.rolename ?? role.roleName ?? role.name ?? ''),
 
               isactive: true,
+
+              priority: Number(role.Priority ?? role.priority ?? 1),
+
+              ip_based: String(role.IpBased ?? role.ip_based ?? 'N'),
+
+              otp_based: String(role.OtpBased ?? role.otp_based ?? 'N'),
             }))
             .filter((role: UserRoleOption) => role.roleid > 0 && !!role.rolename);
 
@@ -649,13 +667,29 @@ export class Usersmanagement implements OnInit, AfterViewInit {
       next: (res: any) => {
         try {
           const data = this.parseApiData(res);
-          const records = this.extractArray(data);
+          const records = this.extractArray(data[0].States);
+          console.log(records, 'state');
+
           this.statesList = records
             .map((item: any) => {
               const s = item.State || item;
+              const rawDistricts = Array.isArray(s.Districts)
+                ? s.Districts
+                : Array.isArray(s.districts)
+                  ? s.districts
+                  : [];
               return {
-                state_cd: Number(s.StateCd ?? s.state_cd ?? 0),
+                state_cd: Number(s.StateId ?? s.state_id ?? s.state_cd ?? s.StateCd ?? 0),
                 state_name: String(s.StateName ?? s.state_name ?? ''),
+                districts: rawDistricts
+                  .filter((d: any) => d?.IsActive !== false && d?.is_active !== false)
+                  .map((d: any) => ({
+                    district_cd: Number(
+                      d.DistrictId ?? d.district_id ?? d.district_cd ?? d.DistrictCd ?? 0,
+                    ),
+                    district_name: String(d.DistrictName ?? d.district_name ?? ''),
+                  }))
+                  .filter((d: any) => d.district_cd > 0 && !!d.district_name),
               };
             })
             .filter((s) => s.state_cd > 0 && !!s.state_name);
@@ -724,19 +758,36 @@ export class Usersmanagement implements OnInit, AfterViewInit {
     }
 
     const stateCode = Number(row.stateCd);
+    const matchedState = this.statesList.find((s) => Number(s.state_cd) === stateCode);
+    if (matchedState && matchedState.districts.length > 0) {
+      row.districts = [...matchedState.districts];
+      row.loadingDistricts = false;
+      this.cdr.detectChanges();
+      return;
+    }
+
     row.loadingDistricts = true;
 
     this.stateService.getDistrictsByStateCode(stateCode, 1, 1000).subscribe({
       next: (res: any) => {
         try {
           const data = this.parseApiData(res);
-          const records = this.extractArray(data);
+          const records = Array.isArray(data?.Districts)
+            ? data.Districts
+            : Array.isArray(data?.districts)
+              ? data.districts
+              : Array.isArray(data?.[0]?.Districts)
+                ? data[0].Districts
+                : this.extractArray(data);
           row.districts = records
+            .filter((d: any) => d?.IsActive !== false && d?.is_active !== false)
             .map((d: any) => ({
-              district_cd: Number(d.district_cd ?? d.DistrictCd ?? 0),
-              district_name: String(d.district_name ?? d.DistrictName ?? ''),
+              district_cd: Number(
+                d.DistrictId ?? d.district_id ?? d.district_cd ?? d.DistrictCd ?? 0,
+              ),
+              district_name: String(d.DistrictName ?? d.district_name ?? ''),
             }))
-            .filter((d) => d.district_cd > 0 && !!d.district_name);
+            .filter((d: any) => d.district_cd > 0 && !!d.district_name);
         } catch (error) {
           console.error('Failed to parse Districts response:', error);
           row.districts = [];
@@ -755,9 +806,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
   }
 
   syncRoleIdsFromRows(): void {
-    const ids = this.roleRows
-      .map((r) => Number(r.roleId))
-      .filter((id) => id > 0);
+    const ids = this.roleRows.map((r) => Number(r.roleId)).filter((id) => id > 0);
     this.formData.roleIds = Array.from(new Set(ids));
     this.updateSelectedRoles();
   }
@@ -1257,9 +1306,44 @@ export class Usersmanagement implements OnInit, AfterViewInit {
     };
 
     this.roleRows =
-      this.formData.roleIds.length > 0
-        ? this.formData.roleIds.map((id) => this.createEmptyRoleRow(String(id)))
-        : [this.createEmptyRoleRow()];
+      user.rolesDetail && user.rolesDetail.length > 0
+        ? user.rolesDetail.map((rd) => {
+            const hasState = rd.stateId != null && Number(rd.stateId) > 0;
+            const matchedState = hasState
+              ? this.statesList.find((s) => Number(s.state_cd) === Number(rd.stateId))
+              : undefined;
+            const districts = matchedState?.districts?.length
+              ? [...matchedState.districts]
+              : rd.districtId
+                ? [
+                    {
+                      district_cd: Number(rd.districtId),
+                      district_name: String(rd.districtName || ''),
+                    },
+                  ]
+                : [];
+
+            const row: RoleAssignmentRow = {
+              rowKey: this.roleRowCounter++,
+              roleId: String(rd.roleId),
+              organisation: hasState ? 'State/UT' : '',
+              stateCd: hasState ? String(rd.stateId) : '',
+              districtCd: rd.districtId ? String(rd.districtId) : '',
+              districts,
+              loadingDistricts: false,
+            };
+
+            if (hasState && (!matchedState || matchedState.districts.length === 0)) {
+              const savedDistCd = row.districtCd;
+              this.onRoleRowStateChange(row);
+              row.districtCd = savedDistCd;
+            }
+
+            return row;
+          })
+        : this.formData.roleIds.length > 0
+          ? this.formData.roleIds.map((id) => this.createEmptyRoleRow(String(id)))
+          : [this.createEmptyRoleRow()];
 
     // ==========================================
     // FIND ORGANIZATION TYPE
@@ -1622,99 +1706,67 @@ export class Usersmanagement implements OnInit, AfterViewInit {
     }
 
     // ==========================================
-    // ORGANISATION / ROLE ROWS
-    // ==========================================
-
-    const primaryRow = this.roleRows.find((r) => Boolean(r.roleId)) || this.roleRows[0];
-    const stateRow = this.roleRows.find((r) => this.isRoleRowStateUt(r) && Boolean(r.stateCd));
-    const selectedState = stateRow
-      ? this.statesList.find((s) => Number(s.state_cd) === Number(stateRow.stateCd))
-      : undefined;
-    const selectedDistrict =
-      stateRow && stateRow.districtCd
-        ? stateRow.districts.find((d) => Number(d.district_cd) === Number(stateRow.districtCd))
-        : undefined;
-    const isStateUser = Boolean(selectedState);
-
-    const selectedOrganisation = this.organizations.find(
-      (item: any) => Number(item.organisation_id) === Number(this.formData.organization),
-    );
-
-    const selectedOrganisationType = this.organizationTypes.find(
-      (item: any) => Number(item.organization_type_id) === Number(this.formData.organization_type),
-    );
-
-    // ==========================================
     // FINAL PAYLOAD
     // ==========================================
 
     const payload: any = {
       id: this.isEditMode() ? String(this.formData.id) : '',
 
-      userId: userid,
+      userid: userid,
 
-      userName: username,
+      username: username,
 
       password: password,
 
       contact: {
-        mobileNo: phone,
-        countryCode: 91,
-        emailId: email,
+        mobileno: phone,
+        countrycode: 91,
+        emailid: email,
       },
 
       roles: this.roleRows
         .filter((r) => Number(r.roleId) > 0)
         .map((r) => {
+          const roleMeta = this.roleOptions.find((ro) => Number(ro.roleid) === Number(r.roleId));
           const st = this.statesList.find((s) => Number(s.state_cd) === Number(r.stateCd));
           const dist = r.districts.find((d) => Number(d.district_cd) === Number(r.districtCd));
           const rowStateUser = this.isRoleRowStateUt(r) && Boolean(st);
-          return {
-            role_id: Number(r.roleId),
-            organisation: r.organisation || null,
-            is_state_user: rowStateUser,
-            state_cd: rowStateUser ? Number(st!.state_cd) : null,
-            state_name: rowStateUser ? st!.state_name : null,
-            district_cd: rowStateUser && dist ? Number(dist.district_cd) : null,
-            district_name: rowStateUser && dist ? dist.district_name : null,
+
+          const roleObj: any = {
+            roleid: Number(r.roleId),
+            rolename: roleMeta?.rolename ?? '',
+            priority: roleMeta?.priority ?? 1,
+            ip_based: roleMeta?.ip_based ?? 'N',
+            otp_based: roleMeta?.otp_based ?? 'N',
+            isactive: true,
           };
+
+          if (rowStateUser && st) {
+            roleObj.state = {
+              state_id: Number(st.state_cd),
+              state_name: st.state_name,
+            };
+
+            if (dist) {
+              roleObj.state.district = [
+                {
+                  district_name: dist.district_name,
+                  district_id: Number(dist.district_cd),
+                },
+              ];
+            }
+          }
+
+          return roleObj;
         }),
 
-      isActive: true,
-
-      mfaVerified: false,
+      isactive: true,
 
       designation: designation,
 
       rank: rank,
 
-      organisation: selectedOrganisation
-        ? {
-            organisation_id: Number(selectedOrganisation.organisation_id),
-            organisation_name: String(selectedOrganisation.organisation_name),
-          }
-        : primaryRow?.organisation
-          ? { organisation_name: primaryRow.organisation }
-          : null,
-
-      organisation_type: selectedOrganisationType
-        ? {
-            organisation_type_id: Number(selectedOrganisationType.organization_type_id),
-            organisation_type_name: String(selectedOrganisationType.organization_type),
-          }
-        : isStateUser
-          ? {
-              organisation_type_name: 'State/UT',
-              state_cd: Number(selectedState!.state_cd),
-              state_name: selectedState!.state_name,
-            }
-          : null,
-
-      is_state_user: isStateUser,
-      state_cd: isStateUser ? Number(selectedState!.state_cd) : null,
-      state_name: isStateUser ? selectedState!.state_name : null,
-      district_cd: isStateUser && selectedDistrict ? Number(selectedDistrict.district_cd) : null,
-      district_name: isStateUser && selectedDistrict ? selectedDistrict.district_name : null,
+      ispasswordchange: false,
     };
 
     if (this.isEditMode() && !password) {
@@ -2105,6 +2157,26 @@ export class Usersmanagement implements OnInit, AfterViewInit {
       .map((role: any) => Number(role.RoleId ?? role.roleid ?? role.roleId ?? 0))
       .filter((id: number) => id > 0);
 
+    const rolesDetail = roles
+      .map((r: any) => {
+        const st = r.state ?? r.State ?? null;
+        const distArr = Array.isArray(st?.district)
+          ? st.district
+          : Array.isArray(st?.District)
+            ? st.District
+            : [];
+        const firstDist = distArr[0] ?? null;
+        return {
+          roleId: Number(r.RoleId ?? r.roleid ?? r.roleId ?? 0),
+          roleName: String(r.RoleName ?? r.rolename ?? r.roleName ?? r.name ?? ''),
+          stateId: st?.state_id ?? st?.StateId ?? null,
+          stateName: st?.state_name ?? st?.StateName ?? null,
+          districtId: firstDist?.district_id ?? firstDist?.DistrictId ?? null,
+          districtName: firstDist?.district_name ?? firstDist?.DistrictName ?? null,
+        };
+      })
+      .filter((r: any) => r.roleId > 0);
+
     // ==============================
     // CONTACT
     // ==============================
@@ -2147,6 +2219,8 @@ export class Usersmanagement implements OnInit, AfterViewInit {
       role: roleNames.join(', '),
 
       roleIds: roleIds,
+
+      rolesDetail: rolesDetail,
 
       email: String(
         contact.EmailId ?? contact.emailid ?? item.EmailId ?? item.email ?? item.emailid ?? '',

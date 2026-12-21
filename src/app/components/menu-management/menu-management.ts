@@ -776,25 +776,23 @@ export class MenuManagement implements OnInit, AfterViewInit {
   get filteredParentMenus(): MenuItem[] {
     const search = this.parentMenuSearchText.trim().toLowerCase();
 
-    if (!search) {
-      return this.rowData;
-    }
-
-    return this.rowData.filter((menu) =>
-      String(menu.menu_name ?? '')
-        .toLowerCase()
-        .includes(search),
+    return this.allMenus.filter(
+      (menu) =>
+        menu.active &&
+        String(menu.menu_name ?? '')
+          .toLowerCase()
+          .includes(search),
     );
   }
 
   get selectedParentMenuName(): string {
     const parentId = Number(this.formData.parentId);
 
-    if (!parentId || parentId === 0) {
+    if (!parentId) {
       return 'No Parent Menu';
     }
 
-    const selectedMenu = this.rowData.find((menu) => Number(menu.menu_id) === parentId);
+    const selectedMenu = this.allMenus.find((menu) => menu.menu_id === parentId);
 
     return selectedMenu?.menu_name ?? 'Select Parent Menu';
   }

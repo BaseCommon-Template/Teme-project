@@ -85,6 +85,9 @@ export interface UserRoleOption {
   roleid: number;
   rolename: string;
   isactive: boolean;
+  priority?: number;
+  ip_based?: string;
+  otp_based?: string;
 }
 
 @Injectable({
