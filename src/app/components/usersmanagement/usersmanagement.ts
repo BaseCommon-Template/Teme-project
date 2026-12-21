@@ -31,7 +31,7 @@ import {
 import { CryptoHelper } from '../../helpers/crypto-helper';
 import { ThemeService } from '../../core/services/theme.service';
 import { StateService } from '../../services/state.service';
-import { PasswordService } from '../../services/password.service';
+import { PasswordService, PasswordValidationCheck } from '../../services/password.service';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -207,6 +207,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
   submitted = false;
   showPassword = false;
   showOldPassword = false;
+  showPasswordRules = false;
 
   formData: UserFormData = this.getEmptyForm();
 
@@ -279,6 +280,22 @@ export class Usersmanagement implements OnInit, AfterViewInit {
 
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
+  }
+
+  togglePasswordRules(): void {
+    this.showPasswordRules = !this.showPasswordRules;
+  }
+
+  get passwordChecks(): PasswordValidationCheck[] {
+    const pwd = this.formData.password || '';
+    const checks = this.passwordService.validatePassword(pwd, {
+      username: this.formData.username,
+      userId: this.formData.userId,
+    }).checks;
+    if (!pwd) {
+      return checks.map((c) => ({ ...c, passed: false }));
+    }
+    return checks;
   }
 
   toggleOldPasswordVisibility(): void {
@@ -1261,6 +1278,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
     this.roleRows = [this.createEmptyRoleRow()];
     this.showPassword = false;
     this.showOldPassword = false;
+    this.showPasswordRules = false;
     this.isModalOpen.set(true);
     this.focusFirstFormInput();
   }
@@ -1275,6 +1293,7 @@ export class Usersmanagement implements OnInit, AfterViewInit {
     this.submitted = false;
     this.showPassword = false;
     this.showOldPassword = false;
+    this.showPasswordRules = false;
 
     const selectedRole = this.roleOptions.find(
       (role) => role.rolename.toLowerCase() === user.role.toLowerCase(),

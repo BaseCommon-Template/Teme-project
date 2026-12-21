@@ -82,14 +82,20 @@ export class AuthCallbackComponent implements OnInit {
 
             // console.log('Processed JanParichay Login Data (auth-callback):', loginData);
 
+            /*
             const isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
             const cookieOptions = {
               path: '/',
               secure: isHttps,
               sameSite: (isHttps ? 'None' : 'Lax') as 'None' | 'Lax',
             };
+            */
 
             if (loginData.token) {
+              if (typeof sessionStorage !== 'undefined') {
+                sessionStorage.setItem('token', loginData.token);
+              }
+              /*
               this.cookieService.set(
                 'token',
                 loginData.token,
@@ -99,9 +105,14 @@ export class AuthCallbackComponent implements OnInit {
                 cookieOptions.secure,
                 cookieOptions.sameSite,
               );
+              */
               this.authService.setToken(loginData.token);
             }
             if (loginData.refreshToken) {
+              if (typeof sessionStorage !== 'undefined') {
+                sessionStorage.setItem('refreshToken', loginData.refreshToken);
+              }
+              /*
               this.cookieService.set(
                 'refreshToken',
                 loginData.refreshToken,
@@ -111,11 +122,16 @@ export class AuthCallbackComponent implements OnInit {
                 cookieOptions.secure,
                 cookieOptions.sameSite,
               );
+              */
               this.authService.setRefreshToken(loginData.refreshToken);
             }
             if (loginData?.janPar && (loginData?.roles?.[0]?.RoleId === 11 || loginData?.roles?.[0]?.roleId === 11)) {
               const jpToken = loginData?.janPar?.AccessToken || loginData?.janPar?.accessToken;
               if (jpToken) {
+                if (typeof sessionStorage !== 'undefined') {
+                  sessionStorage.setItem('jpAccessToken', jpToken);
+                }
+                /*
                 this.cookieService.set(
                   'jpAccessToken',
                   jpToken,
@@ -125,6 +141,7 @@ export class AuthCallbackComponent implements OnInit {
                   cookieOptions.secure,
                   cookieOptions.sameSite,
                 );
+                */
                 this.authService.setJpAccessToken(jpToken);
               }
             }
@@ -203,6 +220,7 @@ export class AuthCallbackComponent implements OnInit {
                 sessionStorage.removeItem('menudata');
               } catch (e) {}
             }
+            /*
             try {
               this.cookieService.delete('roleId', '/');
               this.cookieService.delete('roleId');
@@ -219,8 +237,10 @@ export class AuthCallbackComponent implements OnInit {
               cookieOptions.secure,
               cookieOptions.sameSite,
             );
+            */
             this.authService.setRoles(effectiveRoles);
             this.authService.setRoleId(roleIdToSet, roleNameToSet);
+            sessionStorage.setItem('roleId', String(roleIdToSet));
             sessionStorage.setItem('role', String(roleIdToSet));
             sessionStorage.setItem('role-id', String(roleIdToSet));
             if (roleNameToSet) {

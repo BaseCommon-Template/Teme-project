@@ -27,8 +27,8 @@ export class CommonService {
   ) {
     if (typeof window !== 'undefined') {
       const token =
-        this.cookieService.get('token') ||
-        (typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('token') : null);
+        // this.cookieService.get('token') ||
+        typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('token') : null;
       if (token) {
         this.isLogin = true;
         this.token = token;

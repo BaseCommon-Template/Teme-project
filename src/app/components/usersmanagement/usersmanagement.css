@@ -1239,6 +1239,106 @@
   display: block;
 }
 
+.password-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.password-label-row label {
+  margin-bottom: 0;
+}
+
+.pwd-rules-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1c4587;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pwd-rules-toggle:hover {
+  text-decoration: underline;
+}
+
+.pwd-rules-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  max-height: 165px;
+  overflow-y: auto;
+}
+
+.pwd-rules-guide {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.pwd-rules-example {
+  font-family: monospace;
+  color: #1c4587;
+  font-weight: 700;
+}
+
+.pwd-rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+}
+
+.pwd-rule-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #475569;
+}
+
+.pwd-rule-item.passed {
+  color: #047857;
+  font-weight: 600;
+}
+
+.pwd-rule-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  border-radius: 9999px;
+  font-size: 10px;
+  background-color: #e2e8f0;
+  color: #64748b;
+}
+
+.pwd-rule-item.passed .pwd-rule-icon {
+  background-color: #d1fae5;
+  color: #047857;
+}
+
+.pwd-rule-item.failed {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.pwd-rule-item.failed .pwd-rule-icon {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
 .full-width {
   width: 100%;
   grid-column: 1 / -1;

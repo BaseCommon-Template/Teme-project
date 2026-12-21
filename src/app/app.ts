@@ -121,15 +121,21 @@ export class App implements OnInit {
 
             // console.log('Processed JanParichay Login Data:', loginData);
 
-            // Save tokens to cookies
+            // Save tokens to sessionStorage (cookies disabled)
+            /*
             const isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
             const cookieOptions = {
               path: '/',
               secure: isHttps,
               sameSite: (isHttps ? 'None' : 'Lax') as 'None' | 'Lax',
             };
+            */
 
             if (loginData.token) {
+              if (typeof sessionStorage !== 'undefined') {
+                sessionStorage.setItem('token', loginData.token);
+              }
+              /*
               this.cookieService.set(
                 'token',
                 loginData.token,
@@ -139,9 +145,14 @@ export class App implements OnInit {
                 cookieOptions.secure,
                 cookieOptions.sameSite,
               );
+              */
               this.authService.setToken(loginData.token);
             }
             if (loginData.refreshToken) {
+              if (typeof sessionStorage !== 'undefined') {
+                sessionStorage.setItem('refreshToken', loginData.refreshToken);
+              }
+              /*
               this.cookieService.set(
                 'refreshToken',
                 loginData.refreshToken,
@@ -151,9 +162,14 @@ export class App implements OnInit {
                 cookieOptions.secure,
                 cookieOptions.sameSite,
               );
+              */
               this.authService.setRefreshToken(loginData.refreshToken);
             }
             if (loginData?.janPar && loginData?.roles[0].RoleId === 11) {
+              if (typeof sessionStorage !== 'undefined' && loginData?.janPar?.AccessToken) {
+                sessionStorage.setItem('jpAccessToken', loginData.janPar.AccessToken);
+              }
+              /*
               this.cookieService.set(
                 'jpAccessToken',
                 loginData?.janPar?.AccessToken,
@@ -163,6 +179,7 @@ export class App implements OnInit {
                 cookieOptions.secure,
                 cookieOptions.sameSite,
               );
+              */
               this.authService.setJpAccessToken(loginData?.janPar?.AccessToken);
             }
 
@@ -226,6 +243,7 @@ export class App implements OnInit {
                 sessionStorage.removeItem('menudata');
               } catch (e) {}
             }
+            /*
             try {
               this.cookieService.delete('roleId', '/');
               this.cookieService.delete('roleId');
@@ -242,8 +260,10 @@ export class App implements OnInit {
               cookieOptions.secure,
               cookieOptions.sameSite,
             );
+            */
             this.authService.setRoles(effectiveRoles);
             this.authService.setRoleId(roleIdToSet, roleNameToSet);
+            sessionStorage.setItem('roleId', String(roleIdToSet));
             sessionStorage.setItem('role', String(roleIdToSet));
             if (roleNameToSet) {
               sessionStorage.setItem('role_name', roleNameToSet);

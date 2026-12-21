@@ -16,6 +16,7 @@ import {
   UserRoleOption,
 } from '../../../core/services/user-management';
 import { StateService } from '../../../services/state.service';
+import { PasswordService, PasswordValidationCheck } from '../../../services/password.service';
 import { CryptoHelper } from '../../../helpers/crypto-helper';
 
 export interface StateOption {
@@ -44,6 +45,7 @@ export interface BulkUserRow {
   rank: string;
   password: string;
   showPassword: boolean;
+  showPasswordRules: boolean;
 }
 
 @Component({
@@ -56,6 +58,7 @@ export interface BulkUserRow {
 export class AddUsersModal implements OnInit {
   private readonly userService = inject(UserManagementService);
   private readonly stateService = inject(StateService);
+  private readonly passwordService = inject(PasswordService);
   private readonly router = inject(Router);
   private readonly cdr = inject(ChangeDetectorRef);
 
@@ -160,6 +163,7 @@ export class AddUsersModal implements OnInit {
       rank: '',
       password: '',
       showPassword: false,
+      showPasswordRules: false,
     };
   }
 
@@ -236,6 +240,22 @@ export class AddUsersModal implements OnInit {
     row.showPassword = !row.showPassword;
   }
 
+  toggleRowPasswordRules(row: BulkUserRow): void {
+    row.showPasswordRules = !row.showPasswordRules;
+  }
+
+  getPasswordChecks(row: BulkUserRow): PasswordValidationCheck[] {
+    const pwd = row.password || '';
+    const checks = this.passwordService.validatePassword(pwd, {
+      username: row.userName,
+      userId: row.userId,
+    }).checks;
+    if (!pwd) {
+      return checks.map((c) => ({ ...c, passed: false }));
+    }
+    return checks;
+  }
+
   isEmailValid(email: string): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   }
@@ -244,12 +264,31 @@ export class AddUsersModal implements OnInit {
     return !phone.trim() || /^[0-9]{10}$/.test(phone.trim());
   }
 
+  getPasswordErrors(row: BulkUserRow): string[] {
+    const password = (row.password ?? '').trim();
+    if (!password) {
+      return ['Password is required.'];
+    }
+    return this.passwordService.validatePassword(password, {
+      username: row.userName,
+      userId: row.userId,
+    }).errors;
+  }
+
+  isPasswordValid(row: BulkUserRow): boolean {
+    const password = (row.password ?? '').trim();
+    if (!password) return false;
+    return this.passwordService.isValid(password, {
+      username: row.userName,
+      userId: row.userId,
+    });
+  }
+
   isRowValid(row: BulkUserRow): boolean {
     const userId = row.userId.trim();
     const userName = row.userName.trim();
     const email = row.email.trim();
     const designation = row.designation.trim();
-    const password = row.password.trim();
 
     return (
       Boolean(row.roleId) &&
@@ -260,8 +299,7 @@ export class AddUsersModal implements OnInit {
       this.isEmailValid(email) &&
       this.isPhoneValid(row.phone) &&
       Boolean(designation) &&
-      password.length >= 6 &&
-      password.length <= 16
+      this.isPasswordValid(row)
     );
   }
 
@@ -270,10 +308,14 @@ export class AddUsersModal implements OnInit {
 
     const invalidRowIndex = this.userRows.findIndex((r) => !this.isRowValid(r));
     if (invalidRowIndex !== -1) {
+      const invalidRow = this.userRows[invalidRowIndex];
+      const pwdErrors = !this.isPasswordValid(invalidRow)
+        ? ` Password: ${this.getPasswordErrors(invalidRow).join(' ')}`
+        : '';
       Swal.fire({
         icon: 'warning',
         title: 'Validation Error',
-        text: `Please fill all required fields correctly in Row ${invalidRowIndex + 1} (Role, Organisation, User ID, User Name, valid Email, Designation, Password 6-16 chars).`,
+        text: `Please fill all required fields correctly in Row ${invalidRowIndex + 1} (Role, Organisation, User ID, User Name, valid Email, Designation, valid Password).${pwdErrors}`,
       });
       return;
     }

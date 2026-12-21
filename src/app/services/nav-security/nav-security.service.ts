@@ -1,9 +1,10 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Injector, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, catchError, map, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { CryptoHelper } from '../../helpers/crypto-helper';
+import { AuthService } from '../auth';
 
 @Injectable({
   providedIn: 'root',
@@ -11,6 +12,7 @@ import { CryptoHelper } from '../../helpers/crypto-helper';
 export class NavSecurityService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
 
   private pendingTargetUrl: string | null = null;
   private activeControllerName: string | null = null;
@@ -77,12 +79,12 @@ export class NavSecurityService {
           return true;
         }
 
-        this.activeControllerName = null;
+        this.clearSessionData();
         void this.router.navigateByUrl('/unauthrize');
         return false;
       }),
       catchError((err) => {
-        this.activeControllerName = null;
+        this.clearSessionData();
         if (err?.status === 401) {
           void this.router.navigateByUrl('/auth/userlogin');
         } else {
@@ -105,6 +107,52 @@ export class NavSecurityService {
       sessionStorage.getItem('role') ||
       ''
     );
+  }
+
+  clearSessionData(): void {
+    this.logoutReset();
+    if (typeof window === 'undefined') return;
+
+    try {
+      this.injector.get(AuthService).clear();
+    } catch {
+      try {
+        if (typeof sessionStorage !== 'undefined') {
+          sessionStorage.clear();
+        }
+      } catch {}
+
+      try {
+        if (typeof document !== 'undefined' && document.cookie) {
+          const cookies = document.cookie.split(';');
+          const hostname = window.location ? window.location.hostname : '';
+          const domainParts = hostname ? hostname.split('.') : [];
+
+          for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i];
+            const eqPos = cookie.indexOf('=');
+            const name = (eqPos > -1 ? cookie.substring(0, eqPos) : cookie).trim();
+            if (!name) continue;
+
+            document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; max-age=0`;
+            document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=; max-age=0`;
+
+            if (hostname) {
+              document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${hostname}; max-age=0`;
+              document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=; domain=${hostname}; max-age=0`;
+              document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.${hostname}; max-age=0`;
+              document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=; domain=.${hostname}; max-age=0`;
+            }
+
+            for (let d = 0; d < domainParts.length - 1; d++) {
+              const domain = '.' + domainParts.slice(d).join('.');
+              document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${domain}; max-age=0`;
+              document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=; domain=${domain}; max-age=0`;
+            }
+          }
+        }
+      } catch {}
+    }
   }
 
   logoutReset(): void {

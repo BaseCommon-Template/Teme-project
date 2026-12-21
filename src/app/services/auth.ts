@@ -50,6 +50,14 @@ export class AuthService {
   private setCookie(name: string, value: string, days = 1): void {
     if (typeof window === 'undefined') return;
 
+    // --- Cookies disabled: store in sessionStorage instead ---
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.setItem(name, value);
+      }
+    } catch (e) {}
+
+    /*
     try {
       this.cookieService.delete(name, '/');
       this.cookieService.delete(name);
@@ -58,6 +66,7 @@ export class AuthService {
     const isHttps = typeof location !== 'undefined' && location.protocol === 'https:';
 
     this.cookieService.set(name, value, days, '/', undefined, isHttps, isHttps ? 'None' : 'Lax');
+    */
   }
 
   // =====================================================
@@ -75,12 +84,14 @@ export class AuthService {
     }
 
     // 2. Remove older role data from cookies
+    /*
     if (typeof window !== 'undefined') {
       try {
         this.cookieService.delete('roles', '/');
         this.cookieService.delete('roles');
       } catch (e) {}
     }
+    */
 
     const mixedRoles: any[] = [];
 
@@ -101,12 +112,14 @@ export class AuthService {
 
     this.roles = mixedRoles;
 
+    /*
     try {
       const encryptedRoles = CryptoHelper.encrypt(JSON.stringify(this.roles));
       this.setCookie('roles', encryptedRoles);
     } catch (e) {
       this.setCookie('roles', JSON.stringify(this.roles));
     }
+    */
 
     if (typeof sessionStorage !== 'undefined') {
       try {
@@ -155,6 +168,7 @@ export class AuthService {
     }
 
     // 2. Check Cookie
+    /*
     const storedCookie = this.cookieService.get('roles');
     if (storedCookie) {
       try {
@@ -174,6 +188,7 @@ export class AuthService {
         } catch (err) {}
       }
     }
+    */
 
     // 3. Fallback from currentUser (safely without writing to signals in computed)
     const user = this.getCurrentUser();
@@ -354,7 +369,14 @@ export class AuthService {
     this.commonService.isLogin = true;
     this.commonService.token = token;
 
-    this.setCookie('token', token);
+    // Store token in sessionStorage
+    if (typeof sessionStorage !== 'undefined') {
+      try {
+        sessionStorage.setItem('token', token);
+      } catch (e) {}
+    }
+
+    // this.setCookie('token', token);
 
     // Notify reactive components
     this.authVersion.update((v) => v + 1);
@@ -381,7 +403,7 @@ export class AuthService {
       } catch (e) {}
     }
 
-    this.setCookie('refreshToken', token);
+    // this.setCookie('refreshToken', token);
   }
   setJpAccessToken(token: string): void {
     if (!token) return;
@@ -393,7 +415,7 @@ export class AuthService {
       } catch (e) {}
     }
 
-    this.setCookie('jpAccessToken', token);
+    // this.setCookie('jpAccessToken', token);
   }
 
   // =====================================================
@@ -430,6 +452,7 @@ export class AuthService {
     }
 
     // 2. Remove older role data from cookies
+    /*
     if (typeof window !== 'undefined') {
       try {
         this.cookieService.delete('roleId', '/');
@@ -440,6 +463,7 @@ export class AuthService {
         this.cookieService.delete('role');
       } catch (e) {}
     }
+    */
 
     this.roleId = numericRoleId;
 
@@ -454,12 +478,14 @@ export class AuthService {
     }
 
     // Cookie
+    /*
     try {
       const encryptedRoleId = CryptoHelper.encrypt(numericRoleId.toString());
       this.setCookie('roleId', encryptedRoleId);
     } catch (e) {
       this.setCookie('roleId', numericRoleId.toString());
     }
+    */
 
     // Notify Navbar / MenuService
     this.authVersion.update((v) => v + 1);
@@ -480,9 +506,17 @@ export class AuthService {
     }
 
     if (typeof window !== 'undefined') {
-      const stored = this.cookieService.get('token');
+      try {
+        const stored =
+          typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('token') : null;
+        if (stored) {
+          this.token = stored;
+          return stored;
+        }
+      } catch (e) {}
 
-      return stored || null;
+      // const stored = this.cookieService.get('token');
+      // return stored || null;
     }
 
     return null;
@@ -519,6 +553,7 @@ export class AuthService {
     }
 
     // 4. Cookie
+    /*
     const stored = this.cookieService.get('roleId');
 
     if (!stored) {
@@ -544,6 +579,7 @@ export class AuthService {
       this.roleId = roleId;
       return roleId;
     }
+    */
 
     return 0;
   }
@@ -567,6 +603,7 @@ export class AuthService {
         }
       } catch (e) {}
 
+      /*
       const stored =
         this.cookieService.get('refreshToken') || this.cookieService.get('refresh_token');
 
@@ -574,6 +611,7 @@ export class AuthService {
         this.refreshToken = stored;
         return stored;
       }
+      */
     }
 
     return null;
@@ -605,11 +643,13 @@ export class AuthService {
         }
       } catch (e) {}
 
+      /*
       const stored = this.cookieService.get('jpAccessToken');
       if (stored) {
         this.jpAccessToken = stored;
         return stored;
       }
+      */
     }
 
     return null;

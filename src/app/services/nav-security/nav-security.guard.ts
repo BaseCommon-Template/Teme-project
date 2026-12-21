@@ -18,6 +18,7 @@ function verifyRouteAccess(targetUrl: string) {
   // Block direct URL paste / F5 refresh (nav.id === 1) and browser back/forward (popstate).
   // All internal app navigations (navbar, routerLink, router.navigate) have trigger === 'imperative' && nav.id > 1.
   if (!nav || nav.trigger !== 'imperative' || nav.id === 1) {
+    navSecurity.clearSessionData();
     void router.navigateByUrl('/unauthrize');
     return of(false);
   }

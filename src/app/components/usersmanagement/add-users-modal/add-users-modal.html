@@ -32,10 +32,10 @@
             <th>Role <span class="req">*</span></th>
             <th>Organisation <span class="req">*</span></th>
             @if (hasAnyStateUtRow()) {
-              <th>Organisation Type (State/UT)</th>
+            <th>Organisation Type (State/UT)</th>
             }
             @if (hasAnyStateSelectedRow()) {
-              <th>District</th>
+            <th>District</th>
             }
             <th>User ID <span class="req">*</span></th>
             <th>User Name <span class="req">*</span></th>
@@ -50,189 +50,161 @@
 
         <tbody>
           @for (row of userRows; track row.rowKey; let i = $index) {
-            <tr>
-              <td class="col-sno">{{ i + 1 }}</td>
+          <tr>
+            <td class="col-sno">{{ i + 1 }}</td>
 
-              <!-- 1st Col: Role Dropdown -->
-              <td>
-                <select
-                  [(ngModel)]="row.roleId"
-                  [name]="'role_' + row.rowKey"
-                  [class.input-invalid]="submitted && !row.roleId"
-                >
-                  <option value="">Select Role</option>
-                  @for (role of roleOptions; track role.roleid) {
-                    <option [value]="role.roleid">{{ role.rolename }}</option>
-                  }
-                </select>
-              </td>
+            <!-- 1st Col: Role Dropdown -->
+            <td>
+              <select [(ngModel)]="row.roleId" [name]="'role_' + row.rowKey"
+                [class.input-invalid]="submitted && !row.roleId">
+                <option value="">Select Role</option>
+                @for (role of roleOptions; track role.roleid) {
+                <option [value]="role.roleid">{{ role.rolename }}</option>
+                }
+              </select>
+            </td>
 
-              <!-- 2nd Col: Organisation Dropdown -->
-              <td>
-                <select
-                  [(ngModel)]="row.organisation"
-                  [name]="'org_' + row.rowKey"
-                  (change)="onOrganisationChange(row)"
-                  [class.input-invalid]="submitted && !row.organisation"
-                >
-                  <option value="">Select Organisation</option>
-                  @for (org of organisationOptions; track org) {
-                    <option [value]="org">{{ org }}</option>
-                  }
-                </select>
-              </td>
+            <!-- 2nd Col: Organisation Dropdown -->
+            <td>
+              <select [(ngModel)]="row.organisation" [name]="'org_' + row.rowKey" (change)="onOrganisationChange(row)"
+                [class.input-invalid]="submitted && !row.organisation">
+                <option value="">Select Organisation</option>
+                @for (org of organisationOptions; track org) {
+                <option [value]="org">{{ org }}</option>
+                }
+              </select>
+            </td>
 
-              <!-- 3rd Col (Conditional): Organisation Type (State/UT) - Not Mandatory -->
-              @if (hasAnyStateUtRow()) {
-                <td>
-                  @if (isStateUtSelected(row)) {
-                    <select
-                      [(ngModel)]="row.stateCd"
-                      [name]="'state_' + row.rowKey"
-                      (change)="onStateChange(row)"
-                    >
-                      <option value="">Select State/UT (Optional)</option>
-                      @for (st of statesList; track st.state_cd) {
-                        <option [value]="st.state_cd">{{ st.state_name }}</option>
-                      }
-                    </select>
-                  } @else {
-                    <span class="na-dash">—</span>
-                  }
-                </td>
+            <!-- 3rd Col (Conditional): Organisation Type (State/UT) - Not Mandatory -->
+            @if (hasAnyStateUtRow()) {
+            <td>
+              @if (isStateUtSelected(row)) {
+              <select [(ngModel)]="row.stateCd" [name]="'state_' + row.rowKey" (change)="onStateChange(row)">
+                <option value="">Select State/UT (Optional)</option>
+                @for (st of statesList; track st.state_cd) {
+                <option [value]="st.state_cd">{{ st.state_name }}</option>
+                }
+              </select>
+              } @else {
+              <span class="na-dash">—</span>
               }
+            </td>
+            }
 
-              <!-- 4th Col (Conditional): District Dropdown (when State selected) -->
-              @if (hasAnyStateSelectedRow()) {
-                <td>
-                  @if (isStateUtSelected(row) && row.stateCd) {
-                    <select
-                      [(ngModel)]="row.districtCd"
-                      [name]="'dist_' + row.rowKey"
-                      [disabled]="row.loadingDistricts"
-                    >
-                      <option value="">
-                        {{ row.loadingDistricts ? 'Loading...' : 'Select District (Optional)' }}
-                      </option>
-                      @for (dist of row.districts; track dist.district_cd) {
-                        <option [value]="dist.district_cd">{{ dist.district_name }}</option>
-                      }
-                    </select>
-                  } @else {
-                    <span class="na-dash">—</span>
-                  }
-                </td>
+            <!-- 4th Col (Conditional): District Dropdown (when State selected) -->
+            @if (hasAnyStateSelectedRow()) {
+            <td>
+              @if (isStateUtSelected(row) && row.stateCd) {
+              <select [(ngModel)]="row.districtCd" [name]="'dist_' + row.rowKey" [disabled]="row.loadingDistricts">
+                <option value="">
+                  {{ row.loadingDistricts ? 'Loading...' : 'Select District (Optional)' }}
+                </option>
+                @for (dist of row.districts; track dist.district_cd) {
+                <option [value]="dist.district_cd">{{ dist.district_name }}</option>
+                }
+              </select>
+              } @else {
+              <span class="na-dash">—</span>
               }
+            </td>
+            }
 
-              <!-- User ID -->
-              <td>
-                <input
-                  type="text"
-                  [(ngModel)]="row.userId"
-                  [name]="'userId_' + row.rowKey"
-                  placeholder="e.g. USR_001"
-                  maxlength="50"
-                  [class.input-invalid]="
+            <!-- User ID -->
+            <td>
+              <input type="text" [(ngModel)]="row.userId" [name]="'userId_' + row.rowKey" placeholder="e.g. USR_001"
+                maxlength="50" [class.input-invalid]="
                     submitted &&
                     (!row.userId.trim() || !/^[A-Za-z0-9@_-]+$/.test(row.userId.trim()))
-                  "
-                />
-              </td>
+                  " />
+            </td>
 
-              <!-- User Name -->
-              <td>
-                <input
-                  type="text"
-                  [(ngModel)]="row.userName"
-                  [name]="'userName_' + row.rowKey"
-                  placeholder="Full Name"
-                  maxlength="100"
-                  [class.input-invalid]="submitted && !row.userName.trim()"
-                />
-              </td>
+            <!-- User Name -->
+            <td>
+              <input type="text" [(ngModel)]="row.userName" [name]="'userName_' + row.rowKey" placeholder="Full Name"
+                maxlength="100" [class.input-invalid]="submitted && !row.userName.trim()" />
+            </td>
 
-              <!-- Email -->
-              <td>
-                <input
-                  type="email"
-                  [(ngModel)]="row.email"
-                  [name]="'email_' + row.rowKey"
-                  placeholder="name@gov.in"
-                  [class.input-invalid]="submitted && !isEmailValid(row.email)"
-                />
-              </td>
+            <!-- Email -->
+            <td>
+              <input type="email" [(ngModel)]="row.email" [name]="'email_' + row.rowKey" placeholder="name@gov.in"
+                [class.input-invalid]="submitted && !isEmailValid(row.email)" />
+            </td>
 
-              <!-- Phone -->
-              <td>
-                <input
-                  type="text"
-                  [(ngModel)]="row.phone"
-                  [name]="'phone_' + row.rowKey"
-                  placeholder="10-digit mobile"
-                  maxlength="10"
-                  [class.input-invalid]="submitted && !isPhoneValid(row.phone)"
-                />
-              </td>
+            <!-- Phone -->
+            <td>
+              <input type="text" [(ngModel)]="row.phone" [name]="'phone_' + row.rowKey" placeholder="10-digit mobile"
+                maxlength="10" [class.input-invalid]="submitted && !isPhoneValid(row.phone)" />
+            </td>
 
-              <!-- Designation -->
-              <td>
-                <input
-                  type="text"
-                  [(ngModel)]="row.designation"
-                  [name]="'desig_' + row.rowKey"
-                  placeholder="Designation"
-                  [class.input-invalid]="submitted && !row.designation.trim()"
-                />
-              </td>
+            <!-- Designation -->
+            <td>
+              <input type="text" [(ngModel)]="row.designation" [name]="'desig_' + row.rowKey" placeholder="Designation"
+                [class.input-invalid]="submitted && !row.designation.trim()" />
+            </td>
 
-              <!-- Rank -->
-              <td>
-                <input
-                  type="text"
-                  [(ngModel)]="row.rank"
-                  [name]="'rank_' + row.rowKey"
-                  placeholder="Rank"
-                />
-              </td>
+            <!-- Rank -->
+            <td>
+              <input type="text" [(ngModel)]="row.rank" [name]="'rank_' + row.rowKey" placeholder="Rank" />
+            </td>
 
-              <!-- Password -->
-              <td>
-                <div class="password-cell">
-                  <input
-                    [type]="row.showPassword ? 'text' : 'password'"
-                    [(ngModel)]="row.password"
-                    [name]="'pwd_' + row.rowKey"
-                    placeholder="6-16 chars"
-                    maxlength="16"
-                    [class.input-invalid]="
-                      submitted &&
-                      (row.password.trim().length < 6 || row.password.trim().length > 16)
-                    "
-                  />
-                  <button
-                    type="button"
-                    class="pwd-toggle"
-                    (click)="toggleRowPassword(row)"
-                    [title]="row.showPassword ? 'Hide' : 'Show'"
-                  >
-                    {{ row.showPassword ? 'Hide' : 'Show' }}
-                  </button>
-                </div>
-              </td>
-
-              <!-- Remove Row -->
-              <td class="col-action">
-                <button
-                  type="button"
-                  class="btn-remove-row"
-                  [disabled]="userRows.length <= 1"
-                  (click)="removeRow(i)"
-                  title="Remove Row"
-                >
-                  ×
+            <!-- Password -->
+            <td>
+              <div class="password-label-row">
+                <button type="button" class="pwd-rules-toggle" (click)="toggleRowPasswordRules(row)"
+                  title="View password rules">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <span>{{ row.showPasswordRules ? 'Hide Rules' : 'Show Rules' }}</span>
                 </button>
-              </td>
-            </tr>
+              </div>
+              <div class="password-cell">
+                <input [type]="row.showPassword ? 'text' : 'password'" [(ngModel)]="row.password"
+                  [name]="'pwd_' + row.rowKey" placeholder="8-15 chars" minlength="8" maxlength="15"
+                  [class.input-invalid]="(submitted || row.password) && !isPasswordValid(row)" />
+                <button type="button" class="pwd-toggle" (click)="toggleRowPassword(row)"
+                  [title]="row.showPassword ? 'Hide' : 'Show'">
+                  {{ row.showPassword ? 'Hide' : 'Show' }}
+                </button>
+              </div>
+              @if (submitted && !row.password.trim()) {
+              <div class="pwd-validation-error">
+                <span>⚠ Password is required.</span>
+              </div>
+              }
+              @if (row.showPasswordRules || row.password || submitted) {
+              <div class="pwd-rules-box">
+                @if (row.showPasswordRules) {
+                <p class="pwd-rules-guide">
+                  How to create a strong password (e.g.
+                  <span class="pwd-rules-example">K9#mP!xR2q</span>):
+                </p>
+                }
+                <div class="pwd-rules-list">
+                  @for (check of getPasswordChecks(row); track check.key) {
+                  <div class="pwd-rule-item" [class.passed]="check.passed"
+                    [class.failed]="!check.passed && (row.password || submitted)">
+                    <span class="pwd-rule-icon">
+                      {{ check.passed ? '✓' : (row.password || submitted ? '✕' : '○') }}
+                    </span>
+                    <span class="pwd-rule-text">{{ check.label }}</span>
+                  </div>
+                  }
+                </div>
+              </div>
+              }
+            </td>
+
+            <!-- Remove Row -->
+            <td class="col-action">
+              <button type="button" class="btn-remove-row" [disabled]="userRows.length <= 1" (click)="removeRow(i)"
+                title="Remove Row">
+                ×
+              </button>
+            </td>
+          </tr>
           }
         </tbody>
       </table>

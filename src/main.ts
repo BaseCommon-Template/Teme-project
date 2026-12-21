@@ -161,6 +161,8 @@ if (typeof window !== 'undefined' && typeof Storage !== 'undefined') {
     } catch (e) {}
 
     // 2. Store encrypted key & value in document.cookie (if <= 4000 characters)
+    // --- Cookies disabled: using sessionStorage only ---
+    /*
     try {
       let cookieStr = `${encKey}=${encVal}`;
       if (cookieStr.length <= 4000) {
@@ -199,12 +201,15 @@ if (typeof window !== 'undefined' && typeof Storage !== 'undefined') {
         document.cookie = cookieStr;
       }
     } catch (e) {}
+    */
   }
 
   function getSecureCookie(key: string): string {
     const encKey = encryptCookieKey(key);
 
     // 1. Check document.cookie first
+    // --- Cookies disabled: reading from sessionStorage only ---
+    /*
     try {
       const cookies = document.cookie.split(';');
       for (let c of cookies) {
@@ -216,6 +221,7 @@ if (typeof window !== 'undefined' && typeof Storage !== 'undefined') {
         }
       }
     } catch (e) {}
+    */
 
     // 2. Check encrypted key in sessionStorage
     try {
@@ -239,6 +245,7 @@ if (typeof window !== 'undefined' && typeof Storage !== 'undefined') {
     } catch (e) {}
 
     // 4. Fallback: Check raw key in document.cookie
+    /*
     try {
       const cookies = document.cookie.split(';');
       for (let c of cookies) {
@@ -249,6 +256,7 @@ if (typeof window !== 'undefined' && typeof Storage !== 'undefined') {
         }
       }
     } catch (e) {}
+    */
 
     return '';
   }
@@ -289,9 +297,10 @@ if (typeof window !== 'undefined' && typeof Storage !== 'undefined') {
     }
 
     // Mirror to cookie if key is in COOKIE_KEYS and storage is sessionStorage
-    if (this === sessionStorage && COOKIE_KEYS.includes(key)) {
-      setSecureCookie(key, String(value ?? ''));
-    }
+    // --- Cookies disabled: do not mirror sessionStorage to cookies ---
+    // if (this === sessionStorage && COOKIE_KEYS.includes(key)) {
+    //   setSecureCookie(key, String(value ?? ''));
+    // }
   };
 
   Storage.prototype.getItem = function (key: string): string | null {
@@ -309,10 +318,11 @@ if (typeof window !== 'undefined' && typeof Storage !== 'undefined') {
     }
 
     // 2. Fallback: check document.cookie (if sessionStorage)
-    if (this === sessionStorage && COOKIE_KEYS.includes(key)) {
-      const cookieVal = getSecureCookie(key);
-      if (cookieVal !== undefined && cookieVal !== null && cookieVal !== '') return cookieVal;
-    }
+    // --- Cookies disabled: do not read from cookies ---
+    // if (this === sessionStorage && COOKIE_KEYS.includes(key)) {
+    //   const cookieVal = getSecureCookie(key);
+    //   if (cookieVal !== undefined && cookieVal !== null && cookieVal !== '') return cookieVal;
+    // }
 
     // 3. Fallback & migration: check raw unencrypted key in this storage
     const rawVal = originalStorageGetItem.call(this, key);

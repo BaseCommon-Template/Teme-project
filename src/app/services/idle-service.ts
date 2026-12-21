@@ -106,7 +106,8 @@ export class IdleService {
   private refreshSession() {
     const refreshToken =
       this.authService.getRefreshToken() ||
-      (typeof window !== 'undefined' ? this.cookieService.get('refreshToken') : '');
+      (typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('refreshToken') || '' : '');
+    // (typeof window !== 'undefined' ? this.cookieService.get('refreshToken') : '');
     if (refreshToken) {
       let refreshReqParam: any = {
         refreshToken: refreshToken,
@@ -125,6 +126,10 @@ export class IdleService {
 
               if (parsedData.token) {
                 this.authService.setToken(parsedData.token);
+                if (typeof sessionStorage !== 'undefined') {
+                  sessionStorage.setItem('token', parsedData.token);
+                }
+                /*
                 if (typeof window !== 'undefined') {
                   const isHttps = location.protocol === 'https:';
                   this.cookieService.set(
@@ -137,10 +142,15 @@ export class IdleService {
                     isHttps ? 'None' : 'Lax',
                   );
                 }
+                */
               }
               if (parsedData.refreshToken || parsedData.RefreshToken) {
                 let newRefresh = parsedData.refreshToken || parsedData.RefreshToken;
                 this.authService.setRefreshToken(newRefresh);
+                if (typeof sessionStorage !== 'undefined') {
+                  sessionStorage.setItem('refreshToken', newRefresh);
+                }
+                /*
                 if (typeof window !== 'undefined') {
                   const isHttps = location.protocol === 'https:';
                   this.cookieService.set(
@@ -153,6 +163,7 @@ export class IdleService {
                     isHttps ? 'None' : 'Lax',
                   );
                 }
+                */
               }
             } catch (e) {}
           }
