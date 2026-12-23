@@ -179,24 +179,142 @@
 }
 
 .sso-provider-btn {
-  background-color: #f8fafc;
-  color: #1e293b;
-  border: 1px solid #cbd5e1;
+  color: var(--primary-color, #1e293b);
   font-size: 15px;
   line-height: 1.25;
   overflow: hidden;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
     transform 0.15s ease;
 }
 
-.sso-provider-btn:hover:not(:disabled) {
-  background-color: #f1f5f9;
-  border-color: var(--primary-color, #94a3b8);
-  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.12);
+.sso-janparichay-btn {
+  background: linear-gradient(135deg, #dcf1fe 0%, #c2e6fc 100%);
+  border: 1.5px solid #0284c7;
+  color: #0c4a6e;
+}
+
+.sso-janparichay-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #cbe9fc 0%, #aadbfa 100%);
+  border-color: #0369a1;
+  box-shadow: 0 3px 10px -2px rgba(2, 132, 199, 0.3);
   transform: translateY(-1px);
+}
+
+.sso-parichay-btn {
+  background: linear-gradient(135deg, #fff4d6 0%, #fde7b0 100%);
+  border: 1.5px solid #d97706;
+  color: #78350f;
+}
+
+.sso-parichay-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #feecc0 0%, #fcd888 100%);
+  border-color: #b45309;
+  box-shadow: 0 3px 10px -2px rgba(217, 119, 6, 0.28);
+  transform: translateY(-1px);
+}
+
+/* Royal Maroon theme overrides */
+.login-page-bg[data-theme="royal-maroon"] .sso-janparichay-btn {
+  background: linear-gradient(135deg, #fde2e8 0%, #fac8d4 100%);
+  border-color: #be123c;
+  color: #6e0d25;
+}
+
+.login-page-bg[data-theme="royal-maroon"] .sso-janparichay-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fbd0da 0%, #f7b3c4 100%);
+  border-color: #9f1239;
+  box-shadow: 0 3px 10px -2px rgba(190, 18, 60, 0.28);
+}
+
+.login-page-bg[data-theme="royal-maroon"] .sso-parichay-btn {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-color: #b45309;
+  color: #78350f;
+}
+
+.login-page-bg[data-theme="royal-maroon"] .sso-parichay-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fde9a9 0%, #fcd34d 100%);
+  border-color: #92400e;
+  box-shadow: 0 3px 10px -2px rgba(180, 83, 9, 0.28);
+}
+
+/* Forest Green theme overrides */
+.login-page-bg[data-theme="forest-green"] .sso-janparichay-btn {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  border-color: #15803d;
+  color: #14532d;
+}
+
+.login-page-bg[data-theme="forest-green"] .sso-janparichay-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #c6f7d8 0%, #9aeeb9 100%);
+  border-color: #166534;
+  box-shadow: 0 3px 10px -2px rgba(21, 128, 61, 0.28);
+}
+
+.login-page-bg[data-theme="forest-green"] .sso-parichay-btn {
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+
+.login-page-bg[data-theme="forest-green"] .sso-parichay-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #cce9fc 0%, #9bdafb 100%);
+  border-color: #0369a1;
+  box-shadow: 0 3px 10px -2px rgba(2, 132, 199, 0.28);
+}
+
+/* Royal Purple theme overrides */
+.login-page-bg[data-theme="royal-purple"] .sso-janparichay-btn {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+  border-color: #6d28d9;
+  color: #4c1d95;
+}
+
+.login-page-bg[data-theme="royal-purple"] .sso-janparichay-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e0d7fe 0%, #c8bafc 100%);
+  border-color: #5b21b6;
+  box-shadow: 0 3px 10px -2px rgba(109, 40, 217, 0.28);
+}
+
+.login-page-bg[data-theme="royal-purple"] .sso-parichay-btn {
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+  border-color: #db2777;
+  color: #831843;
+}
+
+.login-page-bg[data-theme="royal-purple"] .sso-parichay-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fad3ea 0%, #f9b8dd 100%);
+  border-color: #be185d;
+  box-shadow: 0 3px 10px -2px rgba(219, 39, 119, 0.28);
+}
+
+/* Dark Slate theme overrides */
+.login-page-bg[data-theme="dark-slate"] .sso-janparichay-btn {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  border-color: #334155;
+  color: #0f172a;
+}
+
+.login-page-bg[data-theme="dark-slate"] .sso-janparichay-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #d5dde7 0%, #bcc8d6 100%);
+  border-color: #1e293b;
+  box-shadow: 0 3px 10px -2px rgba(30, 41, 59, 0.25);
+}
+
+.login-page-bg[data-theme="dark-slate"] .sso-parichay-btn {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border-color: #2563eb;
+  color: #1e3a8a;
+}
+
+.login-page-bg[data-theme="dark-slate"] .sso-parichay-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #c7dffd 0%, #a5cbfe 100%);
+  border-color: #1d4ed8;
+  box-shadow: 0 3px 10px -2px rgba(37, 99, 235, 0.25);
 }
 
 .sso-provider-btn:active:not(:disabled) {
