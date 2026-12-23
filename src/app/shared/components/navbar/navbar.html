@@ -1,27 +1,28 @@
-<nav class="bg-[#18181b] text-white shadow-md sticky top-0 z-40 border-b border-zinc-800">
-  <div class="mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-stretch justify-between h-14 sm:h-16">
-      <!-- Mobile Menu Button -->
-      <div class="flex lg:hidden items-center">
+<nav class="glass-navbar">
+  <div class="glass-nav-shell">
+    <div class="glass-nav-bar">
+      <!-- Mobile Hamburger Button -->
+      <div class="glass-mobile-toggle-wrap">
         <button
+          type="button"
           (click)="toggleMobileMenu()"
-          class="p-2 rounded-lg hover:bg-white/10 text-white focus:outline-none cursor-pointer border-none bg-transparent"
+          class="glass-mobile-toggle-btn"
           aria-label="Toggle Menu"
         >
-          <span class="text-xl">{{ isMobileMenuOpen() ? '✕' : '☰' }}</span>
+          <span class="glass-mobile-toggle-glyph">{{ isMobileMenuOpen() ? '✕' : '☰' }}</span>
         </button>
       </div>
 
       <!-- Desktop Navigation Links -->
-      <div class="hidden lg:flex items-stretch space-x-1 flex-1 overflow-visible h-full">
+      <div class="glass-desktop-nav">
         @for (menu of menuService.menuTree(); track menu.menu_id) {
-          <div class="relative group flex items-stretch h-full">
+          <div class="glass-nav-group">
             @if (!menu.children || menu.children.length === 0) {
               <a
                 [routerLink]="menu.app_router_path || '/'"
                 (click)="onNavigate(menu.app_router_path, $event)"
                 [class.navbar-active-border]="isMenuActive(menu)"
-                class="navbar-menu-link h-full px-3.5 flex items-center text-sm font-medium transition-all text-white/90 hover:text-white no-underline border-b-4 border-transparent gap-1 cursor-pointer"
+                class="glass-nav-link navbar-menu-link"
               >
                 <span>{{ menu.menu_name }}</span>
               </a>
@@ -32,26 +33,22 @@
                 "
                 (click)="onNavigate(menu.app_router_path, $event)"
                 [class.navbar-active-border]="isMenuActive(menu)"
-                class="navbar-menu-link h-full px-3.5 flex items-center text-sm font-medium transition-all text-white/90 hover:text-white no-underline border-b-4 border-transparent gap-1.5 cursor-pointer bg-transparent"
+                class="glass-nav-link navbar-menu-link glass-nav-link-parent"
               >
                 <span>{{ menu.menu_name }}</span>
-                <span class="text-[10px] text-white/70 group-hover:rotate-180 transition-transform"
-                  >▼</span
-                >
+                <span class="glass-nav-caret" aria-hidden="true">▼</span>
               </a>
 
               <!-- Level 1 Dropdown -->
-              <div
-                class="navbar-dropdown-menu absolute left-0 top-full flex flex-col min-w-56 bg-[#27272a] shadow-2xl rounded-lg py-2 z-50 border border-zinc-700"
-              >
+              <div class="glass-dropdown-menu navbar-dropdown-menu">
                 @for (child of menu.children; track child.menu_id) {
-                  <div class="relative has-submenu">
+                  <div class="glass-submenu-wrap has-submenu">
                     @if (!child.children || child.children.length === 0) {
                       <a
                         [routerLink]="child.app_router_path || '/'"
                         (click)="onNavigate(child.app_router_path, $event)"
                         [class.dropdown-active-item]="isMenuActive(child)"
-                        class="navbar-dropdown-item px-4 py-2 text-xs text-white/80 hover:text-white flex items-center justify-between no-underline cursor-pointer"
+                        class="glass-dropdown-item navbar-dropdown-item"
                       >
                         <span>{{ child.menu_name }}</span>
                       </a>
@@ -64,22 +61,20 @@
                         "
                         (click)="onNavigate(child.app_router_path, $event)"
                         [class.dropdown-active-item]="isMenuActive(child)"
-                        class="navbar-dropdown-item px-4 py-2 text-xs text-white/80 hover:text-white flex items-center justify-between cursor-pointer no-underline"
+                        class="glass-dropdown-item navbar-dropdown-item"
                       >
                         <span>{{ child.menu_name }}</span>
-                        <span class="submenu-arrow text-[9px] text-white/60">▶</span>
+                        <span class="glass-submenu-arrow submenu-arrow" aria-hidden="true">▶</span>
                       </a>
 
                       <!-- Level 2 Dropdown -->
-                      <div
-                        class="navbar-submenu absolute left-full top-0 flex flex-col min-w-56 bg-[#18181b] shadow-2xl rounded-lg py-2 z-50 border border-zinc-700"
-                      >
+                      <div class="glass-submenu navbar-submenu">
                         @for (grandChild of child.children; track grandChild.menu_id) {
                           <a
                             [routerLink]="grandChild.app_router_path || '/'"
                             (click)="onNavigate(grandChild.app_router_path, $event)"
                             [class.dropdown-active-item]="isMenuActive(grandChild)"
-                            class="navbar-dropdown-item px-4 py-2 text-xs text-white/80 hover:text-white no-underline cursor-pointer"
+                            class="glass-dropdown-item navbar-dropdown-item"
                           >
                             {{ grandChild.menu_name }}
                           </a>
@@ -95,16 +90,12 @@
       </div>
 
       <!-- Right Profile / Login Actions -->
-      <div class="flex items-center gap-2 sm:gap-3 relative">
+      <div class="glass-nav-actions">
         @if (isLoggedIn()) {
-          <!-- Role Switcher with Icon (Outside Profile) -->
+          <!-- Role Switcher with Icon -->
           @if (userRoles().length > 0) {
-            <div
-              class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all text-white shadow-xs"
-              title="Active Role"
-            >
-              <!-- Role Icon in place of "Active Role:" text -->
-              <span class="flex items-center justify-center text-white">
+            <div class="glass-role-pill" title="Active Role">
+              <span class="glass-role-icon" aria-hidden="true">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="15"
@@ -115,8 +106,6 @@
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="w-3.5 h-3.5 text-white shrink-0"
-                  aria-hidden="true"
                 >
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   <path d="m9 12 2 2 4-4" />
@@ -128,38 +117,37 @@
                   id="activeRoleNavbar"
                   [value]="activeRoleId()"
                   (change)="onChangeRole($event)"
-                  class="text-xs px-2 py-0.5 rounded-lg border border-white/20 bg-[#27272a] text-white font-medium focus:outline-none focus:ring-1 focus:ring-[#FF9933] cursor-pointer"
+                  class="glass-role-select"
                   aria-label="Select Active Role"
                 >
                   @for (item of userRoles(); track item.roleId) {
                     <option
                       [value]="item.roleId"
                       [selected]="item.roleId === activeRoleId()"
-                      class="bg-[#27272a] text-white"
+                      class="glass-role-option"
                     >
                       {{ item.roleName || item.RoleName }}
                     </option>
                   }
                 </select>
               } @else {
-                <span class="text-xs font-semibold text-white/90">
+                <span class="glass-role-label">
                   {{ userRoles()[0].roleName || userRoles()[0]?.RoleName }}
                 </span>
               }
             </div>
           }
 
-          <div class="relative">
+          <div class="glass-profile-wrap">
             <button
+              type="button"
               (click)="toggleProfileDropdown()"
-              class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition-all text-white cursor-pointer"
+              class="glass-profile-btn"
             >
-              <div
-                class="w-7 h-7 rounded-full bg-[#FF9933] flex items-center justify-center font-bold text-xs text-[#18181b]"
-              >
+              <div class="glass-profile-avatar">
                 {{ getUserInitials() }}
               </div>
-              <div class="hidden sm:flex flex-col text-left">
+              <div class="glass-profile-meta">
                 @if (
                   currentUser()?.name ||
                   currentUser()?.fullName ||
@@ -167,7 +155,7 @@
                   currentUser()?.username ||
                   currentUser()?.userId
                 ) {
-                  <span class="text-xs font-bold leading-none text-white">
+                  <span class="glass-profile-name">
                     {{
                       currentUser()?.name ||
                         currentUser()?.fullName ||
@@ -178,12 +166,12 @@
                   </span>
                 }
                 @if (roleName() || currentUser()?.designation || currentUser()?.rank) {
-                  <span class="text-[10px] text-slate-300 leading-none mt-1">
+                  <span class="glass-profile-role">
                     {{ roleName() || currentUser()?.designation || currentUser()?.rank }}
                   </span>
                 }
               </div>
-              <span class="text-[10px] text-white/70">▼</span>
+              <span class="glass-profile-caret" aria-hidden="true">▼</span>
             </button>
 
             <!-- Profile Dropdown -->
@@ -216,9 +204,9 @@
           <a
             routerLink="/auth/userlogin"
             (click)="onNavigate('/auth/userlogin', $event)"
-            class="px-5 py-1.5 rounded-[50px] navbar-login-btn text-white text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center gap-1.5 no-underline cursor-pointer"
+            class="glass-login-btn"
           >
-            <span>
+            <span class="glass-login-icon" aria-hidden="true">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"
@@ -229,8 +217,6 @@
                 stroke-width="2.2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="w-3.5 h-3.5 text-white"
-                aria-hidden="true"
               >
                 <path d="M19 11v6"></path>
                 <path d="M19 13h2"></path>
@@ -248,9 +234,7 @@
 
   <!-- Mobile Menu Drawer -->
   @if (isMobileMenuOpen()) {
-    <div
-      class="lg:hidden bg-[#18181b] border-t border-zinc-800 px-4 py-3 flex flex-col gap-1 max-h-[80vh] overflow-y-auto"
-    >
+    <div class="glass-mobile-drawer">
       @for (menu of menuService.menuTree(); track menu.menu_id) {
         <div>
           @if (!menu.children || menu.children.length === 0) {
@@ -258,7 +242,7 @@
               [routerLink]="menu.app_router_path || '/'"
               (click)="onNavigate(menu.app_router_path, $event)"
               [class.navbar-active-border]="isMenuActive(menu)"
-              class="block px-3 py-2 rounded-md text-xs font-semibold hover:bg-white/10 text-white/90 no-underline cursor-pointer"
+              class="glass-mobile-link"
             >
               {{ menu.menu_name }}
             </a>
@@ -269,17 +253,17 @@
               "
               (click)="onNavigate(menu.app_router_path, $event)"
               [class.navbar-active-border]="isMenuActive(menu)"
-              class="block px-3 py-2 text-xs font-bold text-white uppercase tracking-wider no-underline cursor-pointer hover:bg-white/5 rounded-md"
+              class="glass-mobile-link glass-mobile-link-parent"
             >
               {{ menu.menu_name }}
             </a>
-            <div class="pl-3 flex flex-col gap-1 border-l border-white/10 ml-2 mt-1">
+            <div class="glass-mobile-children">
               @for (child of menu.children; track child.menu_id) {
                 <a
                   [routerLink]="child.app_router_path || '/'"
                   (click)="onNavigate(child.app_router_path, $event)"
                   [class.dropdown-active-item]="isMenuActive(child)"
-                  class="block px-3 py-1.5 rounded-md text-xs text-slate-300 hover:text-white hover:bg-white/10 no-underline cursor-pointer"
+                  class="glass-mobile-child-link"
                 >
                   {{ child.menu_name }}
                 </a>
