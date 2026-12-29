@@ -171,8 +171,8 @@
 }
 
 .mha-tile-emblem-badge {
-  width: 24px;
-  height: 24px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.94);
   display: inline-flex;
@@ -183,8 +183,8 @@
 }
 
 .mha-tile-emblem-img {
-  width: 14px;
-  height: 14px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
   display: block;
 }
