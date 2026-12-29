@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MHA Header Redesign – Soft White, Lavender & Sky-Blue Glassmorphism
+   MHA Header – Clean Official White Top Header with Preserved Accessibility
    ========================================================================== */
 
 :host {
@@ -10,8 +10,10 @@
 .glass-header {
   width: 100%;
   position: relative;
-  border-bottom: 1px solid color-mix(in srgb, var(--primary-color, #0f4c81) 20%, #e2e8f0) !important;
-  box-shadow: 0 6px 24px -10px color-mix(in srgb, var(--primary-color, #0f4c81) 24%, transparent);
+  background: #ffffff !important;
+  border-top: 3px solid color-mix(in srgb, var(--primary-color, #4f46e5) 18%, #e2e8f0);
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
 .main-header.glass-main-header {
@@ -21,81 +23,27 @@
   justify-content: space-between;
   gap: 20px;
   width: 100%;
-  padding: 20px 32px;
+  min-height: 82px;
+  padding: 10px 28px;
   box-sizing: border-box;
   overflow: visible;
-  background: transparent !important;
+  background: #ffffff !important;
   border-bottom: none !important;
 }
 
-/* Isolated frosted glass backdrop so fixed modals inside .right-icons attach to viewport */
-.header-glass-backdrop {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-  background: linear-gradient(
-    125deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    color-mix(in srgb, var(--body-bg, #f0f7ff) 70%, color-mix(in srgb, var(--secondary-color, #037ebe) 14%, #ffffff)) 50%,
-    color-mix(in srgb, var(--accent-color, #0284c7) 14%, #ffffff) 100%
-  );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  transition: background 0.3s ease;
-}
-
-/* Subtle decorative glass sheen & blobs */
-.header-glass-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(color-mix(in srgb, var(--primary-color, #0f4c81) 8%, transparent) 1px, transparent 1px);
-  background-size: 20px 20px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.header-glass-orb {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(44px);
-  z-index: 0;
-}
-
-.header-glass-orb-left {
-  width: 240px;
-  height: 240px;
-  top: -110px;
-  left: -40px;
-  background: color-mix(in srgb, var(--secondary-color, #037ebe) 28%, transparent);
-}
-
-.header-glass-orb-right {
-  width: 260px;
-  height: 260px;
-  bottom: -120px;
-  right: 4%;
-  background: color-mix(in srgb, var(--accent-color, #0284c7) 26%, transparent);
-}
-
-/* Left GoI Emblem & Ministry Hierarchy */
+/* Left GoI Emblem & Bilingual Ministry Hierarchy */
 .header-left {
-  position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 14px;
   flex-shrink: 0;
 }
 
 .logo {
   width: auto;
-  height: 92px;
+  height: 94px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.1));
+  display: block;
 }
 
 .ministry-brand-text {
@@ -105,34 +53,32 @@
 }
 
 .hindi-title {
-  margin: 10px 0 2px;
-  font-size: 25px;
-  font-weight: 300;
-  line-height: 1.05;
-  color: #1e293b;
+  margin: 0 0 2px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #111827;
 }
 
 .home-affairs {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   line-height: 1.2;
-  color: #0f172a;
+  color: #475569;
 }
 
-/* Center Title + Decorative Glass Aura */
+/* Centered Tricolor Gradient Portal Title */
 .portal-title-wrapper {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .portal-title-link {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -140,61 +86,75 @@
   text-decoration: none;
   background: transparent;
   border: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
 }
 
 .portal-title-link:hover {
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
-.center-title {
-  position: relative;
+.glass-header .main-header .center-title {
   margin: 0;
-  padding-bottom: 5px;
+  padding: 0;
   font-family:
     "Poppins",
+    "Montserrat",
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
     Roboto,
     "Helvetica Neue",
     sans-serif;
-  font-size: 27px;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1.05;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
   white-space: nowrap;
-  color: var(--primary-color, #1e3a8a) !important;
+  background: linear-gradient(
+    90deg,
+    #f97316 0%,
+    #c2410c 22%,
+    #1e1b4b 50%,
+    #047857 78%,
+    #006a38 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-.center-title::after {
-  content: "";
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  bottom: 0;
-  height: 2px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, transparent 0%, var(--secondary-color, #037ebe) 50%, transparent 100%);
+/* Right Partner Badge & Accessibility Controls (no backdrop-filter/transform/z-index trap) */
+.header-right-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
-/* Right Glass Accessibility Controls Container (pure background/border, no fixed-trap properties) */
+.partner-badges-strip {
+  height: 46px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
 .right-icons {
   position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 16px;
+  padding: 6px 14px;
   flex-shrink: 0;
   border-radius: 9999px;
-  background: color-mix(in srgb, var(--body-bg, #f0f7ff) 65%, rgba(255, 255, 255, 0.92));
-  border: 1px solid color-mix(in srgb, var(--primary-color, #0f4c81) 24%, #e2e8f0);
-  box-shadow:
-    0 6px 20px -6px color-mix(in srgb, var(--primary-color, #0f4c81) 22%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
   transition:
     border-color 0.22s ease,
     box-shadow 0.22s ease,
@@ -202,11 +162,9 @@
 }
 
 .right-icons:hover {
-  background: color-mix(in srgb, var(--body-bg, #f0f7ff) 45%, #ffffff);
+  background: #ffffff;
   border-color: var(--accent-color, #0284c7);
-  box-shadow:
-    0 10px 24px -6px color-mix(in srgb, var(--primary-color, #0f4c81) 28%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color, #0f4c81) 14%, transparent);
 }
 
 .skip-content-btn {
@@ -225,21 +183,21 @@
 }
 
 .skip-content-btn:hover {
-  background: color-mix(in srgb, var(--accent-color, #0284c7) 14%, transparent);
+  background: color-mix(in srgb, var(--accent-color, #0284c7) 12%, transparent);
   transform: scale(1.06);
 }
 
 .skip-content-icon {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   display: block;
 }
 
 .separator {
   color: var(--accent-color, #2563eb);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 400;
-  opacity: 0.65;
+  opacity: 0.55;
   user-select: none;
 }
 
@@ -248,8 +206,8 @@
   .main-header.glass-main-header {
     flex-wrap: wrap;
     justify-content: space-between;
-    padding: 18px 22px;
-    gap: 14px;
+    padding: 12px 20px;
+    gap: 12px;
   }
 
   .portal-title-wrapper {
@@ -261,16 +219,19 @@
   }
 
   .logo {
-    height: 76px;
+    height: 80px;
   }
 
-  .hindi-title,
+  .hindi-title {
+    font-size: 19px;
+  }
+
   .home-affairs {
-    font-size: 22px;
+    font-size: 13.5px;
   }
 
-  .center-title {
-    font-size: 24px;
+  .glass-header .main-header .center-title {
+    font-size: 30px;
   }
 }
 
@@ -280,13 +241,13 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 12px;
-    padding: 16px 14px;
+    gap: 10px;
+    padding: 12px 14px;
   }
 
   .header-left {
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .ministry-brand-text {
@@ -294,16 +255,15 @@
   }
 
   .logo {
-    height: 64px;
+    height: 70px;
   }
 
   .hindi-title {
-    margin-top: 0;
-    font-size: 19px;
+    font-size: 18px;
   }
 
   .home-affairs {
-    font-size: 20px;
+    font-size: 13px;
   }
 
   .portal-title-wrapper {
@@ -311,11 +271,17 @@
     width: auto;
   }
 
-  .portal-title-link {
-    padding: 7px 18px;
+  .glass-header .main-header .center-title {
+    font-size: 25px;
   }
 
-  .center-title {
-    font-size: 20px;
+  .header-right-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .partner-badges-strip {
+    height: 36px;
   }
 }

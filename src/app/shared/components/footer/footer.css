@@ -1,26 +1,53 @@
-/* Custom component styles for footer - Pure White Text on All Themes */
+/* Minimal Official MHA Footer */
 :host {
   display: block;
   width: 100%;
+  margin-top: auto;
 }
 
-footer,
-footer.bg-\[\#18181b\],
-footer * {
-  color: #ffffff !important;
+footer.mha-footer {
+  width: 100%;
+  background: #0e2d69 !important;
+  border-top: 3px solid transparent !important;
+  border-image: linear-gradient(
+      90deg,
+      #ff8008 0%,
+      #c96b3b 28%,
+      #1e3a8a 52%,
+      #0e7a48 76%,
+      #008a2e 100%
+    )
+    1;
+  padding: 14px 28px;
+  box-sizing: border-box;
 }
 
-footer a {
-  color: #ffffff !important;
-  text-decoration: none;
+.mha-footer-inner {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
-footer a:hover {
+.mha-footer-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
   color: #ffffff !important;
-  opacity: 0.85;
+  text-align: center;
 }
 
-footer [class*="text-[#FF9933]"],
-footer [class*="text-amber-500"] {
-  color: #ffffff !important;
+@media (max-width: 1024px) {
+  footer.mha-footer {
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mha-footer-text {
+    font-size: 13px;
+  }
 }

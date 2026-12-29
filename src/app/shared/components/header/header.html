@@ -1,16 +1,10 @@
 <header class="glass-header">
   <div class="main-header glass-main-header">
-    <!-- Isolated Glass Backdrop (avoids trapping fixed Accessibility drawer) -->
-    <div class="header-glass-backdrop" aria-hidden="true">
-      <div class="header-glass-orb header-glass-orb-left"></div>
-      <div class="header-glass-orb header-glass-orb-right"></div>
-    </div>
-
     <!-- Emblem and Ministry Title -->
     <div class="header-left">
       <img src="images/emblem-dark.png" alt="National Emblem of India" class="logo" />
       <div class="ministry-brand-text">
-        <h3 class="hindi-title">Government of India</h3>
+        <span class="hindi-title">गृह मंत्रालय</span>
         <span class="home-affairs">Ministry of Home Affairs</span>
       </div>
     </div>
@@ -18,26 +12,29 @@
     <!-- Portal Central Title -->
     <div class="portal-title-wrapper">
       <a routerLink="/" class="portal-title-link">
-        <h1 class="center-title">Common Template</h1>
+        <h1 class="center-title">MHA Dashboard</h1>
       </a>
     </div>
 
-    <!-- Right Accessibility Controls -->
-    <div class="right-icons">
-      <!-- Skip to main content icon -->
-      <button
-        type="button"
-        (click)="skipToContent()"
-        class="skip-content-btn"
-        title="Skip to main content"
-      >
-        <img src="skip-content.svg" alt="Skip to main content" class="skip-content-icon" />
-      </button>
+    <!-- Right Partner Logos & Preserved Accessibility Controls -->
+    <div class="header-right-group">
+      <img
+        src="images/mha-partner-logos.png"
+        alt="Cyber Dost, Vibrant Villages Programme, and MANAS National Narcotics Helpline"
+        class="partner-badges-strip"
+      />
 
-      <span class="separator" aria-hidden="true">|</span>
+      <div class="right-icons">
+        <!-- Skip to main content icon -->
+        <button type="button" (click)="skipToContent()" class="skip-content-btn" title="Skip to main content">
+          <img src="skip-content.svg" alt="Skip to main content" class="skip-content-icon" />
+        </button>
 
-      <!-- Accessibility Control Widget -->
-      <app-accessibility-widget />
+        <span class="separator" aria-hidden="true">|</span>
+
+        <!-- Accessibility Control Widget -->
+        <app-accessibility-widget />
+      </div>
     </div>
   </div>
 </header>

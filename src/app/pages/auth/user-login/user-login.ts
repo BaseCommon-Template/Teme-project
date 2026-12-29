@@ -132,7 +132,7 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
     this.generateCaptcha();
 
     if (this.authService.getToken()) {
-      this.router.navigate(['/dashboard']);
+      this.router.navigate(['/mha-dashboard']);
     } else {
       this.loadJobNotificationList();
     }
@@ -493,18 +493,14 @@ export class UserLoginComponent implements OnInit, AfterViewInit {
 
           // =====================================================
           // LANDING MENU FOUND
-          // NAVIGATE TO FIRST LANDING MENU
+          // NAVIGATE TO MHA DASHBOARD AFTER LOGIN
           // =====================================================
-          const landingUrl = String(landingMenu.ControllerName).trim();
-
-          // console.log('Navigating to first landing menu:', landingUrl);
-
           this.loading.set(false);
 
           // =====================================================
           // NAVIGATE FIRST
           // =====================================================
-          this.router.navigateByUrl(landingUrl);
+          this.router.navigate(['/mha-dashboard']);
         } catch (e) {
           console.error('❌ Failed to parse/decrypt Get Menu By Role response:', e);
 

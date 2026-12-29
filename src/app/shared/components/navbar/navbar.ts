@@ -79,6 +79,10 @@ export class NavbarComponent {
       return !hasChildren && cur === '/';
     }
 
+    if (target === '/dashboard' && (cur === '/mha-dashboard' || cur.startsWith('/mha-dashboard/'))) {
+      return true;
+    }
+
     return cur === target || cur.startsWith(target + '/');
   }
 
@@ -361,7 +365,12 @@ export class NavbarComponent {
         '/auth/userlogin',
         '/login',
         '/dashboard',
+        '/mha-dashboard',
       ];
+
+      if (targetPath === '/dashboard' || targetPath === '/dashboard/mis') {
+        targetPath = '/mha-dashboard';
+      }
 
       if (!this.isLoggedIn() || publicOrLandingRoutes.includes(targetPath)) {
         void this.router.navigateByUrl(targetPath).catch(() => {});

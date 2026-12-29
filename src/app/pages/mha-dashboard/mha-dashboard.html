@@ -1,0 +1,108 @@
+<div class="mha-dash-page" id="maincontent">
+  <div class="mha-dash-container">
+    <!-- Full-Width Top Section: ICJS Ecosystem -->
+    <section class="mha-section-card" [attr.aria-label]="icjsSection.title">
+      <div class="mha-section-banner" [ngClass]="icjsSection.headerTheme">
+        <h2 class="mha-section-title">{{ icjsSection.title }}</h2>
+      </div>
+
+      <div class="mha-cards-grid mha-grid-5">
+        @for (card of icjsSection.cards; track card.id) {
+          <a
+            [href]="card.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mha-tile"
+            [ngClass]="'tile-' + card.theme"
+          >
+            <div class="mha-tile-top">
+              <span class="mha-tile-title">{{ card.title }}</span>
+              <span class="mha-tile-emblem-badge" aria-hidden="true">
+                <img src="images/emblem-dark.png" alt="" class="mha-tile-emblem-img" />
+              </span>
+            </div>
+
+            <div class="mha-tile-bottom">
+              <div class="mha-tile-meta">
+                <span class="mha-tile-label">{{ card.label }}</span>
+                <span
+                  class="mha-tile-value"
+                  [class.mha-tile-value-explore]="card.isPortalLink"
+                >
+                  {{ card.value }}
+                </span>
+              </div>
+
+              <svg
+                class="mha-tile-sparkline"
+                viewBox="0 0 98 28"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <polygon [attr.points]="card.sparkFillPoints" class="mha-spark-fill" />
+                <polyline [attr.points]="card.sparkPoints" class="mha-spark-line" />
+              </svg>
+            </div>
+          </a>
+        }
+      </div>
+    </section>
+
+    <!-- Paired Two-Column Section Rows -->
+    @for (row of pairedSectionRows; track row[0].id) {
+      <div class="mha-sections-row">
+        @for (section of row; track section.id) {
+          <section class="mha-section-card" [attr.aria-label]="section.title">
+            <div class="mha-section-banner" [ngClass]="section.headerTheme">
+              <h2 class="mha-section-title">{{ section.title }}</h2>
+            </div>
+
+            <div
+              class="mha-cards-grid"
+              [ngClass]="'mha-grid-' + section.gridCols"
+            >
+              @for (card of section.cards; track card.id) {
+                <a
+                  [href]="card.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mha-tile"
+                  [ngClass]="'tile-' + card.theme"
+                >
+                  <div class="mha-tile-top">
+                    <span class="mha-tile-title">{{ card.title }}</span>
+                    <span class="mha-tile-emblem-badge" aria-hidden="true">
+                      <img src="images/emblem-dark.png" alt="" class="mha-tile-emblem-img" />
+                    </span>
+                  </div>
+
+                  <div class="mha-tile-bottom">
+                    <div class="mha-tile-meta">
+                      <span class="mha-tile-label">{{ card.label }}</span>
+                      <span
+                        class="mha-tile-value"
+                        [class.mha-tile-value-explore]="card.isPortalLink"
+                      >
+                        {{ card.value }}
+                      </span>
+                    </div>
+
+                    <svg
+                      class="mha-tile-sparkline"
+                      viewBox="0 0 98 28"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <polygon [attr.points]="card.sparkFillPoints" class="mha-spark-fill" />
+                      <polyline [attr.points]="card.sparkPoints" class="mha-spark-line" />
+                    </svg>
+                  </div>
+                </a>
+              }
+            </div>
+          </section>
+        }
+      </div>
+    }
+  </div>
+</div>

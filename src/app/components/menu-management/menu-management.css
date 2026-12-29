@@ -17,9 +17,9 @@
   display: flex;
   align-items: center;
   padding-left: 20px;
-  background: var(--primary-color) !important;
-  border-left: 7px solid var(--accent-color) !important;
-  border-bottom: 1px solid var(--border-color) !important;
+  background: linear-gradient(90deg, #0e2d69 0%, #163d82 55%, #1d4ed8 100%) !important;
+  border-left: 6px solid #f97316 !important;
+  border-bottom: 1px solid #cbd5e1 !important;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
   box-sizing: border-box;
   margin-top: 20px;

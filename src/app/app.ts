@@ -348,7 +348,13 @@ export class App implements OnInit {
   }
 
   private navigateAfterLogin(lowestRole: any, loginData?: any): void {
-    const roleName = String(lowestRole?.RoleName || loginData?.userType).toLowerCase();
-
+    const roleName = String(lowestRole?.RoleName || loginData?.userType || '').toLowerCase();
+    if (roleName.includes('agniveer')) {
+      this.router
+        .navigate(['/career-progression'], { replaceUrl: true })
+        .catch(() => this.router.navigate(['/mha-dashboard'], { replaceUrl: true }));
+    } else {
+      this.router.navigate(['/mha-dashboard'], { replaceUrl: true });
+    }
   }
 }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MHA Navigation Bar Redesign – Deep Navy-to-Royal-Blue Glassmorphism
+   MHA Navigation Bar – Crisp Deep Navy with Tricolor Bottom Accent
    ========================================================================== */
 
 :host {
@@ -14,39 +14,35 @@ nav.glass-navbar {
   position: relative;
   width: 100%;
   color: #ffffff;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--primary-color, #0b2559) 92%, #071940) 0%,
-    var(--primary-color, #0f3d82) 48%,
-    color-mix(in srgb, var(--secondary-color, #1d4ed8) 92%, #2563eb) 100%
-  ) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  border-bottom: 2px solid rgba(147, 197, 253, 0.45) !important;
-  box-shadow:
-    0 10px 30px -10px rgba(15, 23, 42, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: #0e2d69 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
 }
 
-/* Subtle glass sheen overlay across navbar */
-nav.glass-navbar::before {
+/* Tricolor accent hairline along the bottom edge of the navbar */
+nav.glass-navbar::after {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
   background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.03) 55%,
-    rgba(0, 0, 0, 0.1) 100%
+    90deg,
+    #ff8008 0%,
+    #c96b3b 28%,
+    #1e3a8a 52%,
+    #0e7a48 76%,
+    #008a2e 100%
   );
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .glass-nav-shell {
   position: relative;
-  z-index: 1;
+  z-index: 5;
   width: 100%;
   margin: 0 auto;
   padding: 0 28px;
@@ -57,7 +53,8 @@ nav.glass-navbar::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 60px;
+  min-height: 48px;
+  padding: 4px 0 7px;
   gap: 16px;
 }
 
@@ -67,7 +64,7 @@ nav.glass-navbar::before {
   align-items: center;
   gap: 8px;
   flex: 1;
-  height: 60px;
+  min-height: 48px;
 }
 
 .glass-nav-group {
@@ -79,15 +76,10 @@ nav.glass-navbar::before {
 
 .glass-nav-divider {
   width: 1px;
-  height: 22px;
+  height: 18px;
   flex-shrink: 0;
-  margin: 0 2px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.45) 50%,
-    transparent 100%
-  );
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .glass-nav-link {
@@ -95,10 +87,10 @@ nav.glass-navbar::before {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 18px;
-  border-radius: 9999px;
-  font-size: 14.5px;
-  font-weight: 500;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
   color: rgba(255, 255, 255, 0.94);
   text-decoration: none;
   white-space: nowrap;
@@ -106,9 +98,8 @@ nav.glass-navbar::before {
   border: 1px solid transparent;
   background: transparent;
   transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
     transform 0.2s ease,
     color 0.2s ease;
 }
@@ -118,44 +109,35 @@ nav.glass-navbar::before {
     transform: translateY(0) scale(1);
   }
   35% {
-    transform: translateY(-5px) scale(1.04);
+    transform: translateY(-4px) scale(1.03);
   }
   65% {
-    transform: translateY(1px) scale(0.985);
+    transform: translateY(1px) scale(0.99);
   }
   85% {
-    transform: translateY(-2.5px) scale(1.015);
+    transform: translateY(-2px) scale(1.01);
   }
   100% {
-    transform: translateY(-1.5px) scale(1);
+    transform: translateY(-1px) scale(1);
   }
 }
 
 .glass-nav-link:hover,
 .glass-nav-group:hover > .glass-nav-link {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.38);
-  box-shadow:
-    0 6px 18px -4px rgba(56, 189, 248, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.2);
   animation: navMenuBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-/* Active Navigation Item */
+/* Active Navigation Item (matches clean rounded box with subtle border) */
 nav.glass-navbar .glass-nav-link.navbar-active-border {
   color: #ffffff !important;
   font-weight: 700 !important;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.26) 0%,
-    rgba(147, 197, 253, 0.24) 100%
-  ) !important;
-  border: 1px solid rgba(255, 255, 255, 0.48) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.48) !important;
-  box-shadow:
-    0 4px 16px -4px rgba(56, 189, 248, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: none !important;
 }
 
 .glass-nav-caret {
@@ -172,18 +154,16 @@ nav.glass-navbar .glass-nav-link.navbar-active-border {
 .glass-dropdown-menu {
   position: absolute;
   left: 0;
-  top: 100%;
+  top: calc(100% + 7px);
   display: flex;
   flex-direction: column;
   min-width: 225px;
   padding: 8px;
   border-radius: 14px;
   z-index: 50;
-  background: color-mix(in srgb, var(--primary-color, #0f3d82) 94%, #071940) !important;
-  border: 1px solid rgba(191, 219, 254, 0.32) !important;
-  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.48);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #0d2659 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.45);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -193,6 +173,15 @@ nav.glass-navbar .glass-nav-link.navbar-active-border {
     opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0.42s;
+}
+
+.glass-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  height: 8px;
 }
 
 .glass-nav-group:hover > .glass-dropdown-menu {
@@ -216,11 +205,9 @@ nav.glass-navbar .glass-nav-link.navbar-active-border {
   padding: 8px;
   border-radius: 14px;
   z-index: 55;
-  background: color-mix(in srgb, var(--primary-color, #0b2559) 96%, #05112e) !important;
-  border: 1px solid rgba(191, 219, 254, 0.32) !important;
-  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.5);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #0b2250 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.45);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -290,48 +277,30 @@ nav.glass-navbar .glass-nav-link.navbar-active-border {
   flex-shrink: 0;
 }
 
-/* Pill-Shaped Glass Login Button with Subtle Blue Glow on Hover */
+/* Rounded-Rectangle Navy Login Button Matching Nav Style */
 .glass-login-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 8px 22px;
-  border-radius: 9999px;
-  font-size: 14px;
-  font-weight: 700;
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
   color: #ffffff !important;
   text-decoration: none;
   cursor: pointer;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(59, 130, 246, 0.38) 100%
-  );
-  border: 1.5px solid rgba(255, 255, 255, 0.48);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow:
-    0 4px 14px rgba(15, 23, 42, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   transition:
-    background 0.28s ease,
-    border-color 0.28s ease,
-    box-shadow 0.28s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
     transform 0.2s ease;
 }
 
 .glass-login-btn:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.55) 0%,
-    rgba(37, 99, 235, 0.85) 100%
-  );
-  border-color: rgba(191, 219, 254, 0.92);
-  box-shadow:
-    0 0 20px rgba(56, 189, 248, 0.65),
-    0 6px 18px -4px rgba(37, 99, 235, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.38);
   transform: translateY(-1px);
 }
 
@@ -482,15 +451,14 @@ nav.glass-navbar .glass-nav-link.navbar-active-border {
   max-height: 78vh;
   overflow-y: auto;
   border-top: 1px solid rgba(255, 255, 255, 0.18);
-  background: color-mix(in srgb, var(--primary-color, #0b2559) 96%, #071940);
-  backdrop-filter: blur(16px);
+  background: #0d2659;
 }
 
 .glass-mobile-link {
   display: block;
   padding: 10px 14px;
   border-radius: 12px;
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
@@ -561,6 +529,6 @@ nav.glass-navbar .glass-mobile-link.navbar-active-border {
 
   .glass-login-btn {
     padding: 7px 16px;
-    font-size: 13.5px;
+    font-size: 15.5px;
   }
 }

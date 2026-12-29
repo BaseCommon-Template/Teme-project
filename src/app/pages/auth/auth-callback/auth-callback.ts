@@ -309,9 +309,9 @@ export class AuthCallbackComponent implements OnInit {
     if (isAgniveer) {
       this.router
         .navigate(['/career-progression'], { replaceUrl: true })
-        .catch(() => this.router.navigate(['/dashboard'], { replaceUrl: true }));
+        .catch(() => this.router.navigate(['/mha-dashboard'], { replaceUrl: true }));
     } else {
-      this.router.navigate(['/dashboard'], { replaceUrl: true });
+      this.router.navigate(['/mha-dashboard'], { replaceUrl: true });
     }
   }
 }

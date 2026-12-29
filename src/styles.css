@@ -521,9 +521,9 @@ textarea.ng-invalid.ng-touched {
 /* Page Title & Header Bar Theme */
 .page-title,
 [class*="page-title"] {
-  background: var(--secondary-color, #037ebe) !important;
-  border-left: 6px solid var(--primary-color, #0f4c81) !important;
-  border-bottom: 1px solid var(--border-color) !important;
+  background: linear-gradient(90deg, #0e2d69 0%, #163d82 55%, #1d4ed8 100%) !important;
+  border-left: 6px solid #f97316 !important;
+  border-bottom: 1px solid #cbd5e1 !important;
   color: #ffffff !important;
 }
 

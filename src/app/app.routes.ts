@@ -15,6 +15,12 @@ export const routes: Routes = [
       import('./features/public-pages/about/about').then((m) => m.AboutComponent),
   },
   {
+    path: 'mha-dashboard',
+    loadComponent: () =>
+      import('./pages/mha-dashboard/mha-dashboard').then((m) => m.MhaDashboardComponent),
+  },
+  { path: 'mhadashboard', redirectTo: 'mha-dashboard', pathMatch: 'full' },
+  {
     path: 'contact',
     loadComponent: () =>
       import('./features/public-pages/contact/contact').then((m) => m.ContactComponent),
@@ -66,9 +72,8 @@ export const routes: Routes = [
 
   {
     path: 'dashboard',
-    loadComponent: () => import('./components/dashboard/dashboard').then((m) => m.Dashboard),
-    canActivate: [AuthGuard],
-    // data: { roles: [1, 13] },
+    redirectTo: 'mha-dashboard',
+    pathMatch: 'full',
   },
 
   {
