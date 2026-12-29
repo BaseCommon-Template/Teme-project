@@ -106,13 +106,35 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const authService = inject(AuthService);
 
+  const clearAllClientData = () => {
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.clear();
+      }
+    } catch {}
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.clear();
+      }
+    } catch {}
+    try {
+      cookieService.deleteAll('/');
+      cookieService.deleteAll();
+    } catch {}
+    try {
+      authService.clear();
+    } catch {}
+  };
+
   const redirectToUnauthorized = () => {
+    clearAllClientData();
     if (typeof window !== 'undefined' && !router.url.includes('/unauthrize')) {
       router.navigate(['/unauthrize']);
     }
   };
 
   const redirectToLogin = () => {
+    clearAllClientData();
     if (
       typeof window !== 'undefined' &&
       !router.url.includes('/auth/userlogin') &&
@@ -262,19 +284,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           }
         }
 
-        if (typeof sessionStorage !== 'undefined') {
-          sessionStorage.clear();
-        }
-        if (typeof localStorage !== 'undefined') {
-          localStorage.clear();
-        }
-        try {
-          cookieService.deleteAll('/');
-          cookieService.deleteAll();
-        } catch (e) {}
+        clearAllClientData();
 
         if (!req.url.includes('Users/login')) {
-          authService.clear();
           redirectToLogin();
         }
       }

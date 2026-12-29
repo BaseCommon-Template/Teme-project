@@ -399,14 +399,20 @@ if (typeof window !== 'undefined' && typeof Storage !== 'undefined') {
   const originalCookieDeleteAll = CookieService.prototype.deleteAll;
 
   CookieService.prototype.get = function (key: string) {
-    if (isSecureKey(key)) {
-      const val = getSecureCookie(key);
-      if (val !== undefined && val !== null && val !== '') return val;
-    }
-    return originalCookieGet.apply(this, arguments as any);
+    const val = getSecureCookie(key);
+    if (val !== undefined && val !== null && val !== '') return val;
+    return '';
+    // return originalCookieGet.apply(this, arguments as any);
   };
 
   CookieService.prototype.set = function (key: string, value: string) {
+    // --- Cookies disabled: store in sessionStorage instead of document.cookie ---
+    try {
+      const encKey = encryptCookieKey(key);
+      const encVal = encryptCookieValue(String(value ?? ''));
+      originalStorageSetItem.call(sessionStorage, encKey, encVal);
+    } catch (e) {}
+    /*
     if (isSecureKey(key)) {
       const expires = arguments[2];
       const path = arguments[3];
@@ -417,6 +423,7 @@ if (typeof window !== 'undefined' && typeof Storage !== 'undefined') {
     } else {
       originalCookieSet.apply(this, arguments as any);
     }
+    */
   };
 
   CookieService.prototype.delete = function (key: string) {
